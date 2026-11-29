@@ -1,54 +1,56 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr" data-title-fr="Accueil" data-title-ar="الرئيسية">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الرئيسية · YayaCode</title>
-<meta name="description" content="YayaCode: موقع غيث للبرمجة والألعاب والثقافة العامة">
+<title>Accueil · YayaCode</title>
+<meta name="description" content="YayaCode : le site de Ghaith pour apprendre à programmer, jouer et tester sa culture générale.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+<script src="js/i18n.js"></script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="ar">انتقل إلى المحتوى</span></a>
 <header class="top"><div class="in">
 <a class="logo" href="index.html"><span class="br">&lt;/&gt;</span><b>Yaya</b><i>Code</i></a>
-<nav aria-label="القائمة الرئيسية"><ul><li><a href="index.html" aria-current="page">الرئيسية</a></li><li><a href="code.html">البرمجة</a></li><li><a href="games.html">الألعاب</a></li><li><a href="quiz.html">الثقافة العامة</a></li><li><a href="projects.html">مشاريعي</a></li></ul></nav>
+<nav aria-label="Menu / القائمة"><ul><li><a href="index.html" aria-current="page"><span lang="fr">Accueil</span><span lang="ar">الرئيسية</span></a></li><li><a href="code.html"><span lang="fr">Programmer</span><span lang="ar">البرمجة</span></a></li><li><a href="games.html"><span lang="fr">Jeux</span><span lang="ar">الألعاب</span></a></li><li><a href="quiz.html"><span lang="fr">Culture générale</span><span lang="ar">الثقافة العامة</span></a></li><li><a href="projects.html"><span lang="fr">Mes projets</span><span lang="ar">مشاريعي</span></a></li></ul></nav>
+<div class="lang-switch" role="group" aria-label="Langue / اللغة"><button type="button" data-setlang="fr" lang="fr-x" aria-pressed="true">FR</button><span aria-hidden="true">|</span><button type="button" data-setlang="ar" aria-pressed="false">عربي</button></div>
 </div></header>
 <main id="main">
 <section class="hero">
   <div>
-    <p class="kicker">مرحبًا بك في</p>
+    <p class="kicker"><span lang="fr">Bienvenue sur</span><span lang="ar">مرحبًا بك في</span></p>
     <h1><span class="mono">YayaCode</span> 👋</h1>
-    <p class="lead">مكان صغير لتعلّم البرمجة خطوة خطوة، ولعب ألعاب صنعتها بالكود، واختبار معلوماتك العامة.</p>
-    <ul class="chips"><li>JavaScript</li><li>ألعاب</li><li>ثقافة عامة</li><li>مشاريع</li></ul>
-    <div class="row"><a class="btn" href="code.html">ابدأ البرمجة ←</a><a class="btn yellow" href="games.html">العب الآن 🎮</a></div>
+    <p lang="fr" class="lead">Un petit coin pour apprendre à programmer pas à pas, jouer à des jeux faits avec du code et tester ta culture générale.</p><p lang="ar" class="lead">مكان صغير لتعلّم البرمجة خطوة خطوة، ولعب ألعاب صنعتها بالكود، واختبار معلوماتك العامة.</p>
+    <ul class="chips"><li>JavaScript</li><li><span lang="fr">Jeux</span><span lang="ar">ألعاب</span></li><li><span lang="fr">Culture générale</span><span lang="ar">ثقافة عامة</span></li><li><span lang="fr">Projets</span><span lang="ar">مشاريع</span></li></ul>
+    <div class="row"><a class="btn" href="code.html"><span lang="fr">Commencer à coder →</span><span lang="ar">ابدأ البرمجة ←</span></a><a class="btn yellow" href="games.html"><span lang="fr">Jouer 🎮</span><span lang="ar">العب الآن 🎮</span></a></div>
   </div>
   <div class="code-art" aria-hidden="true"><span class="c">// My first YayaCode program</span>
 <span class="k">const</span> name = <span class="s">"Ghaith"</span>;
-<span class="k">let</span> age = <span class="s">11</span>;
+<span class="k">let</span> level = <span class="s">1</span>;
 
 <span class="k">function</span> <span class="f">hello</span>() {
-  console.<span class="f">log</span>(<span class="s">"Welcome to YayaCode!"</span>);
+  console.<span class="f">log</span>(<span class="s">"Bienvenue sur YayaCode !"</span>);
 }
 <span class="f">hello</span>();</div>
 </section>
 
-<!-- ✏️ غيث: عدّل هذه البطاقة لتكتب نبذة عنك بكلماتك -->
+<!-- ✏️ Ghaith : modifie cette carte pour te présenter avec tes mots / عدّل هذه البطاقة لتكتب نبذة عنك -->
 <section class="card bio" id="about">
-  <h2>من أنا؟</h2>
-  <p>أنا غيث، عمري 11 سنة، وأحب البرمجة. صنعت هذا الموقع لأتعلّم وأشارك ما أتعلّمه.</p>
-  <p class="stat">✏️ هذه نبذة مؤقتة. سأكتب هنا المزيد عن نفسي قريبًا: ماذا أحب أن أبرمج، وما الذي أتعلّمه الآن.</p>
+  <h2><span lang="fr">Qui suis-je ?</span><span lang="ar">من أنا؟</span></h2>
+  <p lang="fr">Je m’appelle Ghaith et j’adore programmer. J’ai créé ce site pour apprendre et partager ce que j’apprends.</p><p lang="ar">أنا غيث، وأحب البرمجة. صنعت هذا الموقع لأتعلّم وأشارك ما أتعلّمه.</p>
+  <p lang="fr" class="stat">✏️ Présentation provisoire. Bientôt, j’écrirai ici ce que j’aime programmer et ce que j’apprends en ce moment.</p><p lang="ar" class="stat">✏️ هذه نبذة مؤقتة. سأكتب هنا المزيد عن نفسي قريبًا: ماذا أحب أن أبرمج، وما الذي أتعلّمه الآن.</p>
 </section>
 
-<h2>ماذا يوجد في الموقع؟</h2>
+<h2><span lang="fr">Qu’y a-t-il sur le site ?</span><span lang="ar">ماذا يوجد في الموقع؟</span></h2>
 <div class="grid">
-  <a class="tile" href="code.html" style="--c:var(--purple)"><div class="ico">🧑‍💻</div><h3>البرمجة البسيطة</h3><p>دروس قصيرة في JavaScript مع محرر تكتب فيه الكود وتشغّله فورًا، وتحديات.</p></a>
-  <a class="tile" href="games.html" style="--c:var(--pink)"><div class="ico">🎮</div><h3>الألعاب</h3><p>سباق الحساب، بطاقات الذاكرة، الثعبان، وخمّن الرقم.</p></a>
-  <a class="tile" href="quiz.html" style="--c:var(--teal)"><div class="ico">🌍</div><h3>الثقافة العامة</h3><p>أكثر من 50 سؤالًا في العلوم والجغرافيا والتاريخ والفضاء والمغرب.</p></a>
-  <a class="tile" href="projects.html" style="--c:var(--yellow)"><div class="ico">🚀</div><h3>مشاريعي</h3><p>هنا أضع المشاريع التي أصنعها بنفسي.</p></a>
+  <a class="tile" href="code.html" style="--c:var(--purple)"><div class="ico">🧑‍💻</div><h3><span lang="fr">Programmer</span><span lang="ar">البرمجة البسيطة</span></h3><p lang="fr">De courtes leçons de JavaScript avec un éditeur pour écrire et lancer ton code tout de suite, et des défis.</p><p lang="ar">دروس قصيرة في JavaScript مع محرر تكتب فيه الكود وتشغّله فورًا، وتحديات.</p></a>
+  <a class="tile" href="games.html" style="--c:var(--pink)"><div class="ico">🎮</div><h3><span lang="fr">Jeux</span><span lang="ar">الألعاب</span></h3><p lang="fr">Course de calcul, cartes mémoire, serpent et devine le nombre.</p><p lang="ar">سباق الحساب، بطاقات الذاكرة، الثعبان، وخمّن الرقم.</p></a>
+  <a class="tile" href="quiz.html" style="--c:var(--teal)"><div class="ico">🌍</div><h3><span lang="fr">Culture générale</span><span lang="ar">الثقافة العامة</span></h3><p lang="fr">Plus de 50 questions : sciences, géographie, histoire, espace et Maroc.</p><p lang="ar">أكثر من 50 سؤالًا في العلوم والجغرافيا والتاريخ والفضاء والمغرب.</p></a>
+  <a class="tile" href="projects.html" style="--c:var(--yellow)"><div class="ico">🚀</div><h3><span lang="fr">Mes projets</span><span lang="ar">مشاريعي</span></h3><p lang="fr">Ici, je montre les projets que je crée moi-même.</p><p lang="ar">هنا أضع المشاريع التي أصنعها بنفسي.</p></a>
 </div>
 </main>
-<footer>© 2026 YayaCode · موقع غيث · بلا إعلانات ولا تتبع · يشرف عليه أحد الوالدين</footer>
+<footer><span lang="fr">© 2026 YayaCode · Le site de Ghaith · Sans publicité ni pistage · Supervisé par un parent</span><span lang="ar">© 2026 YayaCode · موقع غيث · بلا إعلانات ولا تتبع · يشرف عليه أحد الوالدين</span></footer>
 </body>
 </html>

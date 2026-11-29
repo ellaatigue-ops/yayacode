@@ -1,4 +1,4 @@
-/* YayaCode — ألوان وتصميم الموقع. غيّر الألوان من هنا */
+/* YayaCode — couleurs et design du site : change les couleurs ici / ألوان وتصميم الموقع. غيّر الألوان من هنا */
 :root{
   --bg:#f7f5ff; --card:#ffffff; --ink:#1f1b3a; --muted:#5d5880;
   --purple:#6c4bf4; --teal:#11b5a4; --yellow:#ffc93c; --pink:#ff5d8f; --blue:#2f8cff; --green:#22c55e; --red:#ef4444;
@@ -57,7 +57,8 @@ code{background:#efeaff;border-radius:6px;padding:0 .3rem}
 .editor{width:100%;min-height:150px;font:15px/1.6 ui-monospace,Consolas,"Courier New",monospace;direction:ltr;text-align:left;background:#1f1b3a;color:#f1efff;border:0;border-radius:14px;padding:.9rem;resize:vertical;tab-size:2}
 .output{direction:ltr;text-align:left;background:#0f172a;color:#a7f3d0;font:14px/1.6 ui-monospace,Consolas,monospace;border-radius:14px;padding:.7rem .9rem;min-height:3rem;white-space:pre-wrap;margin-top:.6rem}
 .output .err{color:#fca5a5}
-.output:empty::before{content:"// النتيجة تظهر هنا";color:#64748b}
+.output:empty::before{content:"// Le résultat s’affiche ici";color:#64748b}
+html[lang="ar"] .output:empty::before{content:"// النتيجة تظهر هنا"}
 .badge{display:inline-block;border-radius:999px;padding:.1rem .7rem;font-weight:700;font-size:.9rem}
 .ok{background:#dcfce7;color:#166534} .no{background:#fee2e2;color:#991b1b}
 .lesson-nav{display:flex;gap:.4rem;flex-wrap:wrap}
@@ -84,3 +85,9 @@ canvas#snake{display:block;margin:1rem auto;background:#12102b;border-radius:14p
 .progress span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--purple));width:0;transition:width .3s}
 .explain{background:#f0fdfa;border-inline-start:5px solid var(--teal);padding:.5rem .9rem;border-radius:10px}
 .opts button:disabled{color:var(--ink);cursor:default}
+/* Bilingue / ثنائي اللغة : on cache la langue non choisie */
+html[lang="fr"] body [lang="ar"], html[lang="ar"] body [lang="fr"]{display:none!important}
+.lang-switch{margin-inline-start:auto;display:flex;align-items:center;gap:.15rem;background:#efeaff;border-radius:999px;padding:.2rem}
+.lang-switch button{font:inherit;font-weight:700;border:0;background:transparent;color:var(--purple);border-radius:999px;padding:.2rem .75rem;cursor:pointer}
+.lang-switch button[aria-pressed="true"]{background:var(--purple);color:#fff}
+.lang-switch span{color:#b6a8ff}

@@ -1,51 +1,59 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr" data-title-fr="Mes projets" data-title-ar="مشاريعي">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مشاريعي · YayaCode</title>
-<meta name="description" content="مشاريع غيث البرمجية">
+<title>Mes projets · YayaCode</title>
+<meta name="description" content="Les projets de programmation de Ghaith.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+<script src="js/i18n.js"></script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="ar">انتقل إلى المحتوى</span></a>
 <header class="top"><div class="in">
 <a class="logo" href="index.html"><span class="br">&lt;/&gt;</span><b>Yaya</b><i>Code</i></a>
-<nav aria-label="القائمة الرئيسية"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="code.html">البرمجة</a></li><li><a href="games.html">الألعاب</a></li><li><a href="quiz.html">الثقافة العامة</a></li><li><a href="projects.html" aria-current="page">مشاريعي</a></li></ul></nav>
+<nav aria-label="Menu / القائمة"><ul><li><a href="index.html"><span lang="fr">Accueil</span><span lang="ar">الرئيسية</span></a></li><li><a href="code.html"><span lang="fr">Programmer</span><span lang="ar">البرمجة</span></a></li><li><a href="games.html"><span lang="fr">Jeux</span><span lang="ar">الألعاب</span></a></li><li><a href="quiz.html"><span lang="fr">Culture générale</span><span lang="ar">الثقافة العامة</span></a></li><li><a href="projects.html" aria-current="page"><span lang="fr">Mes projets</span><span lang="ar">مشاريعي</span></a></li></ul></nav>
+<div class="lang-switch" role="group" aria-label="Langue / اللغة"><button type="button" data-setlang="fr" lang="fr-x" aria-pressed="true">FR</button><span aria-hidden="true">|</span><button type="button" data-setlang="ar" aria-pressed="false">عربي</button></div>
 </div></header>
 <main id="main">
-<p class="kicker">مشاريعي</p>
-<h1>مشاريعي 🚀</h1>
-<p class="lead">هنا سأضع المشاريع التي أصنعها بنفسي. هذه الصفحة ما زالت في البداية!</p>
-<!-- ✏️ غيث: لإضافة مشروع، انسخ بطاقة <article> كاملة وعدّل العنوان والوصف -->
+<p class="kicker"><span lang="fr">Mes projets</span><span lang="ar">مشاريعي</span></p>
+<h1><span lang="fr">Mes projets 🚀</span><span lang="ar">مشاريعي 🚀</span></h1>
+<p lang="fr" class="lead">Ici, je montre les projets que je crée moi-même. Cette page ne fait que commencer !</p><p lang="ar" class="lead">هنا سأضع المشاريع التي أصنعها بنفسي. هذه الصفحة ما زالت في البداية!</p>
+<!-- ✏️ Ghaith : pour ajouter un projet, copie une carte <article> entière et change le titre et la description -->
 <div class="grid">
   <article class="tile" style="--c:var(--purple)">
     <div class="ico">📖</div>
-    <h3>مشروعي المدرسي: اختبار الثقافة</h3>
-    <p>لعبة أسئلة صنعتها بنفسي بـ HTML وCSS وJavaScript: قسم للشعر العربي (35 سؤالًا) وقسم للغة والأدب والثقافة العامة (20 سؤالًا)، من السهل إلى المستحيل، مع مؤقّت ونقاط.</p>
-    <p style="margin-top:.8rem"><a class="btn" href="projects/school-project/index.html">افتح المشروع ←</a></p>
+    <h3><span lang="fr">Mon projet d’école : « اختبار الثقافة » (Quiz de culture)</span><span lang="ar">مشروعي المدرسي: اختبار الثقافة</span></h3>
+    <p lang="fr">Un jeu de questions que j’ai créé moi-même en HTML, CSS et JavaScript : une partie poésie arabe (35 questions) et une partie langue, littérature et culture générale (20 questions), du plus facile à l’« impossible », avec chrono et points. Le jeu est en arabe.</p><p lang="ar">لعبة أسئلة صنعتها بنفسي بـ HTML وCSS وJavaScript: قسم للشعر العربي (35 سؤالًا) وقسم للغة والأدب والثقافة العامة (20 سؤالًا)، من السهل إلى المستحيل، مع مؤقّت ونقاط.</p>
+    <p style="margin-top:.8rem"><a class="btn" href="projects/school-project/index.html"><span lang="fr">Ouvrir le projet →</span><span lang="ar">افتح المشروع ←</span></a></p>
   </article>
   <article class="tile" style="--c:var(--teal)">
     <div class="ico">🌐</div>
-    <h3>موقع YayaCode</h3>
-    <p>هذا الموقع نفسه! فيه دروس وألعاب ومسابقة.</p>
+    <h3><span lang="fr">Le site YayaCode</span><span lang="ar">موقع YayaCode</span></h3>
+    <p lang="fr">Ce site lui-même ! Avec des leçons, des jeux et un quiz.</p><p lang="ar">هذا الموقع نفسه! فيه دروس وألعاب ومسابقة.</p>
   </article>
   <article class="tile" style="--c:var(--pink)">
     <div class="ico">🎮</div>
-    <h3>مشروعي القادم (قريبًا)</h3>
-    <p>اكتب هنا اسم لعبتك أو برنامجك القادم وصفًا قصيرًا له.</p>
+    <h3><span lang="fr">Mon prochain projet (bientôt)</span><span lang="ar">مشروعي القادم (قريبًا)</span></h3>
+    <p lang="fr">Écris ici le nom de ton prochain jeu ou programme, avec une courte description.</p><p lang="ar">اكتب هنا اسم لعبتك أو برنامجك القادم ووصفًا قصيرًا له.</p>
   </article>
   <article class="tile" style="--c:var(--yellow)">
     <div class="ico">💡</div>
-    <h3>فكرة جديدة</h3>
-    <p>هل عندك فكرة؟ اكتبها هنا حتى لا تنساها.</p>
+    <h3><span lang="fr">Nouvelle idée</span><span lang="ar">فكرة جديدة</span></h3>
+    <p lang="fr">Tu as une idée ? Note-la ici pour ne pas l’oublier.</p><p lang="ar">هل عندك فكرة؟ اكتبها هنا حتى لا تنساها.</p>
   </article>
 </div>
 <div class="card">
-  <h2>أفكار لمشاريع قادمة</h2>
-  <ul>
+  <h2><span lang="fr">Idées de projets</span><span lang="ar">أفكار لمشاريع قادمة</span></h2>
+  <ul lang="fr">
+    <li>Une petite calculatrice en HTML et JavaScript.</li>
+    <li>Le jeu « pierre, feuille, ciseaux » contre l’ordinateur.</li>
+    <li>Une page qui affiche une blague ou une info au hasard quand on clique sur un bouton.</li>
+    <li>Dessiner des formes en couleur avec <code>&lt;canvas&gt;</code>.</li>
+  </ul>
+  <ul lang="ar">
     <li>آلة حاسبة صغيرة بـ HTML وJavaScript.</li>
     <li>لعبة «حجرة، ورقة، مقص» ضد الحاسوب.</li>
     <li>صفحة تعرض نكتة أو معلومة عشوائية عند الضغط على زر.</li>
@@ -53,6 +61,6 @@
   </ul>
 </div>
 </main>
-<footer>© 2026 YayaCode · موقع غيث · بلا إعلانات ولا تتبع · يشرف عليه أحد الوالدين</footer>
+<footer><span lang="fr">© 2026 YayaCode · Le site de Ghaith · Sans publicité ni pistage · Supervisé par un parent</span><span lang="ar">© 2026 YayaCode · موقع غيث · بلا إعلانات ولا تتبع · يشرف عليه أحد الوالدين</span></footer>
 </body>
 </html>

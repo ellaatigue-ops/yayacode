@@ -1,58 +1,60 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr" data-title-fr="Programmer" data-title-ar="البرمجة">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>البرمجة · YayaCode</title>
-<meta name="description" content="دروس JavaScript قصيرة للمبتدئين مع محرر مباشر">
+<title>Programmer · YayaCode</title>
+<meta name="description" content="Leçons de JavaScript pour débutants avec un éditeur en direct.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+<script src="js/i18n.js"></script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="ar">انتقل إلى المحتوى</span></a>
 <header class="top"><div class="in">
 <a class="logo" href="index.html"><span class="br">&lt;/&gt;</span><b>Yaya</b><i>Code</i></a>
-<nav aria-label="القائمة الرئيسية"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="code.html" aria-current="page">البرمجة</a></li><li><a href="games.html">الألعاب</a></li><li><a href="quiz.html">الثقافة العامة</a></li><li><a href="projects.html">مشاريعي</a></li></ul></nav>
+<nav aria-label="Menu / القائمة"><ul><li><a href="index.html"><span lang="fr">Accueil</span><span lang="ar">الرئيسية</span></a></li><li><a href="code.html" aria-current="page"><span lang="fr">Programmer</span><span lang="ar">البرمجة</span></a></li><li><a href="games.html"><span lang="fr">Jeux</span><span lang="ar">الألعاب</span></a></li><li><a href="quiz.html"><span lang="fr">Culture générale</span><span lang="ar">الثقافة العامة</span></a></li><li><a href="projects.html"><span lang="fr">Mes projets</span><span lang="ar">مشاريعي</span></a></li></ul></nav>
+<div class="lang-switch" role="group" aria-label="Langue / اللغة"><button type="button" data-setlang="fr" lang="fr-x" aria-pressed="true">FR</button><span aria-hidden="true">|</span><button type="button" data-setlang="ar" aria-pressed="false">عربي</button></div>
 </div></header>
 <main id="main">
-<p class="kicker">البرمجة البسيطة</p>
-<h1>تعلّم JavaScript خطوة خطوة</h1>
-<p class="lead">اقرأ الشرح، ثم عدّل الكود واضغط «شغّل ▶». لا تخف من الأخطاء، فكل مبرمج يتعلّم منها!</p>
+<p class="kicker"><span lang="fr">Programmer</span><span lang="ar">البرمجة البسيطة</span></p>
+<h1><span lang="fr">Apprendre JavaScript pas à pas</span><span lang="ar">تعلّم JavaScript خطوة خطوة</span></h1>
+<p lang="fr" class="lead">Lis l’explication, modifie le code puis clique sur « Lancer ▶ ». N’aie pas peur des erreurs : tous les programmeurs apprennent grâce à elles !</p><p lang="ar" class="lead">اقرأ الشرح، ثم عدّل الكود واضغط «شغّل ▶». لا تخف من الأخطاء، فكل مبرمج يتعلّم منها!</p>
 <div class="card">
-  <p>💡 الأمر <code>console.log(...)</code> يطبع أي شيء في صندوق النتيجة. الكود يُكتب بالإنجليزية من اليسار إلى اليمين.</p>
+  <p lang="fr">💡 L’instruction <code>console.log(...)</code> affiche ce que tu veux dans la boîte de résultat. Le code s’écrit en anglais, de gauche à droite.</p><p lang="ar">💡 الأمر <code>console.log(...)</code> يطبع أي شيء في صندوق النتيجة. الكود يُكتب بالإنجليزية من اليسار إلى اليمين.</p>
   <div class="lesson-nav" role="tablist" id="lessonNav"></div>
 </div>
 <section id="lessons"></section>
 
-<h2>🏆 التحديات</h2>
-<p>اكتب الكود الذي يطبع النتيجة المطلوبة بالضبط، ثم اضغط «تحقّق ✔».</p>
+<h2>🏆 <span lang="fr">Les défis</span><span lang="ar">التحديات</span></h2>
+<p lang="fr">Écris un code qui affiche exactement le résultat demandé, puis clique sur « Vérifier ✔ ».</p><p lang="ar">اكتب الكود الذي يطبع النتيجة المطلوبة بالضبط، ثم اضغط «تحقّق ✔».</p>
 <section id="challenges"></section>
 
-<h2>🐍 لمحة عن Python</h2>
+<h2>🐍 <span lang="fr">Petit aperçu de Python</span><span lang="ar">لمحة عن Python</span></h2>
 <div class="card">
-  <p>Python لغة برمجة أخرى مشهورة وسهلة القراءة. الأفكار نفسها التي تتعلّمها هنا موجودة فيها، لكن الكتابة تختلف قليلًا:</p>
+  <p lang="fr">Python est un autre langage très connu et facile à lire. On y retrouve les mêmes idées qu’ici, mais l’écriture change un peu :</p><p lang="ar">Python لغة برمجة أخرى مشهورة وسهلة القراءة. الأفكار نفسها التي تتعلّمها هنا موجودة فيها، لكن الكتابة تختلف قليلًا:</p>
   <div class="grid">
-    <div><strong>JavaScript</strong><pre class="output">let age = 11;
-if (age > 10) {
-  console.log("big!");
+    <div><strong>JavaScript</strong><pre class="output">let score = 15;
+if (score > 10) {
+  console.log("Super !");
 }
 for (let i = 1; i <= 3; i++) {
   console.log(i);
 }</pre></div>
-    <div><strong>Python</strong><pre class="output">age = 11
-if age > 10:
-    print("big!")
+    <div><strong>Python</strong><pre class="output">score = 15
+if score > 10:
+    print("Super !")
 
 for i in range(1, 4):
     print(i)
 </pre></div>
   </div>
-  <p>لاحظ أن Python لا تستعمل الأقواس <code>{ }</code>، بل تعتمد على المسافة في بداية السطر (الإزاحة). و<code>print</code> فيها تشبه <code>console.log</code>.</p>
+  <p lang="fr">Remarque : Python n’utilise pas les accolades <code>{ }</code>, mais l’espace au début des lignes (l’indentation). Et <code>print</code> ressemble à <code>console.log</code>.</p><p lang="ar">لاحظ أن Python لا تستعمل الأقواس <code>{ }</code>، بل تعتمد على المسافة في بداية السطر (الإزاحة). و<code>print</code> فيها تشبه <code>console.log</code>.</p>
 </div>
 <script src="js/runner.js"></script>
 <script src="js/code.js"></script>
 </main>
-<footer>© 2026 YayaCode · موقع غيث · بلا إعلانات ولا تتبع · يشرف عليه أحد الوالدين</footer>
+<footer><span lang="fr">© 2026 YayaCode · Le site de Ghaith · Sans publicité ni pistage · Supervisé par un parent</span><span lang="ar">© 2026 YayaCode · موقع غيث · بلا إعلانات ولا تتبع · يشرف عليه أحد الوالدين</span></footer>
 </body>
 </html>

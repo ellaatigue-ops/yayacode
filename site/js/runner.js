@@ -1,10 +1,12 @@
+// Exécute le code JavaScript dans une iframe isolée (sandbox) et récupère les console.log
 // يشغّل كود JavaScript داخل iframe معزول (sandbox) ويجمع ما يطبعه console.log
 (function(){
   // حماية من الحلقات التي لا تنتهي: نضيف عدّادًا داخل كل for و while
   function guard(code){
+    const msg=JSON.stringify(t('Boucle trop longue ! As-tu oublié de changer le compteur ?','حلقة طويلة جدًا! هل نسيت أن تغيّر العدّاد؟'));
     return code
-      .replace(/\b(for|while)\s*\(((?:[^()]|\([^()]*\))*)\)\s*\{/g, (m,k,c)=>k+'('+c+'){if(++__loops>200000)throw new Error("حلقة طويلة جدًا! هل نسيت أن تغيّر العدّاد؟");')
-      .replace(/\bdo\s*\{/g,'do{if(++__loops>200000)throw new Error("حلقة طويلة جدًا!");');
+      .replace(/\b(for|while)\s*\(((?:[^()]|\([^()]*\))*)\)\s*\{/g, (m,k,c)=>k+'('+c+'){if(++__loops>200000)throw new Error('+msg+');')
+      .replace(/\bdo\s*\{/g,'do{if(++__loops>200000)throw new Error('+msg+');');
   }
   window.runCode=function(code,done){
     const id='r'+Math.random().toString(36).slice(2);
@@ -22,7 +24,7 @@
     function finish(out,err){ if(finished) return; finished=true; window.removeEventListener('message',onMsg); frame.remove(); done(out,err); }
     window.addEventListener('message',onMsg);
     document.body.appendChild(frame);
-    setTimeout(()=>finish([], 'انتهى الوقت: البرنامج أخذ وقتًا طويلًا.'),4000);
+    setTimeout(()=>finish([], t('Temps écoulé : le programme a mis trop longtemps.','انتهى الوقت: البرنامج أخذ وقتًا طويلًا.')),4000);
   };
   window.showOutput=function(box,out,err){
     box.textContent=out.join('\n');
