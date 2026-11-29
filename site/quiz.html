@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الثقافة العامة · YayaCode</title>
+<meta name="description" content="مسابقة ثقافة عامة: علوم، جغرافيا، تاريخ، فضاء، المغرب">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="top"><div class="in">
+<a class="logo" href="index.html"><span class="br">&lt;/&gt;</span><b>Yaya</b><i>Code</i></a>
+<nav aria-label="القائمة الرئيسية"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="code.html">البرمجة</a></li><li><a href="games.html">الألعاب</a></li><li><a href="quiz.html" aria-current="page">الثقافة العامة</a></li><li><a href="projects.html">مشاريعي</a></li></ul></nav>
+</div></header>
+<main id="main">
+<p class="kicker">الثقافة العامة</p>
+<h1>اختبر معلوماتك 🌍</h1>
+<p class="lead">اختر فئة، ثم أجب عن الأسئلة. بعد كل جواب ستعرف معلومة جديدة!</p>
+<section class="card" id="quizStart">
+  <h2>اختر الفئة</h2>
+  <div class="grid" id="cats"></div>
+</section>
+<section class="card" id="quizBox" hidden>
+  <div class="row"><span class="stat" id="qCat"></span><span class="stat">السؤال <span id="qNum"></span></span><span class="stat">النقاط: <span id="qScore">0</span></span></div>
+  <div class="progress"><span id="qBar"></span></div>
+  <h2 id="qText"></h2>
+  <div class="opts" id="qOpts"></div>
+  <p class="explain" id="qExplain" hidden></p>
+  <div class="row"><button class="btn" id="qNext" hidden>السؤال التالي ←</button><button class="btn ghost" id="qQuit">رجوع إلى الفئات</button></div>
+</section>
+<section class="card" id="quizEnd" hidden style="text-align:center">
+  <h2>انتهت المسابقة! 🎉</h2>
+  <p class="big" id="endScore"></p>
+  <p id="endMsg"></p>
+  <button class="btn" id="again">العب مرة أخرى</button>
+</section>
+<script src="js/quiz-data.js"></script>
+<script src="js/quiz.js"></script>
+</main>
+<footer>© 2026 YayaCode · موقع غيث · بلا إعلانات ولا تتبع · يشرف عليه أحد الوالدين</footer>
+</body>
+</html>

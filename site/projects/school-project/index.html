@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبار الثقافة</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#030807;--card:#07130f;--ink:#e6fff9;--accent:#00e5b8;--gold:#0b9f86;--ok:#2cf5c8;--ko:#ff6b6b;--mute:#7fa89e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;justify-content:center;padding:16px}
+.app{width:100%;max-width:560px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:600}
+.score{background:var(--accent);color:var(--bg);padding:6px 14px;border-radius:20px}
+.score.pop{animation:pop .5s}
+.bar{height:8px;background:color-mix(in srgb,var(--gold) 25%,transparent);border-radius:8px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
+.meta{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;margin-bottom:14px}
+.card{background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:22px 18px;box-shadow:0 6px 20px rgba(0,0,0,.12);animation:in .45s}
+.q{direction:rtl;text-align:right;font-size:22px;line-height:1.7;font-weight:700;margin:0 0 18px;font-family:"Noto Naskh Arabic","Amiri",serif}
+input{width:100%;font-size:20px;padding:12px 14px;border-radius:12px;border:2px solid var(--gold);background:transparent;color:var(--ink);direction:rtl;font-family:inherit}
+input:focus{outline:none;border-color:var(--accent)}
+.row{display:flex;gap:8px;margin-top:12px}
+button{flex:1;font-size:16px;padding:12px;border:0;border-radius:12px;background:var(--accent);color:var(--bg);font-weight:600;cursor:pointer}
+button.sec{background:transparent;color:var(--ink);border:2px solid var(--gold)}
+.msg{min-height:30px;margin-top:14px;font-weight:700;text-align:center;font-size:18px}
+.ok{color:var(--ok);animation:pop .5s}.ko{color:var(--ko)}
+.shake{animation:shake .4s}
+.end{text-align:center}.end h2{font-size:28px;margin:6px 0}.end .row{margin-top:18px}
+.hero{text-align:center;padding:30px 20px 24px;border:2px solid var(--gold);border-radius:20px;background:var(--card);box-shadow:0 6px 20px rgba(0,0,0,.12);animation:in .5s;position:relative}
+.hero:before{content:"";position:absolute;inset:6px;border:1px solid var(--gold);border-radius:15px;pointer-events:none;opacity:.6}
+.hero .logo{font-size:52px}.hero h1{font-size:28px;margin:8px 0;color:var(--accent);font-family:"Noto Naskh Arabic","Amiri",serif;line-height:1.5}
+.hero .sub{color:var(--mute);margin:0 0 16px;line-height:1.8}
+.rules{text-align:right;font-size:15px;line-height:1.9;background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:12px;padding:12px 16px;margin:0 0 18px}
+.hero h3{margin:0 0 10px;font-size:17px}
+.parts{display:grid;gap:12px}
+.part{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:right;padding:15px 18px;border-radius:14px;background:transparent;color:var(--ink);border:2px solid var(--gold);font-size:18px;transition:.2s}
+.part small{color:var(--mute);font-weight:400;font-size:14px;white-space:nowrap}
+.part:hover,.part:active{background:var(--accent);color:var(--bg);transform:translateY(-2px)}
+.part:hover small,.part:active small{color:inherit}
+.home{flex:none;padding:6px 12px;font-size:14px}
+.p{position:fixed;top:-30px;font-size:26px;pointer-events:none;animation:fall 1.8s linear forwards;z-index:9}
+@keyframes in{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
+.splash{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;animation:in .6s}
+.splash .ring{width:96px;height:96px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;font-size:42px;box-shadow:0 0 30px rgba(0,229,184,.35)}
+.splash h1{font-size:42px;margin:6px 0 0;color:var(--accent);line-height:1.4}
+.splash p{color:var(--mute);margin:0 0 18px}
+.splash button{flex:none;min-width:200px;font-size:20px;padding:14px 30px}
+.menu{min-height:80vh;display:flex;flex-direction:column;justify-content:center;gap:20px;animation:in .5s}
+.menu h2{text-align:center;color:var(--accent);margin:0;font-size:26px}
+.bigs{display:grid;gap:16px}
+.big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:140px;border:2px solid var(--accent);border-radius:18px;background:var(--card);color:var(--ink);font-size:22px;transition:.2s;flex:none;padding:16px;line-height:1.6}
+.big small{color:var(--mute);font-size:15px;font-weight:400}
+.big:hover,.big:active{background:var(--accent);color:var(--bg);box-shadow:0 0 28px rgba(0,229,184,.4)}
+.big:hover small,.big:active small{color:inherit}
+header{flex-wrap:wrap;gap:8px}
+.home.on{background:var(--accent);color:var(--bg)}
+.tbar{height:6px;background:#0a2a28;border-radius:6px;overflow:hidden;margin-bottom:6px}
+.tbar i{display:block;height:100%;width:100%;background:var(--ok);transition:width 1s linear}
+.card{box-shadow:0 0 24px rgba(0,229,184,.12)}
+.lv{display:inline-block;font-size:13px;font-weight:700;padding:3px 14px;border-radius:20px;margin-bottom:12px;border:1px solid;animation:pop .6s}
+.l0{color:#2cf5c8}.l1{color:#38bdf8}.l2{color:#fb923c}.l3{color:#f87171}
+.path{text-align:center;color:var(--mute);margin:0;font-size:14px;line-height:1.8}
+@media (min-width:900px){
+body{padding:32px 48px;align-items:flex-start}
+.app{max-width:1300px}
+header{font-size:24px}.score{padding:10px 26px}
+.home{font-size:22px;padding:12px 24px}
+.bar{height:12px}.tbar{height:10px}
+.meta{font-size:22px;margin-bottom:22px}
+.card{padding:48px 56px;border-radius:28px}
+.q{font-size:clamp(34px,3.6vw,58px);line-height:1.8;margin-bottom:34px}
+input{font-size:34px;padding:20px 24px;border-radius:18px}
+button{font-size:28px;padding:20px;border-radius:18px}
+.row{margin-top:22px;gap:16px}
+.msg{font-size:32px;margin-top:26px;min-height:50px}
+.lv{font-size:22px;padding:6px 22px;margin-bottom:22px}
+.splash{min-height:85vh}.splash h1{font-size:84px}.splash p{font-size:28px}.splash .ring{width:150px;height:150px;font-size:64px}
+.splash button{font-size:34px;padding:22px 70px;min-width:340px}
+.menu{min-height:85vh}.menu h2{font-size:48px}.path{font-size:24px}
+.bigs{grid-template-columns:1fr 1fr;gap:28px}
+.big{min-height:300px;font-size:44px}.big small{font-size:28px}
+.end h2{font-size:52px}.end p{font-size:30px!important}
+.end #other{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div id="top" hidden>
+<header><button class="home sec" id="home">الرئيسية</button><button class="home sec" id="tm"></button><span class="score" id="score">0 نقطة</span></header>
+<div class="tbar" id="tbar" hidden><i id="tfill"></i></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="meta"><span id="num"></span><span id="tnum"></span><span id="streak"></span></div>
+</div>
+<div id="box"></div>
+</div>
+<script>
+const Q=[
+["من هو الشاعر الجاهلي الملقب بـ «الملك الضليل»؟","امرؤ القيس",["قيس","كندي","ابن حجر","حندج"]],
+["ما هي القصائد السبع أو العشر الطوال التي اشتهرت في العصر الجاهلي؟","المعلقات",["معلقات","طوال","مذهبات","سموط"]],
+["من هو مؤسس علم العروض؟","الخليل بن أحمد الفراهيدي",["خليل","فراهيد"]],
+["من القائل: «إذا الشعب يوماً أراد الحياة»؟","أبو القاسم الشابي",["شابي","ابو القاسم"]],
+["أي شاعر عباسي عُرف بـ «شاعر السيف والقلم»؟","أبو الطيب المتنبي",["متنبي","ابو الطيب","احمد بن الحسين","مالئ الدنيا"]],
+["من هي الشاعرة التي عرفت برثاء أخويها صخر ومعاوية؟","الخنساء",["خنساء","تماضر"]],
+["من هو الشاعر الأندلسي صاحب النونية «أضحى التنائي بديلا من تدانينا»؟","ابن زيدون",["زيدون"]],
+["من هما الشاعران اللذان اشتهرا بفن «النقائض» في العصر الأموي؟","جرير والفرزدق",["جرير","فرزدق","اخطل"]],
+["من هو الشاعر الملقب بـ «أبو الشعراء» في العصر الجاهلي؟","المهلهل بن ربيعة",["مهلهل","عدي بن ربيعه","الزير","زير سالم"]],
+["ما هي القصيدة الشهيرة التي نظمها كعب بن زهير في مدح النبي ﷺ؟","بانت سعاد",["بانت سعاد","سعاد"]],
+["من هو الشاعر الملقب بـ «شاعر الرسول»؟","حسان بن ثابت",["حسان"]],
+["كم عدد البحور الشعرية في الشعر العربي؟","16 بحراً",["16","ستة عشر","سته عشر","ست عشره"]],
+["من هو الشاعر الجاهلي المعروف بـ «شاعر الحوليات»؟","زهير بن أبي سلمى",["زهير","ابن ابي سلمي"]],
+["من القائل: «أنا البحر في أحشائه الدر كامن»؟","حافظ إبراهيم",["حافظ","شاعر النيل"]],
+["من هو الشاعر العربي المعاصر الملقب بـ «أمير الشعراء»؟","أحمد شوقي",["شوقي"]],
+["من هو الشاعر الجاهلي الذي قتله شعره (بسبب هجائه الملك عمرو بن هند)؟","طرفة بن العبد",["طرفه","ابن العبد"]],
+["من هو الشاعر العباسي الذي اشتهر بشعر الزهد والحكمة؟","أبو العتاهية",["عتاهي","اسماعيل بن القاسم"]],
+["ما هو اسم الشاعر الأعمى الملقب بـ «رهين المحبسين»؟","أبو العلاء المعري",["معري","ابو العلاء"]],
+["من القائل: «الخيل والليل والبيداء تعرفني»؟","أبو الطيب المتنبي",["متنبي","ابو الطيب","احمد بن الحسين"]],
+["من هو رائد مدرسة «الشعر الحر» (شعر التفعيلة)؟","بدر شاكر السياب",["سياب","بدر شاكر","نازك","الملائكه"]],
+["من القائل: «سجل أنا عربي ... ورقم بطاقاتي خمسون ألف»؟","محمود درويش",["درويش"]],
+["من هو الشاعر الجاهلي الفارس الذي اشتهر بحبه لابنة عمه عبلة؟","عنترة بن شداد",["عنتر","ابن شداد"]],
+["ما اسم الشاعر الأموي الذي اشتهر بحب «بثينة»؟","جميل بن معمر",["جميل","ابن معمر"]],
+["من هو الشاعر العباسي صاحب ديوان «سقط الزند» و«اللزوميات»؟","أبو العلاء المعري",["معري","ابو العلاء"]],
+["من هو الشاعر الأندلسي الذي اشتهر برثاء الأندلس «لكل شيء إذا ما تم نقصان»؟","أبو البقاء الرندي",["رندي","ابو البقاء","صالح بن شريف"]],
+["ماذا يسمى الشطر الأول من البيت الشعري؟","الصدر",["صدر"]],
+["ماذا يسمى الشطر الثاني من البيت الشعري؟","العجز",["عجز"]],
+["من هو الشاعر الملقب بـ «الأخطل الصغير»؟","بشارة الخوري",["بشار","خوري","اخطل الصغير"]],
+["من هو الشاعر الملقب بـ «شاعر المرأة»؟","نزار قباني",["نزار","قباني"]],
+["ما اسم الشاعر الذي جمع ديوان «الحماسة» في العصر العباسي؟","أبو تمام",["تمام","حبيب بن اوس"]],
+["من القائل: «قم للمعلم وفه التبجيلا ... كاد المعلم أن يكون رسولا»؟","أحمد شوقي",["شوقي","امير الشعراء"]],
+["من هو الشاعر الجاهلي الذي لقب بـ «صناجة العرب»؟","الأعشى",["اعشي","ميمون"]],
+["من هو الشاعر الذي قال: «ألا ليت الشباب يعود يوماً ... فأخبره بما فعل المشيب»؟","أبو العتاهية",["عتاهي"]],
+["ما هو الفن الشعري الأندلسي الذي ابتكره الأندلسيون وتعددت فيه القوافي والأوزان؟","الموشحات",["موشح"]],
+["من هو الشاعر الجاهلي الذي أدرك الإسلام وأسلم وهجر الشعر بعد إسلامه؟","لبيد بن ربيعة",["لبيد","ابن ربيعه"]],
+["ما هو أول معجم ألف في اللغة العربية؟","معجم العين",["عين"]],
+["من هو مؤلف كتاب «البيان والتبيين» وكتاب «الحيوان»؟","الجاحظ",["جاحظ","عمرو بن بحر","ابو عثمان"]],
+["من هو مؤلف «مقدمة ابن خلدون» ومؤسس علم الاجتماع؟","عبد الرحمن بن خلدون",["خلدون"]],
+["ما هي أطول سورة في القرآن الكريم؟","سورة البقرة",["بقره"]],
+["من هو العالم العربي الملقب بـ «أبو الكيمياء»؟","جابر بن حيان",["جابر","حيان"]],
+["من هو الطبيب والفيلسوف العربي صاحب كتاب «القانون في الطب»؟","ابن سينا",["سينا","الشيخ الرئيس"]],
+["من هو العالم المسلم مؤسس علم الجبر؟","محمد بن موسى الخوارزمي",["خوارزمي","موسي الخوارزمي","محمد بن موسي"]],
+["من هو مؤلف كتاب «طوق الحمامة» في الألفة والألاف؟","ابن حزم الأندلسي",["حزم"]],
+["من هو صاحب كتاب «الأغاني» الضخم في الأدب والتاريخ والموسيقى؟","أبو الفرج الأصفهاني",["اصفهاني","اصبهاني","ابو الفرج"]],
+["ما هو اسم الأديب العربي الذي حصل على جائزة نوبل في الأدب عام 1988؟","نجيب محفوظ",["محفوظ","نجيب"]],
+["من هو الرحالة المغربي الشهير صاحب كتاب «تحفة النظار في غرائب الأمصار وعجائب الأسفار»؟","ابن بطوطة",["بطوط","اللواتي"]],
+["ما هي أقدم جامعة مستمرة في العالم وتقع في مدينة فاس بالمغرب؟","جامعة القرويين",["قرويين","قروين"]],
+["من هو مؤسس علم النحو العربي بأمر من الإمام علي بن أبي طالب؟","أبو الأسود الدؤلي",["اسود","دولي","ظالم بن عمرو"]],
+["ما هو اسم الكتاب الأشهر في النحو العربي الذي ألفه سيبويه؟","الكتاب",["سيبويه","الكتاب","كتاب"]],
+["من هو مبتكر فن «المقامات» في الأدب العربي؟","بديع الزمان الهمذاني",["بديع","همذاني","همداني"]],
+["ما هي عاصمة الدولة العباسية التي بناها الخليفة أبو جعفر المنصور؟","بغداد",["بغداد","مدينه السلام"]],
+["من هو البطل المسلم الذي حرر القدس من الصليبيين عام 1187م؟","صلاح الدين الأيوبي",["صلاح","ايوبي","يوسف بن ايوب"]],
+["ما هو اسم المضيق البحري الذي يفصل بين قارة أفريقيا وقارة أوروبا عند المغرب وإسبانيا؟","مضيق جبل طارق",["طارق"]],
+["ما هي المكتبة العظيمة التي أسسها العباسيون في بغداد وكانت مركزاً للترجمة والعلوم؟","بيت الحكمة",["حكمه","دار الحكمه","خزانه الحكمه"]],
+["كم عدد حروف اللغة العربية؟","28 حرفاً",["28","ثمانيه وعشرين","ثمان وعشرين","ثمانيه وعشرون","ثمان وعشرون"]]
+];
+const LN=['سهل','متوسط','صعب','مستحيل'];
+const LV=[[54,38,50,51,14,10,25,26,20,44,28,52,0,53,40,5,37],[30,4,18,13,19,3,6,1,21,22,16,11,39,41,45,46,36,35,9,2],[7,12,17,23,33,29,27,15,32,31,48,49,47,42],[24,34,8,43]];
+const LVL=[];LV.forEach((l,n)=>l.forEach(x=>LVL[x]=n));
+const $=id=>document.getElementById(id);
+function lev(a,b){const m=a.length,n=b.length;let d=[...Array(n+1).keys()];for(let x=1;x<=m;x++){let p=d[0];d[0]=x;for(let y=1;y<=n;y++){const t=d[y];d[y]=Math.min(d[y]+1,d[y-1]+1,p+(a[x-1]===b[y-1]?0:1));p=t}}return d[n]}
+function match(v,k){
+  k=norm(k);
+  if(v.includes(k))return true;
+  if(k.length<5)return false;
+  const kw=k.split(' ').length,w=v.split(' '),tol=k.length>=9?2:1;
+  for(let a=0;a+kw<=w.length;a++)if(lev(w.slice(a,a+kw).join(' '),k)<=tol)return true;
+  return false;
+}
+function norm(s){
+  return s.toLowerCase().replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+   .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'').replace(/\s+/g,' ').trim();
+}
+let order,i,score,streak,locked,mode='poetry',timerOn=false,tid=null,tleft=0,autoT=null;
+const PARTS={poetry:[0,35],general:[35,55]},TL=20;
+function stopT(){clearInterval(tid);tid=null}
+function drawT(){$('tnum').textContent='⏱ '+tleft;$('tnum').style.color=tleft<=5?'var(--ko)':'';$('tfill').style.width=(tleft/TL*100)+'%'}
+function startT(){
+  stopT();
+  $('tbar').hidden=!timerOn;$('tnum').textContent='';
+  if(!timerOn||!$('in'))return;
+  tleft=TL;$('tfill').style.transition='none';drawT();
+  void $('tfill').offsetWidth;$('tfill').style.transition='';
+  tid=setInterval(()=>{tleft--;drawT();if(tleft<=0){stopT();timeUp()}},1000);
+}
+function timeUp(){
+  if(locked)return;
+  reveal('⌛ انتهى الوقت — إجابة خاطئة<br>');
+  autoT=setTimeout(next,2800);
+}
+function updTm(){$('tm').textContent=timerOn?'⏱ المؤقت: 20 ث':'⏱ المؤقت: متوقف';$('tm').classList.toggle('on',timerOn)}
+function toggleT(){
+  timerOn=!timerOn;updTm();
+  if(!timerOn){stopT();$('tbar').hidden=true;$('tnum').textContent=''}
+  else if(!locked)startT();
+}
+function setScore(){$('score').textContent=score+' نقطة'}
+function splash(){
+  stopT();clearTimeout(autoT);$('top').hidden=true;
+  $('box').innerHTML='<div class="splash"><div class="ring">📖</div><h1>اختبار الثقافة</h1><p>الأدب · الشعر · اللغة · التاريخ العربي</p><button id="enter">دخول</button></div>';
+  $('enter').onclick=showMenu;
+}
+function showMenu(){
+  stopT();clearTimeout(autoT);$('top').hidden=true;
+  $('box').innerHTML='<div class="menu"><h2>اختر القسم</h2><p class="path">الأسئلة مرتبة من الأسهل إلى الأصعب:<br>سهل ← متوسط ← صعب ← مستحيل</p><div class="bigs"><button class="big" data-m="poetry"><b>الشعر العربي</b><small>35 سؤالاً</small></button><button class="big" data-m="general"><b>اللغة والأدب والثقافة العامة</b><small>20 سؤالاً</small></button></div></div>';
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>start(b.dataset.m));
+}
+function start(m){
+  mode=m||mode;const r=PARTS[mode];
+  order=[];LV.forEach(l=>l.forEach(x=>{if(x>=r[0]&&x<r[1])order.push(x)}));
+  i=0;score=0;streak=0;$('top').hidden=false;show();
+}
+function show(){
+  if(i>=order.length)return end();
+  locked=false;
+  const q=Q[order[i]],L=LVL[order[i]];
+  $('num').textContent='السؤال '+(i+1)+' من '+order.length;
+  $('streak').textContent=streak?'🔥 متتالية: '+streak:'';
+  $('bar').style.width=(i/order.length*100)+'%';
+  setScore();
+  $('box').innerHTML='<div class="card"><span class="lv l'+L+'">'+LN[L]+'</span><p class="q"></p><input id="in" placeholder="اكتب الإجابة هنا..." autocomplete="off" autocapitalize="off"><div class="row"><button class="sec" id="skip">استسلام</button><button id="go">تحقق</button></div><div class="msg" id="msg"></div></div>';
+  document.querySelector('.q').textContent=q[0];
+  $('go').onclick=check;$('skip').onclick=()=>reveal('');clearTimeout(autoT);startT();
+  $('in').onkeydown=e=>{if(e.key==='Enter')locked?next():check()};
+  $('in').focus({preventScroll:true});
+}
+function check(){
+  if(locked)return;
+  const v=norm($('in').value);
+  if(!v){$('in').focus();return}
+  const q=Q[order[i]];
+  const okk=q[2].some(k=>match(v,k));
+  okk?good():wrong();
+}
+function wrong(){
+  streak=0;$('streak').textContent='';
+  const card=$('box').firstChild;card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
+  $('msg').className='msg ko';
+  $('msg').innerHTML='<div style="font-size:46px;line-height:1.1">❌</div>إجابة خاطئة<br><small style="font-weight:400;color:var(--mute)">اكتب إجابة أخرى لتحاول من جديد، أو اضغط «استسلام» لمعرفة الإجابة</small>';
+  $('in').value='';$('in').focus();
+}
+function good(){
+  stopT();locked=true;streak++;score++;
+  let t='✅ إجابة صحيحة! +1 نقطة';
+  if(streak%3===0){score++;t+='<br>🔥 ثلاث متتالية! +1 نقطة إضافية';confetti()}
+  $('msg').className='msg ok';$('msg').innerHTML=t;
+  setScore();$('score').classList.remove('pop');void $('score').offsetWidth;$('score').classList.add('pop');
+  $('in').disabled=true;
+  setTimeout(()=>{i++;show()},streak%3===0?2000:1300);
+}
+function reveal(pre){
+  stopT();locked=true;streak=0;
+  const q=Q[order[i]];
+  const card=$('box').firstChild;card.classList.add('shake');
+  $('msg').className='msg ko';
+  $('msg').innerHTML=pre+'الإجابة الصحيحة: <span style="color:var(--ok)">'+q[1]+'</span>';
+  $('streak').textContent='';
+  $('in').disabled=true;
+  $('go').textContent=i+1>=order.length?'عرض النتيجة':'السؤال التالي';$('go').onclick=next;$('go').focus();
+  $('skip').style.display='none';
+}
+function next(){i++;show()}
+function end(){
+  $('bar').style.width='100%';
+  stopT();clearTimeout(autoT);$('tbar').hidden=true;
+  const n=order.length,max=n+Math.floor(n/3);
+  $('num').textContent='انتهى الاختبار';$('streak').textContent='';$('tnum').textContent='';setScore();
+  $('box').innerHTML='<div class="card end"><div style="font-size:50px">🏆</div><h2>لقد أنهيت جميع الأسئلة!</h2><p style="font-size:20px">نتيجتك: <b>'+score+'</b> من '+max+' نقطة</p><p style="color:var(--mute)">أجبت على '+n+' سؤالاً</p><div class="row"><button class="sec" id="menu">الرئيسية</button><button id="again">إعادة القسم</button></div><button id="other" style="margin-top:12px;width:100%">'+(mode==='poetry'?'الانتقال إلى القسم الآخر: اللغة والأدب والثقافة العامة (20 سؤالاً)':'الانتقال إلى القسم الآخر: الشعر العربي (35 سؤالاً)')+'</button></div>';
+  $('again').onclick=()=>start();$('menu').onclick=showMenu;$('other').onclick=()=>start(mode==='poetry'?'general':'poetry');confetti();
+}
+function confetti(){
+  const e=['🎉','⭐','✨','🔥','🌙'];
+  for(let k=0;k<26;k++){
+    const s=document.createElement('span');s.className='p';s.textContent=e[k%5];
+    s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.6+'s';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),2600);
+  }
+}
+$('home').onclick=showMenu;$('tm').onclick=toggleT;updTm();
+splash();
+</script>
+</body>
+</html>

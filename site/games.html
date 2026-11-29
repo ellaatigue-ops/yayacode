@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الألعاب · YayaCode</title>
+<meta name="description" content="ألعاب صغيرة مصنوعة بـ JavaScript">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="top"><div class="in">
+<a class="logo" href="index.html"><span class="br">&lt;/&gt;</span><b>Yaya</b><i>Code</i></a>
+<nav aria-label="القائمة الرئيسية"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="code.html">البرمجة</a></li><li><a href="games.html" aria-current="page">الألعاب</a></li><li><a href="quiz.html">الثقافة العامة</a></li><li><a href="projects.html">مشاريعي</a></li></ul></nav>
+</div></header>
+<main id="main">
+<p class="kicker">الألعاب</p>
+<h1>ألعاب صنعتها بالكود 🎮</h1>
+<p class="lead">كل لعبة هنا مكتوبة بـ JavaScript فقط، ويمكنك قراءة كودها في الملف <code>js/games.js</code>.</p>
+<div class="row" role="tablist" id="gameTabs">
+  <button class="btn" data-g="math">➗ سباق الحساب</button>
+  <button class="btn ghost" data-g="memory">🃏 بطاقات الذاكرة</button>
+  <button class="btn ghost" data-g="snake">🐍 الثعبان</button>
+  <button class="btn ghost" data-g="guess">🔢 خمّن الرقم</button>
+</div>
+
+<section class="card game on" id="g-math">
+  <h2>➗ سباق الحساب</h2>
+  <p>أجب عن أكبر عدد من العمليات في 60 ثانية.</p>
+  <div class="row"><span class="stat">الوقت: <span id="mTime">60</span></span><span class="stat">النقاط: <span id="mScore">0</span></span><span class="stat">أفضل نتيجة: <span id="mBest">0</span></span></div>
+  <div class="big" id="mQ">اضغط «ابدأ»</div>
+  <div class="row" style="justify-content:center"><input class="answer" id="mA" inputmode="numeric" autocomplete="off" aria-label="الجواب" disabled><button class="btn teal" id="mStart">ابدأ</button></div>
+  <p id="mMsg" style="text-align:center"></p>
+</section>
+
+<section class="card game" id="g-memory">
+  <h2>🃏 بطاقات الذاكرة</h2>
+  <p>اقلب بطاقتين في كل مرة، وابحث عن كل الأزواج المتشابهة بأقل عدد من المحاولات.</p>
+  <div class="row"><span class="stat">المحاولات: <span id="memMoves">0</span></span><span class="stat">الأزواج: <span id="memPairs">0</span>/8</span><button class="btn ghost" id="memNew">لعبة جديدة</button></div>
+  <div class="mem" id="memBoard"></div>
+  <p id="memMsg" style="text-align:center"></p>
+</section>
+
+<section class="card game" id="g-snake">
+  <h2>🐍 الثعبان</h2>
+  <p>كُل التفاح 🍎 لتكبر، ولا تصطدم بالجدار أو بنفسك. استعمل الأسهم في لوحة المفاتيح، أو الأزرار، أو اسحب بإصبعك على الشاشة.</p>
+  <div class="row"><span class="stat">النقاط: <span id="sScore">0</span></span><span class="stat">أفضل نتيجة: <span id="sBest">0</span></span><button class="btn teal" id="sStart">ابدأ</button></div>
+  <canvas id="snake" width="400" height="400" aria-label="لوحة لعبة الثعبان"></canvas>
+  <div class="pad">
+    <span></span><button class="btn ghost" data-d="up" aria-label="أعلى">⬆</button><span></span>
+    <button class="btn ghost" data-d="left" aria-label="يسار">⬅</button><button class="btn ghost" data-d="down" aria-label="أسفل">⬇</button><button class="btn ghost" data-d="right" aria-label="يمين">➡</button>
+  </div>
+  <p id="sMsg" style="text-align:center"></p>
+</section>
+
+<section class="card game" id="g-guess">
+  <h2>🔢 خمّن الرقم</h2>
+  <p>اختار الحاسوب رقمًا سريًا بين 1 و100. حاول أن تجده بأقل عدد من المحاولات!</p>
+  <div class="row" style="justify-content:center"><input class="answer" id="gA" inputmode="numeric" autocomplete="off" aria-label="تخمينك"><button class="btn teal" id="gTry">جرّب</button><button class="btn ghost" id="gNew">رقم جديد</button></div>
+  <p class="big" id="gMsg" style="font-size:1.4rem;direction:rtl">ابدأ بالتخمين!</p>
+  <p class="stat" style="text-align:center">المحاولات: <span id="gCount">0</span></p>
+</section>
+<script src="js/games.js"></script>
+</main>
+<footer>© 2026 YayaCode · موقع غيث · بلا إعلانات ولا تتبع · يشرف عليه أحد الوالدين</footer>
+</body>
+</html>

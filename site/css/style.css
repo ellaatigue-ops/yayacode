@@ -1,0 +1,86 @@
+/* YayaCode — ألوان وتصميم الموقع. غيّر الألوان من هنا */
+:root{
+  --bg:#f7f5ff; --card:#ffffff; --ink:#1f1b3a; --muted:#5d5880;
+  --purple:#6c4bf4; --teal:#11b5a4; --yellow:#ffc93c; --pink:#ff5d8f; --blue:#2f8cff; --green:#22c55e; --red:#ef4444;
+  --radius:18px; --shadow:0 6px 20px rgba(60,40,140,.10);
+  font-size:17px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic","Noto Kufi Arabic",Tahoma,system-ui,sans-serif;line-height:1.75}
+a{color:var(--purple)}
+img{max-width:100%}
+.skip{position:absolute;inset-inline-start:-999px;top:0;background:var(--ink);color:#fff;padding:.5rem 1rem;z-index:10}
+.skip:focus{inset-inline-start:0}
+/* الشريط العلوي */
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e9e4ff}
+.top .in{max-width:1100px;margin:auto;display:flex;align-items:center;gap:1rem;padding:.6rem 1rem;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.35rem;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:.4rem;direction:ltr}
+.logo b{color:var(--purple)} .logo i{font-style:normal;color:var(--teal)}
+.logo .br{background:var(--yellow);border-radius:10px;padding:0 .35rem;font-family:ui-monospace,Consolas,monospace;font-size:1rem}
+nav ul{list-style:none;display:flex;gap:.3rem;margin:0;padding:0;flex-wrap:wrap}
+nav a{display:block;padding:.35rem .8rem;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600}
+nav a:hover{background:#efeaff}
+nav a[aria-current=page]{background:var(--purple);color:#fff}
+main{max-width:1100px;margin:auto;padding:1.2rem 1rem 3rem}
+footer{text-align:center;color:var(--muted);padding:1.5rem 1rem;font-size:.9rem;border-top:1px solid #e9e4ff}
+h1,h2,h3{line-height:1.35}
+h1{font-size:clamp(1.8rem,4.5vw,2.8rem);margin:.4rem 0}
+.lead{font-size:1.15rem;color:var(--muted)}
+.kicker{color:var(--teal);font-weight:700;margin:0}
+/* البطاقات */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem 1.3rem;margin:1rem 0}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tile{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem;text-decoration:none;color:var(--ink);border-top:6px solid var(--c,var(--purple));transition:transform .15s}
+.tile:hover{transform:translateY(-4px)}
+.tile .ico{font-size:2.2rem}
+.tile h3{margin:.3rem 0}
+.tile p{margin:0;color:var(--muted)}
+/* الواجهة */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:1.5rem;align-items:center;padding:1.5rem 0}
+.hero .code-art{background:#1f1b3a;color:#e8e6ff;border-radius:var(--radius);padding:1.2rem;font-family:ui-monospace,Consolas,monospace;direction:ltr;text-align:left;box-shadow:var(--shadow);font-size:.95rem;white-space:pre;overflow:auto}
+.code-art .k{color:#ff8fb1}.code-art .s{color:#ffd166}.code-art .f{color:#5eead4}.code-art .c{color:#8b86b8}
+.bio{border:2px dashed var(--yellow);background:#fffbea}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;padding:0;list-style:none}
+.chips li{background:#efeaff;color:var(--purple);border-radius:999px;padding:.15rem .8rem;font-weight:600}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+/* الأزرار */
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:.5rem 1.1rem;cursor:pointer;background:var(--purple);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.teal{background:var(--teal)} .btn.pink{background:var(--pink)} .btn.yellow{background:var(--yellow);color:var(--ink)} .btn.ghost{background:#efeaff;color:var(--purple)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+/* المحرر */
+.ltr{direction:ltr;text-align:left}
+code,.mono{font-family:ui-monospace,Consolas,"Courier New",monospace;direction:ltr;unicode-bidi:isolate}
+code{background:#efeaff;border-radius:6px;padding:0 .3rem}
+.editor{width:100%;min-height:150px;font:15px/1.6 ui-monospace,Consolas,"Courier New",monospace;direction:ltr;text-align:left;background:#1f1b3a;color:#f1efff;border:0;border-radius:14px;padding:.9rem;resize:vertical;tab-size:2}
+.output{direction:ltr;text-align:left;background:#0f172a;color:#a7f3d0;font:14px/1.6 ui-monospace,Consolas,monospace;border-radius:14px;padding:.7rem .9rem;min-height:3rem;white-space:pre-wrap;margin-top:.6rem}
+.output .err{color:#fca5a5}
+.output:empty::before{content:"// النتيجة تظهر هنا";color:#64748b}
+.badge{display:inline-block;border-radius:999px;padding:.1rem .7rem;font-weight:700;font-size:.9rem}
+.ok{background:#dcfce7;color:#166534} .no{background:#fee2e2;color:#991b1b}
+.lesson-nav{display:flex;gap:.4rem;flex-wrap:wrap}
+details.hint summary{cursor:pointer;color:var(--purple);font-weight:600}
+/* الألعاب */
+.game{display:none} .game.on{display:block}
+.big{font-size:2.2rem;font-weight:800;text-align:center;direction:ltr}
+.stat{font-weight:700;color:var(--muted)}
+input.answer{font:inherit;font-size:1.4rem;width:9rem;text-align:center;border:2px solid #d9d2ff;border-radius:12px;padding:.3rem;direction:ltr}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;max-width:420px;margin:1rem auto}
+.mem button{aspect-ratio:1;font-size:2rem;border:0;border-radius:14px;background:var(--purple);color:transparent;cursor:pointer;box-shadow:var(--shadow)}
+.mem button.open,.mem button.done{background:#fff;color:inherit}
+.mem button.done{outline:3px solid var(--green)}
+canvas#snake{display:block;margin:1rem auto;background:#12102b;border-radius:14px;max-width:100%;touch-action:none}
+.pad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;direction:ltr}
+.pad button{height:56px;font-size:1.4rem}
+/* المسابقة */
+.opts{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:1rem 0}
+.opts button{font:inherit;text-align:start;border:2px solid #e3ddff;background:#fff;border-radius:14px;padding:.7rem 1rem;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--purple)}
+.opts button.right{background:#dcfce7;border-color:var(--green)}
+.opts button.wrong{background:#fee2e2;border-color:var(--red)}
+.progress{height:10px;background:#e9e4ff;border-radius:99px;overflow:hidden}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--purple));width:0;transition:width .3s}
+.explain{background:#f0fdfa;border-inline-start:5px solid var(--teal);padding:.5rem .9rem;border-radius:10px}
+.opts button:disabled{color:var(--ink);cursor:default}
