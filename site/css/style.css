@@ -38,6 +38,8 @@ h1{font-size:clamp(1.8rem,4.5vw,2.8rem);margin:.4rem 0}
 .tile p{margin:0;color:var(--muted)}
 /* الواجهة */
 .hero{display:grid;grid-template-columns:1.3fr 1fr;gap:1.5rem;align-items:center;padding:1.5rem 0}
+.hero-intro{grid-column:1/-1}
+.hero-intro video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow);background:#0a1020}
 .hero .code-art{background:#1f1b3a;color:#e8e6ff;border-radius:var(--radius);padding:1.2rem;font-family:ui-monospace,Consolas,monospace;direction:ltr;text-align:left;box-shadow:var(--shadow);font-size:.95rem;white-space:pre;overflow:auto}
 .code-art .k{color:#ff8fb1}.code-art .s{color:#ffd166}.code-art .f{color:#5eead4}.code-art .c{color:#8b86b8}
 .bio{border:2px dashed var(--yellow);background:#fffbea}
