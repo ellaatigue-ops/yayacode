@@ -56,11 +56,40 @@ let snake,dir,nextDir,apple,sScore,sLoop=null;
 $('sBest').textContent=best('yc-snake');
 const DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 function placeApple(){do{apple=[Math.floor(Math.random()*N),Math.floor(Math.random()*N)];}while(snake.some(p=>p[0]===apple[0]&&p[1]===apple[1]));}
+function drawApple(){
+  const x=apple[0]*S+S/2,y=apple[1]*S+S/2,r=S*.34;
+  cx.save();cx.shadowColor='rgba(255,87,104,.8)';cx.shadowBlur=S*.6;
+  const g=cx.createRadialGradient(x-r*.35,y-r*.45,r*.08,x,y,r);
+  g.addColorStop(0,'#ffb0a7');g.addColorStop(.42,'#ff5268');g.addColorStop(1,'#cf1746');
+  cx.fillStyle=g;cx.beginPath();cx.arc(x,y+r*.08,r,0,Math.PI*2);cx.fill();cx.shadowBlur=0;
+  cx.fillStyle='#8b5636';cx.lineWidth=Math.max(1,S*.07);cx.lineCap='round';cx.beginPath();cx.moveTo(x,y-r*.78);cx.quadraticCurveTo(x+S*.04,y-r*1.1,x+S*.12,y-r*1.12);cx.stroke();
+  cx.fillStyle='#7bea8e';cx.beginPath();cx.ellipse(x+S*.18,y-r*.78,S*.14,S*.075,-.45,0,Math.PI*2);cx.fill();cx.restore();
+}
 function drawSnake(){
-  cx.fillStyle='#12102b';cx.fillRect(0,0,cv.width,cv.height);
-  cx.font=`${S*.9}px serif`;cx.textAlign='center';cx.textBaseline='middle';
-  if(apple)cx.fillText('🍎',apple[0]*S+S/2,apple[1]*S+S/2+1);
-  (snake||[]).forEach((p,i)=>{cx.fillStyle=i?'#11b5a4':'#ffc93c';cx.beginPath();cx.roundRect?cx.roundRect(p[0]*S+1,p[1]*S+1,S-2,S-2,5):cx.rect(p[0]*S+1,p[1]*S+1,S-2,S-2);cx.fill();});
+  const w=cv.width,h=cv.height;
+  const bg=cx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#11152f');bg.addColorStop(1,'#191b3b');
+  cx.fillStyle=bg;cx.fillRect(0,0,w,h);
+  // Subtle grid makes the play area easier to read without distracting from the snake.
+  cx.save();cx.strokeStyle='rgba(161,174,255,.055)';cx.lineWidth=1;
+  for(let i=1;i<N;i++){const p=i*S+.5;cx.beginPath();cx.moveTo(p,0);cx.lineTo(p,h);cx.moveTo(0,p);cx.lineTo(w,p);cx.stroke();}cx.restore();
+  if(apple)drawApple();
+  if(!snake)return;
+  // Draw the tail first so the head stays crisp and visible.
+  for(let i=snake.length-1;i>=0;i--){
+    const p=snake[i],pad=S*.09,x=p[0]*S+pad,y=p[1]*S+pad,size=S-pad*2,r=S*.3;
+    const f=i/Math.max(1,snake.length-1),light=68-Math.min(f,1)*19;
+    cx.save();cx.shadowColor=i===0?'rgba(255,210,91,.42)':'rgba(34,226,181,.24)';cx.shadowBlur=i===0?S*.48:S*.22;
+    const grad=cx.createLinearGradient(x,y,x+size,y+size);grad.addColorStop(0,i===0?'#ffe989':`hsl(165 78% ${light+8}%)`);grad.addColorStop(1,i===0?'#ffad38':`hsl(174 72% ${light}%)`);
+    cx.fillStyle=grad;cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,size,size,r);else cx.rect(x,y,size,size);cx.fill();cx.restore();
+    // Small shine gives every segment a soft, polished finish.
+    cx.fillStyle='rgba(255,255,255,.16)';cx.beginPath();cx.ellipse(x+size*.34,y+size*.25,size*.2,size*.08,-.55,0,Math.PI*2);cx.fill();
+  }
+  // Eyes follow the head direction.
+  const [hx,hy]=snake[0],dx=DIRS[dir]?.[0]||0,dy=DIRS[dir]?.[1]||0;
+  const ex=hx*S+S/2+dx*S*.19,ey=hy*S+S/2+dy*S*.19,side=S*.17,forward=S*.12,eyeR=S*.105;
+  cx.fillStyle='#fff9dc';
+  for(const sign of [-1,1]){const x=ex+(dy?sign*side:0)-(dx?0:dy*forward),y=ey+(dx?sign*side:0)-(dy?0:dx*forward);cx.beginPath();cx.arc(x,y,eyeR,0,Math.PI*2);cx.fill();
+    cx.fillStyle='#262044';cx.beginPath();cx.arc(x+dx*eyeR*.3,y+dy*eyeR*.3,eyeR*.48,0,Math.PI*2);cx.fill();cx.fillStyle='#fff9dc';}
 }
 function snakeStart(){
   snake=[[10,10],[9,10],[8,10]];dir=nextDir='right';sScore=0;$('sScore').textContent=0;$('sMsg').textContent='';placeApple();
@@ -91,7 +120,7 @@ function gNew(){secret=1+Math.floor(Math.random()*100);gCount=0;$('gCount').text
 function gTry(){
   const v=parseInt($('gA').value,10);if(isNaN(v)||v<1||v>100){$('gMsg').textContent=t('Écris un nombre entre 1 et 100','اكتب رقمًا بين 1 و100');return;}
   gCount++;$('gCount').textContent=gCount;
-  $('gMsg').textContent=v<secret?t(`${v} ? C’est plus grand ⬆`,`${v}؟ الرقم السري أكبر ⬆`):v>secret?t(`${v} ? C’est plus petit ⬇`,`${v}؟ الرقم السري أصغر ⬇`):t(`🎉 Bravo ! C’était ${secret}, trouvé en ${gCount} essais.`,`🎉 صحيح! الرقم هو ${secret}، عدد المحاولات: ${gCount}.`);
+  $('gMsg').textContent=v<secret?t(`${v} ? C’est plus grand ⬆`,`${v}؟ الرقم السري أكبر ⬆`):v>secret?t(`${v} ? C’est plus petit ⬇`,`${v}؟ الرقم السري أصغر ⬇`):t(`🎉 Bravo ! Le nombre était ${secret}, trouvé en ${gCount} essais !`,`🎉 صحيح! الرقم هو ${secret}، وجدته في ${gCount} محاولة!`);
   $('gA').value='';$('gA').focus();
 }
 $('gTry').onclick=gTry;$('gNew').onclick=gNew;$('gA').addEventListener('keydown',e=>{if(e.key==='Enter')gTry();});gNew();
