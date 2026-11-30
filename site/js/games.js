@@ -52,7 +52,7 @@ $('memNew').onclick=memNew;memNew();
 
 // ===== 3) Serpent / الثعبان =====
 const cv=$('snake'),cx=cv.getContext('2d'),N=20,S=cv.width/N;
-let snake,dir,nextDir,apple,sScore,sLoop=null;
+let snake,dir,nextDir,apple,sScore,sLoop=null,snakeCanRestart=false;
 $('sBest').textContent=best('yc-snake');
 const DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 function placeApple(){do{apple=[Math.floor(Math.random()*N),Math.floor(Math.random()*N)];}while(snake.some(p=>p[0]===apple[0]&&p[1]===apple[1]));}
@@ -119,14 +119,14 @@ function drawSnake(){
 }
 function snakeStart(){
   snake=[[10,10],[9,10],[8,10]];dir=nextDir='right';sScore=0;$('sScore').textContent=0;$('sMsg').textContent='';placeApple();
-  clearInterval(sLoop);sLoop=setInterval(step,130);drawSnake();
+  snakeCanRestart=false;clearInterval(sLoop);sLoop=setInterval(step,130);drawSnake();
 }
 function snakeStop(){clearInterval(sLoop);sLoop=null;}
 function setDir(d){const o={up:'down',down:'up',left:'right',right:'left'};if(d&&o[d]!==dir)nextDir=d;}
 function step(){
   dir=nextDir;const h=[snake[0][0]+DIRS[dir][0],snake[0][1]+DIRS[dir][1]];
   if(h[0]<0||h[1]<0||h[0]>=N||h[1]>=N||snake.some(p=>p[0]===h[0]&&p[1]===h[1])){
-    snakeStop();$('sBest').textContent=best('yc-snake',sScore);$('sMsg').textContent=t(`Perdu ! Tes points : ${sScore}. Clique sur « Commencer » pour rejouer.`,`انتهت اللعبة! نقاطك: ${sScore}. اضغط «ابدأ» للمحاولة مجددًا.`);return;}
+    snakeStop();snakeCanRestart=true;$('sBest').textContent=best('yc-snake',sScore);$('sMsg').textContent=t(`Perdu ! Tes points : ${sScore}. Clique sur « Commencer » pour rejouer.`,`انتهت اللعبة! نقاطك: ${sScore}. اضغط «ابدأ» للمحاولة مجددًا.`);return;}
   snake.unshift(h);
   if(h[0]===apple[0]&&h[1]===apple[1]){sScore++;$('sScore').textContent=sScore;placeApple();}else snake.pop();
   drawSnake();
@@ -134,11 +134,12 @@ function step(){
 $('sStart').onclick=snakeStart;
 document.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>setDir(b.dataset.d));
 document.addEventListener('keydown',e=>{
-  // In the Snake tab, any key starts (or restarts) the game; arrows steer once it is running.
+  // Only allow any-key restart after a game has started and ended in a loss.
   if(!$('g-snake').classList.contains('on'))return;
-  if(!sLoop){snakeStart();return;}
-  const m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];
-  if(m){e.preventDefault();setDir(m);}
+  if(sLoop){
+    const m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];
+    if(m){e.preventDefault();setDir(m);}
+  }else if(snakeCanRestart){snakeStart();}
 });
 let tStart=null;
 cv.addEventListener('touchstart',e=>{tStart=[e.touches[0].clientX,e.touches[0].clientY];},{passive:true});
