@@ -133,7 +133,13 @@ function step(){
 }
 $('sStart').onclick=snakeStart;
 document.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>setDir(b.dataset.d));
-document.addEventListener('keydown',e=>{const m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];if(m&&sLoop){e.preventDefault();setDir(m);}});
+document.addEventListener('keydown',e=>{
+  // In the Snake tab, any key starts (or restarts) the game; arrows steer once it is running.
+  if(!$('g-snake').classList.contains('on'))return;
+  if(!sLoop){snakeStart();return;}
+  const m={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];
+  if(m){e.preventDefault();setDir(m);}
+});
 let tStart=null;
 cv.addEventListener('touchstart',e=>{tStart=[e.touches[0].clientX,e.touches[0].clientY];},{passive:true});
 cv.addEventListener('touchend',e=>{if(!tStart)return;const dx=e.changedTouches[0].clientX-tStart[0],dy=e.changedTouches[0].clientY-tStart[1];
