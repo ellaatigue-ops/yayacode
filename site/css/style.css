@@ -93,3 +93,10 @@ html[lang="fr"] body [lang="ar"], html[lang="ar"] body [lang="fr"]{display:none!
 .lang-switch button{font:inherit;font-weight:700;border:0;background:transparent;color:var(--purple);border-radius:999px;padding:.2rem .75rem;cursor:pointer}
 .lang-switch button[aria-pressed="true"]{background:var(--purple);color:#fff}
 .lang-switch span{color:#b6a8ff}
+
+/* carte mise en avant (nouveau jeu) */
+.feature{display:flex;gap:1.1rem;align-items:center;border:2px solid #cfe4ff;background:linear-gradient(180deg,#f3f8ff,#fff)}
+.feature .feat-ico{font-size:3rem;line-height:1;flex:0 0 auto}
+.feature h2{margin:.15rem 0 .4rem}
+.feature p{margin:.2rem 0 .7rem}
+@media (max-width:600px){.feature{flex-direction:column;align-items:flex-start}}
