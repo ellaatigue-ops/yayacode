@@ -73,23 +73,49 @@ function drawSnake(){
   cx.save();cx.strokeStyle='rgba(161,174,255,.055)';cx.lineWidth=1;
   for(let i=1;i<N;i++){const p=i*S+.5;cx.beginPath();cx.moveTo(p,0);cx.lineTo(p,h);cx.moveTo(0,p);cx.lineTo(w,p);cx.stroke();}cx.restore();
   if(apple)drawApple();
-  if(!snake)return;
-  // Draw the tail first so the head stays crisp and visible.
-  for(let i=snake.length-1;i>=0;i--){
-    const p=snake[i],pad=S*.09,x=p[0]*S+pad,y=p[1]*S+pad,size=S-pad*2,r=S*.3;
-    const f=i/Math.max(1,snake.length-1),light=68-Math.min(f,1)*19;
-    cx.save();cx.shadowColor=i===0?'rgba(255,210,91,.42)':'rgba(34,226,181,.24)';cx.shadowBlur=i===0?S*.48:S*.22;
-    const grad=cx.createLinearGradient(x,y,x+size,y+size);grad.addColorStop(0,i===0?'#ffe989':`hsl(165 78% ${light+8}%)`);grad.addColorStop(1,i===0?'#ffad38':`hsl(174 72% ${light}%)`);
-    cx.fillStyle=grad;cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,size,size,r);else cx.rect(x,y,size,size);cx.fill();cx.restore();
-    // Small shine gives every segment a soft, polished finish.
-    cx.fillStyle='rgba(255,255,255,.16)';cx.beginPath();cx.ellipse(x+size*.34,y+size*.25,size*.2,size*.08,-.55,0,Math.PI*2);cx.fill();
+  if(!snake||!snake.length)return;
+
+  // A continuous, rounded body makes the snake look like one creature, not separate blocks.
+  const center=p=>[p[0]*S+S/2,p[1]*S+S/2];
+  const body=cx.createLinearGradient(0,0,w,h);
+  body.addColorStop(0,'#a8f07a');body.addColorStop(.45,'#39d6a0');body.addColorStop(1,'#138b86');
+  cx.save();cx.lineCap='round';cx.lineJoin='round';cx.lineWidth=S*.72;
+  cx.shadowColor='rgba(44,231,173,.34)';cx.shadowBlur=S*.42;cx.strokeStyle=body;cx.beginPath();
+  const tail=center(snake[snake.length-1]);cx.moveTo(tail[0],tail[1]);
+  for(let i=snake.length-2;i>=0;i--){const p=center(snake[i]);cx.lineTo(p[0],p[1]);}
+  cx.stroke();cx.shadowBlur=0;
+  // A fine highlight along the tube adds a rounded, glossy scale-like finish.
+  cx.strokeStyle='rgba(220,255,190,.34)';cx.lineWidth=S*.12;cx.beginPath();cx.moveTo(tail[0],tail[1]);
+  for(let i=snake.length-2;i>=0;i--){const p=center(snake[i]);cx.lineTo(p[0],p[1]);}cx.stroke();cx.restore();
+
+  // Subtle scale marks on each body segment.
+  for(let i=1;i<snake.length;i++){
+    const [x,y]=center(snake[i]);
+    cx.save();cx.translate(x,y);
+    const before=snake[i-1],after=snake[Math.min(i+1,snake.length-1)];
+    const angle=Math.atan2(after[1]-before[1],after[0]-before[0]);cx.rotate(angle);
+    cx.strokeStyle='rgba(9,91,83,.34)';cx.lineWidth=Math.max(1,S*.045);cx.beginPath();
+    cx.arc(0,0,S*.18,-Math.PI*.72,Math.PI*.72);cx.stroke();cx.restore();
   }
-  // Eyes follow the head direction.
-  const [hx,hy]=snake[0],dx=DIRS[dir]?.[0]||0,dy=DIRS[dir]?.[1]||0;
-  const ex=hx*S+S/2+dx*S*.19,ey=hy*S+S/2+dy*S*.19,side=S*.17,forward=S*.12,eyeR=S*.105;
-  cx.fillStyle='#fff9dc';
-  for(const sign of [-1,1]){const x=ex+(dy?sign*side:0)-(dx?0:dy*forward),y=ey+(dx?sign*side:0)-(dy?0:dx*forward);cx.beginPath();cx.arc(x,y,eyeR,0,Math.PI*2);cx.fill();
-    cx.fillStyle='#262044';cx.beginPath();cx.arc(x+dx*eyeR*.3,y+dy*eyeR*.3,eyeR*.48,0,Math.PI*2);cx.fill();cx.fillStyle='#fff9dc';}
+
+  // Draw a shaped head facing the current direction, with bright eyes and a forked tongue.
+  const [hx,hy]=center(snake[0]),[dx,dy]=DIRS[dir]||[1,0],angle=Math.atan2(dy,dx);
+  cx.save();cx.translate(hx,hy);cx.rotate(angle);
+  cx.shadowColor='rgba(173,245,105,.55)';cx.shadowBlur=S*.42;
+  const headGrad=cx.createLinearGradient(-S*.3,-S*.3,S*.38,S*.3);
+  headGrad.addColorStop(0,'#d7ff8d');headGrad.addColorStop(.55,'#8de45e');headGrad.addColorStop(1,'#42b979');
+  cx.fillStyle=headGrad;cx.beginPath();cx.ellipse(S*.04,0,S*.43,S*.34,0,0,Math.PI*2);cx.fill();cx.shadowBlur=0;
+  // Two eyes sit on top/side of the head and look forward.
+  for(const side of [-1,1]){
+    const ex=S*.17,ey=side*S*.2;
+    cx.fillStyle='#fffbea';cx.beginPath();cx.ellipse(ex,ey,S*.105,S*.13,0,0,Math.PI*2);cx.fill();
+    cx.fillStyle='#173d38';cx.beginPath();cx.arc(ex+S*.035,ey,S*.055,0,Math.PI*2);cx.fill();
+    cx.fillStyle='#fff';cx.beginPath();cx.arc(ex+S*.05,ey-S*.025,S*.019,0,Math.PI*2);cx.fill();
+  }
+  // Tiny forked tongue flicks out from the snout.
+  cx.strokeStyle='#ff6681';cx.lineWidth=Math.max(1,S*.055);cx.lineCap='round';cx.beginPath();
+  cx.moveTo(S*.43,0);cx.lineTo(S*.59,0);cx.moveTo(S*.59,0);cx.lineTo(S*.69,-S*.09);cx.moveTo(S*.59,0);cx.lineTo(S*.69,S*.09);cx.stroke();
+  cx.restore();
 }
 function snakeStart(){
   snake=[[10,10],[9,10],[8,10]];dir=nextDir='right';sScore=0;$('sScore').textContent=0;$('sMsg').textContent='';placeApple();
