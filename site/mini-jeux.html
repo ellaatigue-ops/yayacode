@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Deux mini-jeux gratuits : Pierre-feuille-ciseaux et Morpion.">
+  <title>Deux mini-jeux · YayaCode</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .mini-game{max-width:680px;margin:1.2rem auto}
+    .game-actions{display:flex;justify-content:center;gap:.65rem;flex-wrap:wrap;margin:1.2rem 0}
+    .choice{font-size:2rem;min-width:5rem;min-height:4.5rem}
+    .result{min-height:2rem;text-align:center;font-size:1.2rem;font-weight:700}
+    .board{display:grid;grid-template-columns:repeat(3,minmax(70px,100px));gap:.55rem;justify-content:center;margin:1.2rem auto}
+    .cell{aspect-ratio:1;border:2px solid #d9d2ff;border-radius:16px;background:#fff;color:#6c4bf4;font-size:2.6rem;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(60,40,140,.1)}
+    .cell:hover:enabled{background:#f3f0ff;transform:translateY(-2px)}
+    .cell:disabled{cursor:default}
+    .cell.x{color:#6c4bf4}.cell.o{color:#11b5a4}
+    .score{text-align:center}
+    @media(max-width:420px){.choice{min-width:4rem;padding:.4rem .65rem}}
+  </style>
+</head>
+<body>
+  <main id="main">
+    <p class="kicker">Nouveaux mini-jeux</p>
+    <h1>À toi de jouer ! 🎮</h1>
+    <p class="lead">Deux jeux rapides à jouer directement dans ton navigateur.</p>
+    <p><a class="btn ghost" href="games.html">← Retour à la page des jeux</a></p>
+
+    <section class="card mini-game" aria-labelledby="rps-title">
+      <h2 id="rps-title">✊ Pierre-feuille-ciseaux</h2>
+      <p>Choisis ton coup. L’ordinateur jouera juste après toi !</p>
+      <div class="game-actions" role="group" aria-label="Choisir pierre, feuille ou ciseaux">
+        <button class="btn ghost choice" type="button" data-rps="pierre" aria-label="Pierre">✊</button>
+        <button class="btn ghost choice" type="button" data-rps="feuille" aria-label="Feuille">✋</button>
+        <button class="btn ghost choice" type="button" data-rps="ciseaux" aria-label="Ciseaux">✌️</button>
+      </div>
+      <p id="rpsResult" class="result" aria-live="polite">Choisis pierre, feuille ou ciseaux pour commencer.</p>
+      <p id="rpsScore" class="score stat">Toi : 0 · Ordinateur : 0 · Égalités : 0</p>
+      <div class="game-actions"><button class="btn teal" id="rpsReset" type="button">Remettre les scores à zéro</button></div>
+    </section>
+
+    <section class="card mini-game" aria-labelledby="ttt-title">
+      <h2 id="ttt-title">⭕ Morpion</h2>
+      <p>Tu joues avec <strong>X</strong> contre l’ordinateur, qui joue avec <strong>O</strong>.</p>
+      <div class="board" id="tttBoard" role="group" aria-label="Plateau de morpion">
+        <button class="cell" type="button" data-cell="0" aria-label="Case 1, vide"></button>
+        <button class="cell" type="button" data-cell="1" aria-label="Case 2, vide"></button>
+        <button class="cell" type="button" data-cell="2" aria-label="Case 3, vide"></button>
+        <button class="cell" type="button" data-cell="3" aria-label="Case 4, vide"></button>
+        <button class="cell" type="button" data-cell="4" aria-label="Case 5, vide"></button>
+        <button class="cell" type="button" data-cell="5" aria-label="Case 6, vide"></button>
+        <button class="cell" type="button" data-cell="6" aria-label="Case 7, vide"></button>
+        <button class="cell" type="button" data-cell="7" aria-label="Case 8, vide"></button>
+        <button class="cell" type="button" data-cell="8" aria-label="Case 9, vide"></button>
+      </div>
+      <p id="tttResult" class="result" aria-live="polite">À toi de commencer !</p>
+      <div class="game-actions"><button class="btn teal" id="tttReset" type="button">Nouvelle partie</button></div>
+    </section>
+  </main>
+
+  <script>
+    // Pierre-feuille-ciseaux
+    const rpsLabels={pierre:'✊ Pierre',feuille:'✋ Feuille',ciseaux:'✌️ Ciseaux'};
+    const rpsWins={pierre:'ciseaux',feuille:'pierre',ciseaux:'feuille'};
+    const rpsTotals={player:0,computer:0,ties:0};
+    const rpsResult=document.getElementById('rpsResult');
+    const rpsScore=document.getElementById('rpsScore');
+    function updateRpsScore(){rpsScore.textContent=`Toi : ${rpsTotals.player} · Ordinateur : ${rpsTotals.computer} · Égalités : ${rpsTotals.ties}`;}
+    document.querySelectorAll('[data-rps]').forEach(button=>button.addEventListener('click',()=>{
+      const player=button.dataset.rps;
+      const options=Object.keys(rpsLabels);
+      const computer=options[Math.floor(Math.random()*options.length)];
+      if(player===computer){rpsTotals.ties++;rpsResult.textContent=`Égalité ! Vous avez choisi ${rpsLabels[player]}.`;}
+      else if(rpsWins[player]===computer){rpsTotals.player++;rpsResult.textContent=`Bravo, tu gagnes ! ${rpsLabels[player]} bat ${rpsLabels[computer]}.`;}
+      else{rpsTotals.computer++;rpsResult.textContent=`L’ordinateur gagne : ${rpsLabels[computer]} bat ${rpsLabels[player]}.`;}
+      updateRpsScore();
+    }));
+    document.getElementById('rpsReset').addEventListener('click',()=>{
+      rpsTotals.player=0;rpsTotals.computer=0;rpsTotals.ties=0;updateRpsScore();
+      rpsResult.textContent='Choisis pierre, feuille ou ciseaux pour commencer.';
+    });
+
+    // Morpion contre une IA qui gagne ou bloque quand elle le peut.
+    const cells=[...document.querySelectorAll('[data-cell]')];
+    const tttResult=document.getElementById('tttResult');
+    let board=Array(9).fill('');let gameOver=false;
+    const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    function winner(mark){return lines.some(line=>line.every(i=>board[i]===mark));}
+    function renderBoard(){cells.forEach((cell,i)=>{cell.textContent=board[i];cell.className=`cell${board[i]?' '+board[i].toLowerCase():''}`;cell.disabled=gameOver||Boolean(board[i]);cell.setAttribute('aria-label',`Case ${i+1}, ${board[i]||'vide'}`);});}
+    function finishIfNeeded(){
+      if(winner('X')){tttResult.textContent='Bravo, tu as gagné ! 🎉';gameOver=true;}
+      else if(winner('O')){tttResult.textContent='L’ordinateur a gagné. Essaie encore !';gameOver=true;}
+      else if(board.every(Boolean)){tttResult.textContent='Match nul ! Bien joué.';gameOver=true;}
+      return gameOver;
+    }
+    function computerMove(){
+      const free=board.map((v,i)=>v?null:i).filter(i=>i!==null);
+      if(!free.length)return;
+      function findWinningMove(mark){
+        for(const i of free){board[i]=mark;const wins=winner(mark);board[i]='';if(wins)return i;}
+        return null;
+      }
+      let choice=findWinningMove('O');
+      if(choice===null)choice=findWinningMove('X');
+      if(choice===null&&free.includes(4))choice=4;
+      if(choice===null){const corners=[0,2,6,8].filter(i=>free.includes(i));if(corners.length)choice=corners[Math.floor(Math.random()*corners.length)];}
+      if(choice===null)choice=free[Math.floor(Math.random()*free.length)];
+      board[choice]='O';renderBoard();
+      if(!finishIfNeeded())tttResult.textContent='À toi de jouer !';
+    }
+    cells.forEach(cell=>cell.addEventListener('click',()=>{
+      const i=Number(cell.dataset.cell);if(gameOver||board[i])return;
+      board[i]='X';renderBoard();if(finishIfNeeded())return;
+      tttResult.textContent='L’ordinateur réfléchit…';cells.forEach(b=>b.disabled=true);
+      window.setTimeout(computerMove,350);
+    }));
+    function resetTtt(){board=Array(9).fill('');gameOver=false;tttResult.textContent='À toi de commencer !';renderBoard();}
+    document.getElementById('tttReset').addEventListener('click',resetTtt);
+    renderBoard();
+  </script>
+</body>
+</html>
