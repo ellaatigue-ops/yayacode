@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Pierre-feuille-ciseaux et Morpion · YayaCode</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#211d3b;background:#f7f5ff;--purple:#6c4bf4;--teal:#11a99a;--card:#fff;--muted:#5d5880}
+    *{box-sizing:border-box}body{margin:0;line-height:1.6}main{max-width:850px;margin:auto;padding:1.25rem}a{color:var(--purple)}h1{font-size:clamp(1.7rem,5vw,2.5rem);margin:.3rem 0}.lead{color:var(--muted)}
+    .card{background:var(--card);border-radius:18px;padding:1.2rem;margin:1rem 0;box-shadow:0 6px 20px #3c28801a}.tabs,.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.tabs{margin:1rem 0}.tabs button,.btn,.choice,.cell{font:inherit;font-weight:700;border:0;border-radius:12px;padding:.65rem 1rem;cursor:pointer;background:var(--purple);color:white}.tabs button[aria-pressed=true]{background:var(--teal)}.game[hidden]{display:none}.choices{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap;margin:1.2rem 0}.choice{font-size:1.3rem;min-width:110px}.result{min-height:2rem;text-align:center;font-weight:700}.muted{color:var(--muted)}.board{display:grid;grid-template-columns:repeat(3,minmax(70px,100px));gap:8px;justify-content:center;margin:1rem auto}.cell{aspect-ratio:1;padding:0;background:#efeaff;color:#211d3b;font-size:2rem}.cell:disabled{cursor:default}.score{font-weight:700;color:var(--muted)}button:focus-visible,a:focus-visible{outline:3px solid #ffc93c;outline-offset:3px}
+  </style>
+</head>
+<body>
+<main>
+  <a href="games.html">← Retour aux jeux YayaCode</a>
+  <p class="muted">Deux jeux classiques</p>
+  <h1>🎮 Pierre-feuille-ciseaux et Morpion</h1>
+  <p class="lead">Choisis un jeu et amuse-toi ! Pierre bat les ciseaux, les ciseaux battent la feuille, et la feuille bat la pierre.</p>
+  <div class="tabs" role="tablist" aria-label="Choisir un jeu">
+    <button type="button" role="tab" aria-pressed="true" data-game="rps">✊ Pierre-feuille-ciseaux</button>
+    <button type="button" role="tab" aria-pressed="false" data-game="tic">⭕ Morpion</button>
+  </div>
+  <section class="card game" id="game-rps" aria-labelledby="rps-title">
+    <h2 id="rps-title">✊ Pierre-feuille-ciseaux</h2>
+    <p>Choisis ton coup : pierre (حجر), feuille (ورقة) ou ciseaux (مقص).</p>
+    <div class="choices" aria-label="Ton choix">
+      <button class="choice" type="button" data-pick="rock">✊ Pierre</button>
+      <button class="choice" type="button" data-pick="paper">✋ Feuille</button>
+      <button class="choice" type="button" data-pick="scissors">✌️ Ciseaux</button>
+    </div>
+    <p class="result" id="rps-result" aria-live="polite">À toi de jouer !</p>
+    <p class="score">Toi : <span id="player-score">0</span> · Ordinateur : <span id="computer-score">0</span></p>
+    <button class="btn" type="button" id="rps-reset">Remettre les scores à zéro</button>
+  </section>
+  <section class="card game" id="game-tic" aria-labelledby="tic-title" hidden>
+    <h2 id="tic-title">⭕ Morpion</h2>
+    <p>Tu joues avec <strong>X</strong>, l’ordinateur avec <strong>O</strong>. Aligne trois symboles pour gagner.</p>
+    <div class="board" id="tic-board" role="group" aria-label="Plateau de morpion"></div>
+    <p class="result" id="tic-result" aria-live="polite">À toi de commencer !</p>
+    <button class="btn" type="button" id="tic-reset">Nouvelle partie</button>
+  </section>
+</main>
+<script>
+  const tabs=[...document.querySelectorAll('[data-game]')];
+  tabs.forEach(tab=>tab.addEventListener('click',()=>{
+    tabs.forEach(item=>item.setAttribute('aria-pressed',String(item===tab)));
+    document.querySelectorAll('.game').forEach(section=>section.hidden=section.id!==`game-${tab.dataset.game}`);
+  }));
+
+  const names={rock:'Pierre',paper:'Feuille',scissors:'Ciseaux'};
+  let playerScore=0,computerScore=0;
+  document.querySelectorAll('[data-pick]').forEach(button=>button.addEventListener('click',()=>{
+    const player=button.dataset.pick;
+    const computer=['rock','paper','scissors'][Math.floor(Math.random()*3)];
+    let message=`Tu as choisi ${names[player]}, l’ordinateur ${names[computer]} : `;
+    if(player===computer) message+='égalité !';
+    else if((player==='rock'&&computer==='scissors')||(player==='paper'&&computer==='rock')||(player==='scissors'&&computer==='paper')){playerScore++;message+='tu gagnes !';}
+    else{computerScore++;message+='l’ordinateur gagne !';}
+    document.getElementById('rps-result').textContent=message;
+    document.getElementById('player-score').textContent=playerScore;
+    document.getElementById('computer-score').textContent=computerScore;
+  }));
+  document.getElementById('rps-reset').addEventListener('click',()=>{
+    playerScore=computerScore=0;
+    document.getElementById('player-score').textContent='0';
+    document.getElementById('computer-score').textContent='0';
+    document.getElementById('rps-result').textContent='À toi de jouer !';
+  });
+
+  const board=document.getElementById('tic-board');
+  const result=document.getElementById('tic-result');
+  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  let cells,finished=false;
+  function winner(mark){return wins.some(line=>line.every(index=>cells[index]===mark));}
+  function finish(message){finished=true;result.textContent=message;[...board.children].forEach(cell=>cell.disabled=true);}
+  function computerTurn(){
+    if(finished)return;
+    const open=cells.map((value,index)=>value===''?index:-1).filter(index=>index!==-1);
+    if(!open.length){finish('Égalité !');return;}
+    // Win immediately if possible; otherwise block the player, then choose a free square.
+    let pick=open.find(index=>{cells[index]='O';const winsNow=winner('O');cells[index]='';return winsNow;});
+    if(pick===undefined)pick=open.find(index=>{cells[index]='X';const mustBlock=winner('X');cells[index]='';return mustBlock;});
+    if(pick===undefined)pick=open[Math.floor(Math.random()*open.length)];
+    cells[pick]='O';board.children[pick].textContent='O';board.children[pick].setAttribute('aria-label',`Case ${pick+1} : O`);
+    if(winner('O'))finish('L’ordinateur a gagné. Réessaie !');
+    else if(cells.every(Boolean))finish('Égalité !');
+  }
+  function startTic(){
+    cells=Array(9).fill('');finished=false;result.textContent='À toi de commencer !';board.replaceChildren();
+    cells.forEach((_,index)=>{
+      const cell=document.createElement('button');cell.type='button';cell.className='cell';cell.setAttribute('aria-label',`Case ${index+1}, vide`);
+      cell.addEventListener('click',()=>{
+        if(finished||cells[index])return;
+        cells[index]='X';cell.textContent='X';cell.setAttribute('aria-label',`Case ${index+1} : X`);cell.disabled=true;
+        if(winner('X')){finish('Bravo, tu as gagné !');return;}
+        if(cells.every(Boolean)){finish('Égalité !');return;}
+        result.textContent='Au tour de l’ordinateur…';setTimeout(computerTurn,300);
+      });
+      board.appendChild(cell);
+    });
+  }
+  document.getElementById('tic-reset').addEventListener('click',startTic);
+  startTic();
+</script>
+</body>
+</html>
