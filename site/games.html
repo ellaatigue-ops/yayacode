@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jeux · YayaCode</title>
-<meta name="description" content="Joue aux jeux YayaCode : calcul, mémoire, serpent, devinette, pierre-feuille-ciseaux et morpion.">
+<meta name="description" content="Jeux YayaCode">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
 <script src="js/i18n.js"></script>
 <link rel="stylesheet" href="css/style.css">
 <style>
-[lang="fr"] [lang="ar"],[lang="ar"] [lang="fr"]{display:none!important}
-.rps-choices{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap;margin:1rem 0}.rps-choice{font-size:1.6rem;min-width:92px}.rps-result{min-height:2.2rem;text-align:center;font-weight:700}.ttt-board{display:grid;grid-template-columns:repeat(3,minmax(64px,90px));gap:.5rem;justify-content:center;margin:1rem auto}.ttt-cell{aspect-ratio:1;border:2px solid #d9d2ff;border-radius:14px;background:#fff;color:var(--purple);font-size:2.3rem;font-weight:800;cursor:pointer}.ttt-cell:disabled{cursor:default}.ttt-cell.win{background:#dcfce7;border-color:var(--green)}.game{display:none}.game.on{display:block}
+.rps-choices{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap}.rps-choice{font-size:1.6rem;min-width:92px}.rps-result{min-height:2.2rem;text-align:center;font-weight:700}.ttt-board{display:grid;grid-template-columns:repeat(3,minmax(64px,90px));gap:.5rem;justify-content:center;margin:1rem auto}.ttt-cell{aspect-ratio:1;border:2px solid #d9d2ff;border-radius:14px;background:#fff;color:var(--purple);font-size:2.3rem;font-weight:800;cursor:pointer}.ttt-cell:disabled{cursor:default}.ttt-cell.win{background:#dcfce7;border-color:var(--green)}
 </style>
 </head>
 <body>
@@ -25,13 +24,13 @@
 <li><a href="quiz.html"><span lang="fr">Culture générale</span><span lang="ar">الثقافة العامة</span></a></li>
 <li><a href="projects.html"><span lang="fr">Mes projets</span><span lang="ar">مشاريعي</span></a></li>
 </ul></nav>
-<div class="lang-switch" role="group" aria-label="Langue / اللغة"><button type="button" data-setlang="fr" aria-pressed="true">FR</button><span aria-hidden="true">|</span><button type="button" data-setlang="ar" aria-pressed="false">ع</button></div>
+<div class="lang-switch" role="group"><button type="button" data-setlang="fr" aria-pressed="true">FR</button><span aria-hidden="true">|</span><button type="button" data-setlang="ar" aria-pressed="false">ع</button></div>
 </div></header>
 <main id="main">
 <p class="kicker"><span lang="fr">Les jeux</span><span lang="ar">الألعاب</span></p>
 <h1><span lang="fr">Des jeux faits avec du code 🎮</span><span lang="ar">ألعاب صنعتها بالكود 🎮</span></h1>
 <p class="lead"><span lang="fr">Choisis un jeu et amuse-toi !</span><span lang="ar">اختر لعبة واستمتع!</span></p>
-<div class="row" role="tablist" id="gameTabs" aria-label="Jeux">
+<div class="row" role="tablist" id="gameTabs">
 <button class="btn" type="button" data-g="math"><span lang="fr">➗ Course de calcul</span><span lang="ar">➗ سباق الحساب</span></button>
 <button class="btn ghost" type="button" data-g="memory"><span lang="fr">🃏 Cartes mémoire</span><span lang="ar">🃏 بطاقات الذاكرة</span></button>
 <button class="btn ghost" type="button" data-g="snake"><span lang="fr">🐍 Serpent</span><span lang="ar">🐍 الثعبان</span></button>
@@ -44,84 +43,23 @@
 <h2><span lang="fr">➗ Course de calcul</span><span lang="ar">➗ سباق الحساب</span></h2>
 <p><span lang="fr">Réponds au plus grand nombre d’opérations en 60 secondes.</span><span lang="ar">أجب عن أكبر عدد من العمليات في 60 ثانية.</span></p>
 <div class="row"><span class="stat"><span lang="fr">Temps :</span><span lang="ar">الوقت:</span> <span id="mTime">60</span></span><span class="stat"><span lang="fr">Score :</span><span lang="ar">النقاط:</span> <span id="mScore">0</span></span><span class="stat"><span lang="fr">Record :</span><span lang="ar">أفضل نتيجة:</span> <span id="mBest">0</span></span></div>
-<div class="big" id="mQ">Clique sur « Commencer »</div>
-<div class="row" style="justify-content:center"><input class="answer" id="mA" inputmode="numeric" autocomplete="off" aria-label="Réponse / الجواب" disabled><button class="btn teal" id="mStart" type="button"><span lang="fr">Commencer</span><span lang="ar">ابدأ</span></button></div><p id="mMsg" style="text-align:center"></p>
+<div class="big" id="mQ"></div><div class="row" style="justify-content:center"><input class="answer" id="mA" inputmode="numeric" autocomplete="off" disabled><button class="btn teal" id="mStart" type="button"><span lang="fr">Commencer</span><span lang="ar">ابدأ</span></button></div><p id="mMsg" style="text-align:center"></p>
 </section>
 
-<section class="card game" id="g-memory">
-<h2><span lang="fr">🃏 Cartes mémoire</span><span lang="ar">🃏 بطاقات الذاكرة</span></h2>
-<p><span lang="fr">Retourne deux cartes et trouve toutes les paires.</span><span lang="ar">اقلب بطاقتين وابحث عن كل الأزواج المتشابهة.</span></p>
-<div class="row"><span class="stat"><span lang="fr">Essais :</span><span lang="ar">المحاولات:</span> <span id="memMoves">0</span></span><span class="stat"><span lang="fr">Paires :</span><span lang="ar">الأزواج:</span> <span id="memPairs">0</span>/8</span><button class="btn ghost" id="memNew" type="button"><span lang="fr">Nouvelle partie</span><span lang="ar">لعبة جديدة</span></button></div>
-<div class="mem" id="memBoard"></div><p id="memMsg" style="text-align:center"></p>
-</section>
+<section class="card game" id="g-memory"><h2><span lang="fr">🃏 Cartes mémoire</span><span lang="ar">🃏 بطاقات الذاكرة</span></h2><p><span lang="fr">Retourne deux cartes et trouve toutes les paires.</span><span lang="ar">اقلب بطاقتين وابحث عن كل الأزواج.</span></p><div class="row"><span class="stat"><span lang="fr">Essais :</span><span lang="ar">المحاولات:</span> <span id="memMoves">0</span></span><span class="stat"><span lang="fr">Paires :</span><span lang="ar">الأزواج:</span> <span id="memPairs">0</span>/8</span><button class="btn ghost" id="memNew" type="button"><span lang="fr">Nouvelle partie</span><span lang="ar">لعبة جديدة</span></button></div><div class="mem" id="memBoard"></div><p id="memMsg" style="text-align:center"></p></section>
 
-<section class="card game" id="g-snake">
-<h2><span lang="fr">🐍 Serpent</span><span lang="ar">🐍 الثعبان</span></h2>
-<p><span lang="fr">Mange les pommes sans toucher les murs ni ta queue. Utilise les flèches, les boutons ou glisse sur l’écran.</span><span lang="ar">كُل التفاح ولا تصطدم بالجدار أو بنفسك. استعمل الأسهم أو الأزرار أو اسحب بإصبعك.</span></p>
-<div class="row"><span class="stat"><span lang="fr">Score :</span><span lang="ar">النقاط:</span> <span id="sScore">0</span></span><span class="stat"><span lang="fr">Record :</span><span lang="ar">أفضل نتيجة:</span> <span id="sBest">0</span></span><button class="btn teal" id="sStart" type="button"><span lang="fr">Commencer</span><span lang="ar">ابدأ</span></button></div>
-<canvas id="snake" width="400" height="400" aria-label="Jeu du serpent / لعبة الثعبان"></canvas>
-<div class="pad"><span></span><button class="btn ghost" data-d="up" aria-label="Haut / أعلى">⬆</button><span></span><button class="btn ghost" data-d="left" aria-label="Gauche / يسار">⬅</button><button class="btn ghost" data-d="down" aria-label="Bas / أسفل">⬇</button><button class="btn ghost" data-d="right" aria-label="Droite / يمين">➡</button></div><p id="sMsg" style="text-align:center"></p>
-</section>
+<section class="card game" id="g-snake"><h2><span lang="fr">🐍 Serpent</span><span lang="ar">🐍 الثعبان</span></h2><p><span lang="fr">Mange les pommes sans toucher les murs ni ta queue.</span><span lang="ar">كُل التفاح ولا تصطدم بالجدار أو بنفسك.</span></p><div class="row"><span class="stat"><span lang="fr">Score :</span><span lang="ar">النقاط:</span> <span id="sScore">0</span></span><span class="stat"><span lang="fr">Record :</span><span lang="ar">أفضل نتيجة:</span> <span id="sBest">0</span></span><button class="btn teal" id="sStart" type="button"><span lang="fr">Commencer</span><span lang="ar">ابدأ</span></button></div><canvas id="snake" width="400" height="400"></canvas><div class="pad"><span></span><button class="btn ghost" data-d="up">⬆</button><span></span><button class="btn ghost" data-d="left">⬅</button><button class="btn ghost" data-d="down">⬇</button><button class="btn ghost" data-d="right">➡</button></div><p id="sMsg" style="text-align:center"></p></section>
 
-<section class="card game" id="g-guess">
-<h2><span lang="fr">🔢 Devine le nombre</span><span lang="ar">🔢 خمّن الرقم</span></h2>
-<p><span lang="fr">L’ordinateur a choisi un nombre entre 1 et 100. À toi de le trouver !</span><span lang="ar">اختار الحاسوب رقمًا بين 1 و100. حاول أن تجده!</span></p>
-<div class="row" style="justify-content:center"><input class="answer" id="gA" inputmode="numeric" autocomplete="off" aria-label="Ton nombre / تخمينك"><button class="btn teal" id="gTry" type="button"><span lang="fr">Essayer</span><span lang="ar">جرّب</span></button><button class="btn ghost" id="gNew" type="button"><span lang="fr">Nouveau nombre</span><span lang="ar">رقم جديد</span></button></div>
-<p class="big" id="gMsg" style="font-size:1.4rem;direction:inherit"><span lang="fr">À toi de deviner !</span><span lang="ar">ابدأ بالتخمين!</span></p><p class="stat" style="text-align:center"><span lang="fr">Essais :</span><span lang="ar">المحاولات:</span> <span id="gCount">0</span></p>
-</section>
+<section class="card game" id="g-guess"><h2><span lang="fr">🔢 Devine le nombre</span><span lang="ar">🔢 خمّن الرقم</span></h2><p><span lang="fr">Trouve le nombre secret entre 1 et 100.</span><span lang="ar">جد الرقم السري بين 1 و100.</span></p><div class="row" style="justify-content:center"><input class="answer" id="gA" inputmode="numeric" autocomplete="off"><button class="btn teal" id="gTry" type="button"><span lang="fr">Essayer</span><span lang="ar">جرّب</span></button><button class="btn ghost" id="gNew" type="button"><span lang="fr">Nouveau nombre</span><span lang="ar">رقم جديد</span></button></div><p class="big" id="gMsg" style="font-size:1.4rem"><span lang="fr">À toi de deviner !</span><span lang="ar">ابدأ بالتخمين!</span></p><p class="stat" style="text-align:center"><span lang="fr">Essais :</span><span lang="ar">المحاولات:</span> <span id="gCount">0</span></p></section>
 
-<section class="card game" id="g-rps">
-<h2><span lang="fr">✊ Pierre-feuille-ciseaux</span><span lang="ar">✊ حجر-ورقة-مقص</span></h2>
-<p><span lang="fr">Choisis ton coup contre l’ordinateur.</span><span lang="ar">اختر حركتك لتلعب ضد الحاسوب.</span></p>
-<div class="rps-choices" role="group" aria-label="Choisir un coup / اختر حركة">
-<button class="btn rps-choice" type="button" data-rps="rock" aria-label="Pierre / حجر">✊<br><small><span lang="fr">Pierre</span><span lang="ar">حجر</span></small></button>
-<button class="btn rps-choice" type="button" data-rps="paper" aria-label="Feuille / ورقة">✋<br><small><span lang="fr">Feuille</span><span lang="ar">ورقة</span></small></button>
-<button class="btn rps-choice" type="button" data-rps="scissors" aria-label="Ciseaux / مقص">✌️<br><small><span lang="fr">Ciseaux</span><span lang="ar">مقص</span></small></button>
-</div>
-<p class="rps-result" id="rpsResult" aria-live="polite"><span lang="fr">À toi de jouer !</span><span lang="ar">اختر لتبدأ!</span></p>
-<p class="stat" style="text-align:center"><span lang="fr">Toi :</span><span lang="ar">أنت:</span> <span id="rpsPlayer">0</span> · <span lang="fr">Ordinateur :</span><span lang="ar">الحاسوب:</span> <span id="rpsComputer">0</span> · <span lang="fr">Égalités :</span><span lang="ar">تعادلات:</span> <span id="rpsTies">0</span></p>
-<button class="btn ghost" type="button" id="rpsReset"><span lang="fr">Réinitialiser les scores</span><span lang="ar">إعادة ضبط النقاط</span></button>
-</section>
+<section class="card game" id="g-rps"><h2><span lang="fr">✊ Pierre-feuille-ciseaux</span><span lang="ar">✊ حجر-ورقة-مقص</span></h2><div class="rps-choices"><button class="btn rps-choice" type="button" data-rps="rock">✊<br><small><span lang="fr">Pierre</span><span lang="ar">حجر</span></small></button><button class="btn rps-choice" type="button" data-rps="paper">✋<br><small><span lang="fr">Feuille</span><span lang="ar">ورقة</span></small></button><button class="btn rps-choice" type="button" data-rps="scissors">✌️<br><small><span lang="fr">Ciseaux</span><span lang="ar">مقص</span></small></button></div><p class="rps-result" id="rpsResult" aria-live="polite"><span lang="fr">À toi de jouer !</span><span lang="ar">اختر لتبدأ!</span></p><p class="stat" style="text-align:center"><span lang="fr">Toi :</span><span lang="ar">أنت:</span> <span id="rpsPlayer">0</span> · <span lang="fr">Ordinateur :</span><span lang="ar">الحاسوب:</span> <span id="rpsComputer">0</span> · <span lang="fr">Égalités :</span><span lang="ar">تعادلات:</span> <span id="rpsTies">0</span></p><button class="btn ghost" type="button" id="rpsReset"><span lang="fr">Remettre à zéro</span><span lang="ar">إعادة الضبط</span></button></section>
 
-<section class="card game" id="g-ttt">
-<h2><span lang="fr">⭕ Morpion</span><span lang="ar">⭕ إكس-أو</span></h2>
-<p class="stat" style="text-align:center"><span lang="fr">Tu joues avec X contre l’ordinateur (O).</span><span lang="ar">تلعب بـ X ضد الحاسوب (O).</span></p>
-<div class="ttt-board" id="tttBoard" role="group" aria-label="Plateau de morpion / لوحة إكس-أو"></div>
-<p class="rps-result" id="tttResult" aria-live="polite"><span lang="fr">À toi de commencer !</span><span lang="ar">ابدأ اللعب!</span></p>
-<button class="btn teal" type="button" id="tttReset"><span lang="fr">Nouvelle partie</span><span lang="ar">لعبة جديدة</span></button>
-</section>
+<section class="card game" id="g-ttt"><h2><span lang="fr">⭕ Morpion</span><span lang="ar">⭕ إكس-أو</span></h2><p class="stat" style="text-align:center"><span lang="fr">Tu joues avec X contre l’ordinateur (O).</span><span lang="ar">تلعب بـ X ضد الحاسوب (O).</span></p><div class="ttt-board" id="tttBoard"></div><p class="rps-result" id="tttResult" aria-live="polite"><span lang="fr">À toi de commencer !</span><span lang="ar">ابدأ اللعب!</span></p><button class="btn" type="button" id="tttReset"><span lang="fr">Nouvelle partie</span><span lang="ar">لعبة جديدة</span></button></section>
 </main>
 <footer><span lang="fr">© 2026 YayaCode · Le site de Ghaith · Sans publicité ni pistage · Supervisé par un parent</span><span lang="ar">© 2026 YayaCode · موقع غيث · بلا إعلانات ولا تتبع · يشرف عليه أحد الوالدين</span></footer>
 <script src="js/games.js"></script>
 <script>
-(()=>{
-  const t=id=>document.getElementById(id);
-  let player=0,computer=0,ties=0;
-  const labels={rock:['Pierre','حجر'],paper:['Feuille','ورقة'],scissors:['Ciseaux','مقص']};
-  const beats={rock:'scissors',paper:'rock',scissors:'paper'};
-  document.querySelectorAll('[data-rps]').forEach(button=>button.addEventListener('click',()=>{
-    const mine=button.dataset.rps,his=['rock','paper','scissors'][Math.floor(Math.random()*3)];
-    const fr=`Toi : ${labels[mine][0]} · Ordinateur : ${labels[his][0]} — `;
-    const ar=`أنت: ${labels[mine][1]} · الحاسوب: ${labels[his][1]} — `;
-    let resultFr,resultAr;
-    if(mine===his){ties++;resultFr='égalité !';resultAr='تعادل!';}
-    else if(beats[mine]===his){player++;resultFr='tu gagnes !';resultAr='لقد فزت!';}
-    else{computer++;resultFr='l’ordinateur gagne !';resultAr='فاز الحاسوب!';}
-    t('rpsResult').textContent=(window.LANG==='ar'?ar+resultAr:fr+resultFr);
-    t('rpsPlayer').textContent=player;t('rpsComputer').textContent=computer;t('rpsTies').textContent=ties;
-  }));
-  t('rpsReset').addEventListener('click',()=>{player=computer=ties=0;t('rpsPlayer').textContent=t('rpsComputer').textContent=t('rpsTies').textContent='0';t('rpsResult').textContent=window.LANG==='ar'?'اختر لتبدأ!':'À toi de jouer !';});
-  const cells=[];let boardLocked=false;
-  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-  function winner(mark){return wins.find(line=>line.every(i=>cells[i]===mark));}
-  function startTic(){cells.length=0;cells.push(...Array(9).fill(''));boardLocked=false;t('tttResult').textContent=window.LANG==='ar'?'ابدأ اللعب!':'À toi de commencer !';t('tttBoard').replaceChildren();
-    for(let i=0;i<9;i++){const cell=document.createElement('button');cell.type='button';cell.className='ttt-cell';cell.setAttribute('aria-label',`${window.LANG==='ar'?'الخانة':'Case'} ${i+1}`);cell.addEventListener('click',()=>playerMove(i,cell));t('tttBoard').appendChild(cell);}
-  }
-  function playerMove(i,cell){if(boardLocked||cells[i])return;cells[i]='X';cell.textContent='X';cell.disabled=true;const line=winner('X');if(line){finishTic(window.LANG==='ar'?'أحسنت، لقد فزت!':'Bravo, tu as gagné !',line);return;}if(cells.every(Boolean)){finishTic(window.LANG==='ar'?'تعادل!':'Match nul !');return;}boardLocked=true;t('tttResult').textContent=window.LANG==='ar'?'الحاسوب يفكر…':'L’ordinateur réfléchit…';window.setTimeout(computerMove,300);}
-  function computerMove(){const free=cells.map((v,i)=>v?'':i).filter(v=>v!=='');let choice=free.find(i=>{cells[i]='O';const win=winner('O');cells[i]='';return win;});if(choice===undefined)choice=free.find(i=>{cells[i]='X';const win=winner('X');cells[i]='';return win;});if(choice===undefined&&cells[4]==='')choice=4;if(choice===undefined)choice=free[0];cells[choice]='O';const cell=t('tttBoard').children[choice];cell.textContent='O';cell.disabled=true;const line=winner('O');if(line){finishTic(window.LANG==='ar'?'فاز الحاسوب. حاول مرة أخرى!':'L’ordinateur a gagné. Essaie encore !',line);return;}if(cells.every(Boolean)){finishTic(window.LANG==='ar'?'تعادل!':'Match nul !');return;}boardLocked=false;t('tttResult').textContent=window.LANG==='ar'?'دورك الآن!':'À toi de jouer !';}
-  function finishTic(text,line){boardLocked=true;t('tttResult').textContent=text;[...t('tttBoard').children].forEach(c=>c.disabled=true);if(line)line.forEach(i=>t('tttBoard').children[i].classList.add('win'));}
-  t('tttReset').addEventListener('click',startTic);startTic();
-})();
+(()=>{const $=id=>document.getElementById(id);let player=0,computer=0,ties=0;const labels={rock:['Pierre','حجر'],paper:['Feuille','ورقة'],scissors:['Ciseaux','مقص']},beats={rock:'scissors',paper:'rock',scissors:'paper'};document.querySelectorAll('[data-rps]').forEach(b=>b.onclick=()=>{const mine=b.dataset.rps,his=['rock','paper','scissors'][Math.floor(Math.random()*3)];let fr=`Toi : ${labels[mine][0]} · Ordinateur : ${labels[his][0]} — `,ar=`أنت: ${labels[mine][1]} · الحاسوب: ${labels[his][1]} — `;if(mine===his){ties++;fr+='égalité !';ar+='تعادل!';}else if(beats[mine]===his){player++;fr+='tu gagnes !';ar+='فزت!';}else{computer++;fr+='l’ordinateur gagne !';ar+='فاز الحاسوب!';}$('rpsResult').textContent=LANG==='ar'?ar:fr;$('rpsPlayer').textContent=player;$('rpsComputer').textContent=computer;$('rpsTies').textContent=ties;});$('rpsReset').onclick=()=>{player=computer=ties=0;$('rpsPlayer').textContent=$('rpsComputer').textContent=$('rpsTies').textContent='0';$('rpsResult').textContent=LANG==='ar'?'اختر لتبدأ!':'À toi de jouer !';};const cells=[];let locked=false;const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];function winner(mark){return wins.find(line=>line.every(i=>cells[i]===mark));}function start(){cells.splice(0,cells.length,...Array(9).fill(''));locked=false;$('tttResult').textContent=LANG==='ar'?'ابدأ اللعب!':'À toi de commencer !';$('tttBoard').replaceChildren();for(let i=0;i<9;i++){const c=document.createElement('button');c.type='button';c.className='ttt-cell';c.onclick=()=>move(i,c);$('tttBoard').appendChild(c);}}function move(i,c){if(locked||cells[i])return;cells[i]='X';c.textContent='X';c.disabled=true;let line=winner('X');if(line)return finish(LANG==='ar'?'لقد فزت!':'Bravo, tu as gagné !',line);if(cells.every(Boolean))return finish(LANG==='ar'?'تعادل!':'Match nul !');locked=true;$('tttResult').textContent=LANG==='ar'?'الحاسوب يفكر…':'L’ordinateur réfléchit…';setTimeout(computer,300);}function computer(){const free=cells.map((v,i)=>v?'':i).filter(v=>v!=='');let choice=free.find(i=>{cells[i]='O';let w=winner('O');cells[i]='';return w;});if(choice===undefined)choice=free.find(i=>{cells[i]='X';let w=winner('X');cells[i]='';return w;});if(choice===undefined&&cells[4]==='')choice=4;if(choice===undefined)choice=free[0];cells[choice]='O';const c=$('tttBoard').children[choice];c.textContent='O';c.disabled=true;const line=winner('O');if(line)return finish(LANG==='ar'?'فاز الحاسوب!':'L’ordinateur a gagné.',line);if(cells.every(Boolean))return finish(LANG==='ar'?'تعادل!':'Match nul !');locked=false;$('tttResult').textContent=LANG==='ar'?'دورك!':'À toi de jouer !';}function finish(text,line){locked=true;$('tttResult').textContent=text;[...$('tttBoard').children].forEach(c=>c.disabled=true);if(line)line.forEach(i=>$('tttBoard').children[i].classList.add('win'));}$('tttReset').onclick=start;start();})();
 </script>
 </body>
 </html>
