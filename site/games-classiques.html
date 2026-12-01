@@ -85,6 +85,7 @@
     cells[pick]='O';board.children[pick].textContent='O';board.children[pick].setAttribute('aria-label',`Case ${pick+1} : O`);
     if(winner('O'))finish('L’ordinateur a gagné. Réessaie !');
     else if(cells.every(Boolean))finish('Égalité !');
+    else result.textContent='À toi de jouer !';
   }
   function startTic(){
     cells=Array(9).fill('');finished=false;result.textContent='À toi de commencer !';board.replaceChildren();
