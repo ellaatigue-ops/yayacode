@@ -1,10 +1,3 @@
-// Charge les exercices guidés après le runner et les leçons existantes.
-(()=>{
-  const script=document.createElement('script');
-  script.src='js/lesson-practice.js';
-  document.body.appendChild(script);
-})();
-
 // Exécute le code JavaScript dans une iframe isolée (sandbox) et récupère les console.log.
 (function(){
   // Limite les boucles simples afin qu'un exercice ne bloque pas la page.
