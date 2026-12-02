@@ -1,9 +1,9 @@
 // Exercices guidés à compléter / تمارين موجهة لإكمال الدروس.
 (()=>{
-  const lessons=[
+  const PRACTICE_LESSONS=[
     {
       title:['1. Variables et affichage','1. المتغيّرات والطباعة'],
-      description:['Crée une variable name contenant « Ghaith », puis affiche « Bonjour Ghaith ! » avec console.log.','أنشئ متغيّرًا اسمه name يحتوي على « Ghaith »، ثم اطبع « Hello Ghaith! » باستعمال console.log.'],
+      description:['Crée une variable name contenant « Ghaith », puis affiche « Bonjour Ghaith ! ».','أنشئ متغيّرًا اسمه name يحتوي على « Ghaith »، ثم اطبع « Hello Ghaith! ».'],
       starter:'const name = "Ghaith";\n// Complète la ligne suivante\n',
       starterAr:'const name = "Ghaith";\n// أكمل السطر التالي\n',
       expected:['Bonjour Ghaith !','Hello Ghaith!'],
@@ -27,7 +27,7 @@
     },
     {
       title:['4. Fonctions','4. الدوال'],
-      description:['Écris une fonction double(n) qui renvoie n multiplié par 2. Le test affiche 14.','اكتب دالة double(n) تُرجع n مضروبًا في 2. الاختبار يطبع 14.'],
+      description:['Écris une fonction double(n) qui renvoie n multiplié par 2. Le test doit afficher 14.','اكتب دالة double(n) تُرجع n مضروبًا في 2. يجب أن يطبع الاختبار 14.'],
       starter:'function double(n) {\n  // Retourne le double de n\n}\nconsole.log(double(7));\n',
       starterAr:'function double(n) {\n  // أرجع ضعف n\n}\nconsole.log(double(7));\n',
       expected:['14','14'],
@@ -42,34 +42,62 @@
       hint:['Utilise for (const fruit of fruits) puis console.log(fruit).','استعمل for (const fruit of fruits) ثم console.log(fruit).']
     }
   ];
-  const lang=()=>window.LANG==='ar'?1:0;
-  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const langIndex=()=>window.LANG==='ar'?1:0;
+  const escapeHtml=value=>value.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  const lessonsContainer=document.getElementById('lessons');
+  if(!lessonsContainer)return;
+
   const section=document.createElement('section');
   section.id='guidedLessons';
-  section.innerHTML=`<h2>${lang()?'🧩 أكمل الدرس بنفسك':'🧩 À toi de compléter les leçons'}</h2><p class="lead">${lang()?'اقرأ المطلوب، أكمل الكود، ثم تحقّق من النتيجة.':'Lis la consigne, complète le code, puis vérifie le résultat.'}</p><div id="guidedLessonCards"></div>`;
-  const lessons=document.getElementById('lessons');
-  if(!lessons)return;
-  lessons.insertAdjacentElement('afterend',section);
+  section.innerHTML='<h2></h2><p class="lead"></p><div id="guidedLessonCards"></div>';
+  lessonsContainer.insertAdjacentElement('afterend',section);
+
   function render(){
-    const ar=lang()===1;
-    section.querySelector('h2').textContent=ar?'🧩 أكمل الدرس بنفسك':'🧩 À toi de compléter les leçons';
-    section.querySelector('.lead').textContent=ar?'اقرأ المطلوب، أكمل الكود، ثم تحقّق من النتيجة.':'Lis la consigne, complète le code, puis vérifie le résultat.';
-    section.querySelector('#guidedLessonCards').innerHTML=lessons.map((lesson,i)=>{
-      const starter=ar?lesson.starterAr:lesson.starter;
-      return `<article class="card guided-card" data-index="${i}"><h3>${lesson.title[ar?1:0]}</h3><p>${lesson.description[ar?1:0]}</p><label class="stat">${ar?'أكمل الكود:':'Complète le code :'}</label><textarea class="editor guided-editor" rows="${starter.split('\n').length+2}" spellcheck="false" aria-label="${ar?'محرر التمرين':'Éditeur de l’exercice'}">${esc(starter)}</textarea><div class="row" style="margin-top:.5rem"><button type="button" class="btn teal guided-check">${ar?'تحقّق ✔':'Vérifier ✔'}</button><button type="button" class="btn ghost guided-hint">${ar?'تلميح 💡':'Indice 💡'}</button><button type="button" class="btn ghost guided-reset">${ar?'إعادة الكود':'Réinitialiser'}</button></div><p class="guided-feedback" aria-live="polite"></p><details class="hint guided-hint-box"><summary>${ar?'تلميح':'Indice'}</summary><p>${lesson.hint[ar?1:0]}</p></details><pre class="output guided-output" aria-live="polite"></pre></article>`;
+    const language=langIndex();
+    const isArabic=language===1;
+    section.querySelector('h2').textContent=isArabic?'🧩 أكمل الدروس بنفسك':'🧩 À toi de compléter les leçons';
+    section.querySelector('.lead').textContent=isArabic?'اقرأ المطلوب، أكمل الكود، ثم تحقّق من النتيجة.':'Lis la consigne, complète le code, puis vérifie le résultat.';
+    section.querySelector('#guidedLessonCards').innerHTML=PRACTICE_LESSONS.map((lesson,index)=>{
+      const starter=isArabic?lesson.starterAr:lesson.starter;
+      return `<article class="card guided-card" data-index="${index}">
+        <h3>${lesson.title[language]}</h3><p>${lesson.description[language]}</p>
+        <label class="stat">${isArabic?'أكمل الكود:':'Complète le code :'}</label>
+        <textarea class="editor guided-editor" rows="${starter.split('\n').length+2}" spellcheck="false" aria-label="${isArabic?'محرر التمرين':'Éditeur de l’exercice'}">${escapeHtml(starter)}</textarea>
+        <div class="row" style="margin-top:.5rem">
+          <button type="button" class="btn teal guided-check">${isArabic?'تحقّق ✔':'Vérifier ✔'}</button>
+          <button type="button" class="btn ghost guided-hint">${isArabic?'تلميح 💡':'Indice 💡'}</button>
+          <button type="button" class="btn ghost guided-reset">${isArabic?'إعادة الكود':'Réinitialiser'}</button>
+        </div>
+        <p class="guided-feedback" aria-live="polite"></p>
+        <details class="hint guided-hint-box"><summary>${isArabic?'تلميح':'Indice'}</summary><p>${lesson.hint[language]}</p></details>
+        <pre class="output guided-output" aria-live="polite"></pre>
+      </article>`;
     }).join('');
-    section.querySelectorAll('.guided-card').forEach((card,i)=>{
-      const editor=card.querySelector('.guided-editor'),out=card.querySelector('.guided-output'),feedback=card.querySelector('.guided-feedback');
-      editor.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();editor.setRangeText('  ',editor.selectionStart,editor.selectionEnd,'end');}if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();card.querySelector('.guided-check').click();}});
-      card.querySelector('.guided-check').onclick=()=>runCode(editor.value,(lines,error)=>{
-        showOutput(out,lines,error);
-        const expected=lessons[i].expected[ar?1:0];
-        const ok=!error&&lines.join('\n').trim()===expected;
-        feedback.textContent=error?(ar?'يوجد خطأ في الكود. اقرأ رسالة الخطأ وحاول مجددًا.':'Il y a une erreur. Lis le message et réessaie.'):(ok?(ar?'✅ أحسنت! النتيجة صحيحة.':'✅ Bravo, le résultat est correct !'):(ar?'ليس بعد، قارن النتيجة المطلوبة وحاول مجددًا.':'Pas encore : compare le résultat attendu et réessaie.'));
-        feedback.className='guided-feedback '+(ok?'badge ok':'badge no');
+
+    section.querySelectorAll('.guided-card').forEach((card,index)=>{
+      const editor=card.querySelector('.guided-editor');
+      const output=card.querySelector('.guided-output');
+      const feedback=card.querySelector('.guided-feedback');
+      editor.addEventListener('keydown',event=>{
+        if(event.key==='Tab'){event.preventDefault();editor.setRangeText('  ',editor.selectionStart,editor.selectionEnd,'end');}
+        if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();card.querySelector('.guided-check').click();}
       });
-      card.querySelector('.guided-hint').onclick=()=>card.querySelector('.guided-hint-box').open=true;
-      card.querySelector('.guided-reset').onclick=()=>{editor.value=ar?lessons[i].starterAr:lessons[i].starter;out.textContent='';feedback.textContent='';feedback.className='guided-feedback';};
+      card.querySelector('.guided-check').onclick=()=>runCode(editor.value,(lines,error)=>{
+        showOutput(output,lines,error);
+        const expected=PRACTICE_LESSONS[index].expected[language];
+        const correct=!error&&lines.join('\n').trim()===expected;
+        feedback.textContent=error
+          ?(isArabic?'يوجد خطأ في الكود. اقرأ رسالة الخطأ وحاول مجددًا.':'Il y a une erreur. Lis le message et réessaie.')
+          :(correct
+            ?(isArabic?'✅ أحسنت! النتيجة صحيحة.':'✅ Bravo, le résultat est correct !')
+            :(isArabic?'ليس بعد، قارن النتيجة المطلوبة وحاول مجددًا.':'Pas encore : compare le résultat attendu et réessaie.'));
+        feedback.className='guided-feedback badge '+(correct?'ok':'no');
+      });
+      card.querySelector('.guided-hint').onclick=()=>{card.querySelector('.guided-hint-box').open=true;};
+      card.querySelector('.guided-reset').onclick=()=>{
+        editor.value=isArabic?PRACTICE_LESSONS[index].starterAr:PRACTICE_LESSONS[index].starter;
+        output.textContent='';feedback.textContent='';feedback.className='guided-feedback';
+      };
     });
   }
   render();
