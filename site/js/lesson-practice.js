@@ -1,102 +1,81 @@
-// Exercices guidés à compléter / تمارين موجهة لإكمال الدروس.
+// Parcours progressif de JavaScript avec exercices à compléter / مسار تدريجي لتعلّم JavaScript مع تمارين.
 (()=>{
-  const PRACTICE_LESSONS=[
-    {
-      title:['1. Variables et affichage','1. المتغيّرات والطباعة'],
-      description:['Crée une variable name contenant « Ghaith », puis affiche « Bonjour Ghaith ! ».','أنشئ متغيّرًا اسمه name يحتوي على « Ghaith »، ثم اطبع « Hello Ghaith! ».'],
-      starter:'const name = "Ghaith";\n// Complète la ligne suivante\n',
-      starterAr:'const name = "Ghaith";\n// أكمل السطر التالي\n',
-      expected:['Bonjour Ghaith !','Hello Ghaith!'],
-      hint:['Utilise console.log("Bonjour " + name + " !");','استعمل console.log("Hello " + name + "!");']
-    },
-    {
-      title:['2. Conditions','2. الشروط'],
-      description:['Si score est supérieur ou égal à 10, affiche « Gagné ! », sinon affiche « Réessaie ! ».','إذا كانت score أكبر من أو تساوي 10، اطبع « فزت! »، وإلا اطبع « حاول مرة أخرى! ».'],
-      starter:'const score = 12;\n// Écris la condition if / else ici\n',
-      starterAr:'const score = 12;\n// اكتب الشرط if / else هنا\n',
-      expected:['Gagné !','فزت!'],
-      hint:['Teste score >= 10 et affiche le message avec console.log.','اختبر score >= 10 واطبع الرسالة باستعمال console.log.']
-    },
-    {
-      title:['3. Boucles','3. الحلقات'],
-      description:['Écris une boucle for qui affiche les nombres de 1 à 5, un par ligne.','اكتب حلقة for تطبع الأرقام من 1 إلى 5، كل رقم في سطر.'],
-      starter:'// Écris ta boucle for ici\n',
-      starterAr:'// اكتب حلقة for هنا\n',
-      expected:['1\n2\n3\n4\n5','1\n2\n3\n4\n5'],
-      hint:['Commence par for (let i = 1; i <= 5; i++) puis affiche i.','ابدأ بـ for (let i = 1; i <= 5; i++) ثم اطبع i.']
-    },
-    {
-      title:['4. Fonctions','4. الدوال'],
-      description:['Écris une fonction double(n) qui renvoie n multiplié par 2. Le test doit afficher 14.','اكتب دالة double(n) تُرجع n مضروبًا في 2. يجب أن يطبع الاختبار 14.'],
-      starter:'function double(n) {\n  // Retourne le double de n\n}\nconsole.log(double(7));\n',
-      starterAr:'function double(n) {\n  // أرجع ضعف n\n}\nconsole.log(double(7));\n',
-      expected:['14','14'],
-      hint:['Dans la fonction, écris return n * 2;','داخل الدالة اكتب return n * 2;']
-    },
-    {
-      title:['5. Tableaux','5. القوائم'],
-      description:['Parcours le tableau fruits et affiche chaque fruit, un par ligne.','مرّ على القائمة fruits واطبع كل فاكهة في سطر.'],
-      starter:'const fruits = ["Pomme", "Poire", "Melon"];\n// Utilise une boucle for...of\n',
-      starterAr:'const fruits = ["Pomme", "Poire", "Melon"];\n// استعمل حلقة for...of\n',
-      expected:['Pomme\nPoire\nMelon','Pomme\nPoire\nMelon'],
-      hint:['Utilise for (const fruit of fruits) puis console.log(fruit).','استعمل for (const fruit of fruits) ثم console.log(fruit).']
-    }
+  const COURSE=[
+    {title:['1. Afficher du texte avec console.log','1. طباعة النص باستعمال console.log'],explain:['console.log() affiche un résultat. Le texte doit être placé entre guillemets. Chaque instruction peut se terminer par un point-virgule ;.','تعرض console.log() النتيجة. ضع النص بين علامتي تنصيص. يمكن أن تنتهي كل تعليمة بفاصلة منقوطة ;.'],task:['Complète le code pour afficher exactement : Bonjour JavaScript !','أكمل الكود ليطبع بالضبط: Hello JavaScript!'],starter:'// Remplace le commentaire par console.log(...)\n',starterAr:'// استبدل التعليق بـ console.log(...)\n',expected:['Bonjour JavaScript !','Hello JavaScript!'],hint:['Écris console.log("Bonjour JavaScript !");','اكتب console.log("Hello JavaScript!");']},
+    {title:['2. Variables avec let et const','2. المتغيّرات باستعمال let وconst'],explain:['Une variable garde une information. Utilise let si sa valeur change et const si elle reste fixe. Pour changer une variable, réaffecte-lui une valeur.','يحفظ المتغيّر معلومة. استعمل let إذا كانت القيمة ستتغيّر وconst إذا بقيت ثابتة. لتغيير المتغيّر، أعطه قيمة جديدة.'],task:['Ajoute 5 points au score et affiche le nouveau total : 15.','أضف 5 نقاط إلى score واطبع المجموع الجديد: 15.'],starter:'let score = 10;\n// Ajoute 5 à score\nconsole.log(score);\n',starterAr:'let score = 10;\n// أضف 5 إلى score\nconsole.log(score);\n',expected:['15','15'],hint:['Fais score = score + 5; avant le console.log.','اكتب score = score + 5; قبل console.log.']},
+    {title:['3. Nombres, textes et opérations','3. الأرقام والنصوص والعمليات'],explain:['JavaScript connaît plusieurs types : Number pour les nombres, String pour les textes et Boolean pour vrai/faux. Les opérations +, -, * et / calculent. Avec deux textes, + les assemble.','تعرف JavaScript أنواعًا مختلفة: Number للأرقام وString للنصوص وBoolean للصواب والخطأ. تحسب العمليات + و- و* و/. وعند جمع نصين، تربط + بينهما.'],task:['Calcule le prix total de 3 jouets à 4 euros chacun et affiche 12.','احسب ثمن 3 ألعاب، ثمن كل واحدة 4، واطبع 12.'],starter:'const prix = 4;\nconst quantite = 3;\nconsole.log(/* complète le calcul */);\n',starterAr:'const prix = 4;\nconst quantite = 3;\nconsole.log(/* أكمل العملية الحسابية */);\n',expected:['12','12'],hint:['Multiplie prix par quantite avec l’opérateur *.','اضرب prix في quantite باستعمال العملية *.']},
+    {title:['4. Comparaisons et valeurs booléennes','4. المقارنة والقيم المنطقية'],explain:['Une comparaison produit true ou false. On utilise >, <, >=, <=, === pour égal et !== pour différent. Écris trois signes égaux pour comparer sans conversion surprise.','تعطي المقارنة true أو false. نستعمل > و< و>= و<= و=== للمساواة و!== للاختلاف. اكتب ثلاث علامات مساواة للمقارنة بدقة.'],task:['Affiche true si age est supérieur ou égal à 10.','اطبع true إذا كان age أكبر من أو يساوي 10.'],starter:'const age = 11;\nconsole.log(/* complète la comparaison */);\n',starterAr:'const age = 11;\nconsole.log(/* أكمل المقارنة */);\n',expected:['true','true'],hint:['Compare age à 10 avec >=.','قارن age بالرقم 10 باستعمال >=.']},
+    {title:['5. Décider avec if, else if et else','5. اتخاذ القرار باستعمال if وelse if وelse'],explain:['if exécute un bloc si une condition est vraie. else if teste une autre possibilité, et else couvre les autres cas. Les accolades délimitent les blocs.','تنفّذ if مجموعة أوامر إذا كان الشرط صحيحًا. تختبر else if احتمالًا آخر، وتغطي else باقي الحالات. تحدد الأقواس المعقوفة مجموعات الأوامر.'],task:['Si score vaut au moins 10, affiche « Réussi ! », sinon affiche « Continue ! ».','إذا كانت score تساوي 10 أو أكثر، اطبع « نجحت! »، وإلا اطبع « واصل! ».'],starter:'const score = 12;\nif (/* complète la condition */) {\n  console.log("Réussi !");\n} else {\n  console.log("Continue !");\n}\n',starterAr:'const score = 12;\nif (/* أكمل الشرط */) {\n  console.log("نجحت!");\n} else {\n  console.log("واصل!");\n}\n',expected:['Réussi !','نجحت!'],hint:['La condition doit vérifier si score >= 10.','يجب أن يتحقق الشرط مما إذا كانت score >= 10.']},
+    {title:['6. Répéter avec une boucle for','6. التكرار باستعمال حلقة for'],explain:['Une boucle for répète les instructions. Sa première partie initialise le compteur, la deuxième fixe la condition d’arrêt et la troisième fait avancer le compteur.','تكرر حلقة for التعليمات. يهيئ الجزء الأول العداد، ويحدد الثاني شرط التوقف، ويزيد الجزء الثالث العداد.'],task:['Complète la boucle pour afficher les nombres de 1 à 5.','أكمل الحلقة لطباعة الأرقام من 1 إلى 5.'],starter:'for (let i = 1; /* ajoute la condition et i++ */) {\n  console.log(i);\n}\n',starterAr:'for (let i = 1; /* أضف الشرط و i++ */) {\n  console.log(i);\n}\n',expected:['1\n2\n3\n4\n5','1\n2\n3\n4\n5'],hint:['La condition est i <= 5. La dernière partie est i++.','الشرط هو i <= 5 والجزء الأخير هو i++.']},
+    {title:['7. Répéter tant que : while','7. التكرار ما دام الشرط صحيحًا: while'],explain:['while répète un bloc tant que sa condition est vraie. Pense à modifier le compteur dans la boucle, sinon elle ne s’arrêtera jamais.','تكرر while مجموعة أوامر ما دام شرطها صحيحًا. تذكر تغيير العداد داخل الحلقة وإلا فلن تتوقف أبدًا.'],task:['Affiche 3, puis 2, puis 1 en diminuant le compte à rebours.','اطبع 3 ثم 2 ثم 1 مع إنقاص العد التنازلي.'],starter:'let compte = 3;\nwhile (/* complète la condition */) {\n  console.log(compte);\n  // Diminue compte\n}\n',starterAr:'let compte = 3;\nwhile (/* أكمل الشرط */) {\n  console.log(compte);\n  // أنقص compte\n}\n',expected:['3\n2\n1','3\n2\n1'],hint:['Continue tant que compte > 0, puis fais compte = compte - 1.','استمر ما دام compte > 0، ثم اكتب compte = compte - 1.']},
+    {title:['8. Créer une fonction et renvoyer une valeur','8. إنشاء دالة وإرجاع قيمة'],explain:['Une fonction regroupe du code réutilisable. Les paramètres sont ses entrées. return renvoie le résultat à l’endroit où la fonction est appelée.','تجمع الدالة تعليمات قابلة لإعادة الاستعمال. المعاملات هي مدخلاتها، ويعيد return النتيجة إلى مكان استدعاء الدالة.'],task:['Complète double(n) pour renvoyer le double de n. Le résultat attendu est 14.','أكمل double(n) لإرجاع ضعف n. النتيجة المطلوبة هي 14.'],starter:'function double(n) {\n  // Retourne le double de n\n}\nconsole.log(double(7));\n',starterAr:'function double(n) {\n  // أرجع ضعف n\n}\nconsole.log(double(7));\n',expected:['14','14'],hint:['Utilise return n * 2; dans la fonction.','استعمل return n * 2; داخل الدالة.']},
+    {title:['9. Tableaux et boucle for...of','9. المصفوفات وحلقة for...of'],explain:['Un tableau contient plusieurs valeurs entre crochets. Le premier élément est à l’index 0. for...of parcourt directement chaque valeur du tableau.','تحتوي المصفوفة على قيم متعددة بين أقواس مربعة. يبدأ فهرس العنصر الأول من 0. تمر for...of مباشرة على كل قيمة في المصفوفة.'],task:['Parcours fruits et affiche chaque fruit, un par ligne.','مرّ على fruits واطبع كل فاكهة في سطر.'],starter:'const fruits = ["Pomme", "Poire", "Melon"];\n// Écris une boucle for...of\n',starterAr:'const fruits = ["Pomme", "Poire", "Melon"];\n// اكتب حلقة for...of\n',expected:['Pomme\nPoire\nMelon','Pomme\nPoire\nMelon'],hint:['Utilise for (const fruit of fruits) puis console.log(fruit).','استعمل for (const fruit of fruits) ثم console.log(fruit).']},
+    {title:['10. Objets et propriétés','10. الكائنات والخصائص'],explain:['Un objet regroupe des informations nommées sous forme propriété: valeur. On lit une propriété avec le point, par exemple personne.nom.','يجمع الكائن معلومات مسماة على شكل خاصية: قيمة. نقرأ الخاصية باستعمال النقطة، مثل personne.nom.'],task:['Affiche « Ghaith a 11 ans » en utilisant les propriétés de la personne.','اطبع « Ghaith عمره 11 سنة » باستعمال خصائص الكائن personne.'],starter:'const personne = { nom: "Ghaith", age: 11 };\nconsole.log(/* utilise les propriétés */);\n',starterAr:'const personne = { nom: "Ghaith", age: 11 };\nconsole.log(/* استعمل الخصائص */);\n',expected:['Ghaith a 11 ans','Ghaith عمره 11 سنة'],hint:['Assemble personne.nom, le texte " a ", personne.age et " ans" avec +.','اربط personne.nom والنص " عمره " وpersonne.age والنص " سنة" باستعمال +.']},
+    {title:['11. Méthodes utiles des tableaux','11. دوال المصفوفات المفيدة'],explain:['Les tableaux ont des méthodes. push() ajoute un élément. filter() garde les éléments qui respectent une condition. join() rassemble les éléments en un texte.','للمصفوفات دوال جاهزة. تضيف push() عنصرًا. وتحتفظ filter() بالعناصر التي تحقق شرطًا. وتجمع join() العناصر في نص.'],task:['Garde les nombres supérieurs à 5, puis affiche-les séparés par une virgule : 8, 9.','احتفظ بالأرقام الأكبر من 5 ثم اطبعها مفصولة بفاصلة: 8, 9.'],starter:'const nombres = [2, 8, 4, 9];\nconst grands = nombres.filter(n => /* complète le test */);\nconsole.log(grands.join(", "));\n',starterAr:'const nombres = [2, 8, 4, 9];\nconst grands = nombres.filter(n => /* أكمل الشرط */);\nconsole.log(grands.join(", "));\n',expected:['8, 9','8, 9'],hint:['Le test garde les nombres n > 5.','الشرط الذي نحتاجه هو n > 5.']},
+    {title:['12. Fonctions fléchées et map','12. الدوال السهمية وmap'],explain:['Une fonction fléchée s’écrit avec =>. map() applique une fonction à chaque élément et crée un nouveau tableau sans modifier l’ancien.','تكتب الدالة السهمية باستعمال =>. تطبق map() دالة على كل عنصر وتنشئ مصفوفة جديدة دون تغيير القديمة.'],task:['Multiplie chaque nombre par 2 et affiche : 2, 4, 6.','اضرب كل رقم في 2 واطبع: 2, 4, 6.'],starter:'const nombres = [1, 2, 3];\nconst doubles = nombres.map(n => /* complète le calcul */);\nconsole.log(doubles.join(", "));\n',starterAr:'const nombres = [1, 2, 3];\nconst doubles = nombres.map(n => /* أكمل العملية */);\nconsole.log(doubles.join(", "));\n',expected:['2, 4, 6','2, 4, 6'],hint:['La fonction fléchée renvoie n * 2.','ترجع الدالة السهمية n * 2.']},
+    {title:['13. Manipuler les textes','13. التعامل مع النصوص'],explain:['Un texte (String) possède des méthodes. toUpperCase() met les lettres en majuscules, toLowerCase() les met en minuscules et length donne le nombre de caractères.','للنص (String) دوال جاهزة. تحول toUpperCase() الحروف إلى كبيرة، وtoLowerCase() إلى صغيرة، وتعطي length عدد الحروف.'],task:['Affiche le prénom en majuscules : GHAITH.','اطبع الاسم بحروف كبيرة: GHAITH.'],starter:'const prenom = "Ghaith";\nconsole.log(/* transforme en majuscules */);\n',starterAr:'const prenom = "Ghaith";\nconsole.log(/* حوّل الحروف إلى كبيرة */);\n',expected:['GHAITH','GHAITH'],hint:['Appelle la méthode prenom.toUpperCase().','استعمل الدالة prenom.toUpperCase().']},
+    {title:['14. Gérer une erreur avec try et catch','14. التعامل مع الخطأ باستعمال try وcatch'],explain:['try exécute du code. Si une erreur se produit, catch la récupère pour éviter que le programme s’arrête brutalement.','تنفذ try الكود. وإذا حدث خطأ، تلتقطه catch كي لا يتوقف البرنامج فجأة.'],task:['Lance une erreur dans try et affiche « Erreur attrapée ! » dans catch.','أطلق خطأً داخل try واطبع « تم التقاط الخطأ! » داخل catch.'],starter:'try {\n  // Lance une erreur avec throw new Error("Oups")\n} catch (erreur) {\n  console.log("Erreur attrapée !");\n}\n',starterAr:'try {\n  // أطلق خطأً باستعمال throw new Error("Oups")\n} catch (erreur) {\n  console.log("تم التقاط الخطأ!");\n}\n',expected:['Erreur attrapée !','تم التقاط الخطأ!'],hint:['Dans try, écris throw new Error("Oups");','داخل try اكتب throw new Error("Oups");']},
+    {title:['15. Projet final : mini tableau de scores','15. المشروع النهائي: لوحة نقاط صغيرة'],explain:['Ce projet combine variables, tableaux, boucles, conditions et fonctions. On parcourt les scores, on calcule le total et on décide si le joueur a réussi.','يجمع هذا المشروع المتغيّرات والمصفوفات والحلقات والشروط والدوال. نمرّ على النقاط ونحسب المجموع ثم نقرر إن كان اللاعب قد نجح.'],task:['Complète le projet pour afficher le total 15 puis « Bravo Ghaith ! ».','أكمل المشروع لطباعة المجموع 15 ثم « أحسنت يا غيث! ».'],starter:'const joueur = "Ghaith";\nconst scores = [5, 4, 6];\nlet total = 0;\nfor (const points of scores) {\n  // Ajoute points au total\n}\nconsole.log("Total :", total);\nif (total >= 15) {\n  console.log(/* message de réussite */);\n}\n',starterAr:'const joueur = "Ghaith";\nconst scores = [5, 4, 6];\nlet total = 0;\nfor (const points of scores) {\n  // أضف points إلى total\n}\nconsole.log("Total :", total);\nif (total >= 15) {\n  console.log(/* رسالة النجاح */);\n}\n',expected:['Total : 15\nBravo Ghaith !','Total : 15\nأحسنت يا غيث!'],hint:['Dans la boucle, additionne points à total. Dans le if, affiche "Bravo " + joueur + " !".','داخل الحلقة أضف points إلى total. وداخل if اطبع "أحسنت يا غيث!" باستعمال joueur.']}
   ];
-  const langIndex=()=>window.LANG==='ar'?1:0;
+  const languageIndex=()=>window.LANG==='ar'?1:0;
   const escapeHtml=value=>value.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const lessonsContainer=document.getElementById('lessons');
   if(!lessonsContainer)return;
-
   const section=document.createElement('section');
   section.id='guidedLessons';
-  section.innerHTML='<h2></h2><p class="lead"></p><div id="guidedLessonCards"></div>';
+  section.innerHTML='<h2></h2><p class="lead"></p><p class="stat" id="courseProgress"></p><div id="guidedLessonCards"></div>';
   lessonsContainer.insertAdjacentElement('afterend',section);
+  let completed=[];
+  try{completed=JSON.parse(localStorage.getItem('yc-js-course')||'[]');if(!Array.isArray(completed))completed=[];}catch(error){completed=[];}
 
   function render(){
-    const language=langIndex();
-    const isArabic=language===1;
-    section.querySelector('h2').textContent=isArabic?'🧩 أكمل الدروس بنفسك':'🧩 À toi de compléter les leçons';
-    section.querySelector('.lead').textContent=isArabic?'اقرأ المطلوب، أكمل الكود، ثم تحقّق من النتيجة.':'Lis la consigne, complète le code, puis vérifie le résultat.';
-    section.querySelector('#guidedLessonCards').innerHTML=PRACTICE_LESSONS.map((lesson,index)=>{
-      const starter=isArabic?lesson.starterAr:lesson.starter;
+    const lang=languageIndex(),arabic=lang===1;
+    section.querySelector('h2').textContent=arabic?'🧩 مسار JavaScript الكامل — أكمل الدروس بنفسك':'🧩 Parcours JavaScript complet — complète les leçons';
+    section.querySelector('.lead').textContent=arabic?'تعلّم خطوة خطوة: اقرأ الشرح، أكمل الكود، شغّله وتحقق من النتيجة.':'Progresse étape par étape : lis l’explication, complète le code, lance-le et vérifie le résultat.';
+    section.querySelector('#courseProgress').textContent=arabic?`تقدّمك: ${completed.length} من ${COURSE.length} درسًا مكتملًا`:`Ta progression : ${completed.length} leçons sur ${COURSE.length} terminées`;
+    section.querySelector('#guidedLessonCards').innerHTML=COURSE.map((lesson,index)=>{
+      const starter=arabic?lesson.starterAr:lesson.starter;
       return `<article class="card guided-card" data-index="${index}">
-        <h3>${lesson.title[language]}</h3><p>${lesson.description[language]}</p>
-        <label class="stat">${isArabic?'أكمل الكود:':'Complète le code :'}</label>
-        <textarea class="editor guided-editor" rows="${starter.split('\n').length+2}" spellcheck="false" aria-label="${isArabic?'محرر التمرين':'Éditeur de l’exercice'}">${escapeHtml(starter)}</textarea>
+        <h3>${lesson.title[lang]} ${completed.includes(index)?'<span class="badge ok">✔</span>':''}</h3>
+        <p>${lesson.explain[lang]}</p>
+        <p><strong>${arabic?'تمرين:':'Exercice :'}</strong> ${lesson.task[lang]}</p>
+        <label class="stat">${arabic?'أكمل الكود:':'Complète le code :'}</label>
+        <textarea class="editor guided-editor" rows="${starter.split('\n').length+2}" spellcheck="false" aria-label="${arabic?'محرر التمرين':'Éditeur de l’exercice'}">${escapeHtml(starter)}</textarea>
         <div class="row" style="margin-top:.5rem">
-          <button type="button" class="btn teal guided-check">${isArabic?'تحقّق ✔':'Vérifier ✔'}</button>
-          <button type="button" class="btn ghost guided-hint">${isArabic?'تلميح 💡':'Indice 💡'}</button>
-          <button type="button" class="btn ghost guided-reset">${isArabic?'إعادة الكود':'Réinitialiser'}</button>
+          <button type="button" class="btn teal guided-check">${arabic?'تحقّق ✔':'Vérifier ✔'}</button>
+          <button type="button" class="btn ghost guided-hint">${arabic?'تلميح 💡':'Indice 💡'}</button>
+          <button type="button" class="btn ghost guided-reset">${arabic?'إعادة الكود':'Réinitialiser'}</button>
         </div>
         <p class="guided-feedback" aria-live="polite"></p>
-        <details class="hint guided-hint-box"><summary>${isArabic?'تلميح':'Indice'}</summary><p>${lesson.hint[language]}</p></details>
+        <details class="hint guided-hint-box"><summary>${arabic?'تلميح':'Indice'}</summary><p>${lesson.hint[lang]}</p></details>
         <pre class="output guided-output" aria-live="polite"></pre>
       </article>`;
     }).join('');
 
     section.querySelectorAll('.guided-card').forEach((card,index)=>{
-      const editor=card.querySelector('.guided-editor');
-      const output=card.querySelector('.guided-output');
-      const feedback=card.querySelector('.guided-feedback');
+      const editor=card.querySelector('.guided-editor'),output=card.querySelector('.guided-output'),feedback=card.querySelector('.guided-feedback');
       editor.addEventListener('keydown',event=>{
         if(event.key==='Tab'){event.preventDefault();editor.setRangeText('  ',editor.selectionStart,editor.selectionEnd,'end');}
         if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();card.querySelector('.guided-check').click();}
       });
       card.querySelector('.guided-check').onclick=()=>runCode(editor.value,(lines,error)=>{
         showOutput(output,lines,error);
-        const expected=PRACTICE_LESSONS[index].expected[language];
+        const expected=COURSE[index].expected[lang];
         const correct=!error&&lines.join('\n').trim()===expected;
         feedback.textContent=error
-          ?(isArabic?'يوجد خطأ في الكود. اقرأ رسالة الخطأ وحاول مجددًا.':'Il y a une erreur. Lis le message et réessaie.')
-          :(correct
-            ?(isArabic?'✅ أحسنت! النتيجة صحيحة.':'✅ Bravo, le résultat est correct !')
-            :(isArabic?'ليس بعد، قارن النتيجة المطلوبة وحاول مجددًا.':'Pas encore : compare le résultat attendu et réessaie.'));
+          ?(arabic?'يوجد خطأ في الكود. اقرأ رسالة الخطأ وحاول مجددًا.':'Il y a une erreur. Lis le message et réessaie.')
+          :(correct?(arabic?'✅ أحسنت! الدرس مكتمل.':'✅ Bravo, leçon terminée !'):(arabic?'ليس بعد، قارن النتيجة المطلوبة وحاول مجددًا.':'Pas encore : compare le résultat attendu et réessaie.'));
         feedback.className='guided-feedback badge '+(correct?'ok':'no');
+        if(correct&&!completed.includes(index)){
+          completed.push(index);completed.sort((a,b)=>a-b);
+          try{localStorage.setItem('yc-js-course',JSON.stringify(completed));}catch(storageError){}
+          section.querySelector('#courseProgress').textContent=arabic?`تقدّمك: ${completed.length} من ${COURSE.length} درسًا مكتملًا`:`Ta progression : ${completed.length} leçons sur ${COURSE.length} terminées`;
+          card.querySelector('h3').innerHTML=escapeHtml(COURSE[index].title[lang])+' <span class="badge ok">✔</span>';
+        }
       });
       card.querySelector('.guided-hint').onclick=()=>{card.querySelector('.guided-hint-box').open=true;};
       card.querySelector('.guided-reset').onclick=()=>{
-        editor.value=isArabic?PRACTICE_LESSONS[index].starterAr:PRACTICE_LESSONS[index].starter;
-        output.textContent='';feedback.textContent='';feedback.className='guided-feedback';
+        editor.value=COURSE[index][lang===1?'starterAr':'starter'];output.textContent='';feedback.textContent='';feedback.className='guided-feedback';
       };
     });
   }
