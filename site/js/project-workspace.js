@@ -1,47 +1,167 @@
-// Atelier plein écran : projets (dossiers) locaux avec fichiers HTML, CSS et JavaScript.
-(function(){
+// Atelier de jeux avec dossiers et fichiers locaux (stockés dans le navigateur).
+(function () {
   'use strict';
-  const STORAGE_KEY='yc-game-projects-v1';
-  const FILES=['index.html','style.css','game.js'];
-  const STARTERS={
-    'index.html':'<main class="game">\n  <h1>🍓 Attrape les fraises !</h1>\n  <p>Score : <strong id="score">0</strong></p>\n  <button id="berry" aria-label="Attraper une fraise">🍓</button>\n  <p>Clique sur la fraise pour gagner des points !</p>\n</main>',
-    'style.css':'* { box-sizing: border-box; }\nbody { margin: 0; min-height: 100vh; display: grid; place-items: center; background: linear-gradient(135deg, #dbeafe, #fce7f3); font-family: system-ui, sans-serif; text-align: center; color: #312e81; }\n.game { background: white; padding: 2rem; border-radius: 24px; box-shadow: 0 12px 35px #312e8122; }\nbutton { border: 0; background: #fff1f2; border-radius: 50%; font-size: 4rem; width: 110px; height: 110px; cursor: pointer; transition: transform .15s; }\nbutton:hover { transform: scale(1.12) rotate(-8deg); }',
-    'game.js':'let score = 0;\nconst berry = document.querySelector("#berry");\nconst scoreText = document.querySelector("#score");\nberry.addEventListener("click", () => {\n  score++;\n  scoreText.textContent = score;\n  console.log("Bravo ! Score :", score);\n});'
+
+  const STORAGE_KEY = 'yc-game-projects-v1';
+  const STARTERS = {
+    'index.html': '<main class="game">\n  <h1>🎮 Mon jeu</h1>\n  <p>Score : <strong id="score">0</strong></p>\n  <button id="play">Clique-moi !</button>\n</main>',
+    'style.css': 'body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #dbeafe; font-family: system-ui, sans-serif; }\n.game { padding: 2rem; background: white; border-radius: 1rem; text-align: center; }\nbutton { padding: .8rem 1.2rem; cursor: pointer; }',
+    'game.js': 'let score = 0;\ndocument.querySelector("#play").addEventListener("click", () => {\n  score++;\n  document.querySelector("#score").textContent = score;\n});'
   };
-  const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-  function readProjects(){try{const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(value)?value:[];}catch(error){return [];}}
-  function writeProjects(projects){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(projects));return true;}catch(error){return false;}}
-  function makeProject(name){return {id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:name,updated:Date.now(),files:Object.assign({},STARTERS)};}
-  function setup(){
-    const oldLaunch=document.getElementById('startCodingButton');
-    if(!oldLaunch||document.getElementById('ycWorkspaceLaunch'))return;
-    const oldBackdrop=document.getElementById('playgroundBackdrop');if(oldBackdrop)oldBackdrop.remove();
-    const launch=document.createElement('button');launch.type='button';launch.id='ycWorkspaceLaunch';launch.className=oldLaunch.className;launch.textContent='Créer un jeu';oldLaunch.replaceWith(launch);
-    const style=document.createElement('style');style.textContent=`.yc-workspace{position:fixed;inset:0;z-index:10000;background:#101114;color:#e5e7eb;display:none;flex-direction:column;font:14px/1.5 'Segoe UI',system-ui,sans-serif}.yc-workspace.yc-open{display:flex}.yc-workspace *{box-sizing:border-box}.yc-top{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#1f2024;border-bottom:1px solid #34363c;flex:none}.yc-brand{font-weight:700;color:#e8eaf0}.yc-actions{display:flex;gap:8px;align-items:center}.yc-btn{border:1px solid #454851;border-radius:6px;padding:7px 12px;background:#2c2e34;color:#f3f4f6;cursor:pointer;font:inherit}.yc-btn:hover{background:#393c44}.yc-btn-primary{background:#087c58;border-color:#087c58}.yc-btn-primary:hover{background:#09966a}.yc-close{background:#7f2630;border-color:#7f2630}.yc-screen{flex:1;min-height:0;overflow:auto}.yc-home{max-width:980px;margin:0 auto;padding:clamp(20px,5vw,56px)}.yc-home h1{color:#fff;font-size:clamp(25px,4vw,38px);margin:0 0 5px}.yc-subtitle{color:#a7aab4;margin:0 0 26px}.yc-create{display:flex;gap:9px;max-width:700px;padding:16px;background:#1e2025;border:1px solid #34363c;border-radius:10px}.yc-create input{flex:1;min-width:0;background:#111318;color:#fff;border:1px solid #454851;border-radius:6px;padding:10px 12px;font:inherit}.yc-project-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:22px}.yc-project-card{border:1px solid #373a42;border-radius:9px;background:#1c1e23;padding:14px;display:flex;flex-direction:column;gap:9px}.yc-project-card strong{font-size:15px;overflow-wrap:anywhere}.yc-project-card small{color:#a5a8b1}.yc-project-card .yc-card-actions{display:flex;gap:7px;margin-top:auto}.yc-empty{color:#9ca3af;padding:18px 0}.yc-editor-layout{height:100%;min-height:420px;display:grid;grid-template-columns:220px minmax(0,1fr) minmax(280px,42%)}.yc-sidebar{background:#191a1f;border-right:1px solid #34363c;padding:14px 10px;overflow:auto}.yc-sidebar-title{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#a6a8b0;margin:0 7px 10px}.yc-file{width:100%;display:flex;align-items:center;gap:9px;text-align:left;border:0;border-radius:5px;background:transparent;color:#d4d4d8;padding:8px;cursor:pointer;font:inherit}.yc-file:hover,.yc-file.yc-selected{background:#30323a;color:white}.yc-file-icon{width:18px;text-align:center;color:#e8bf6a}.yc-project-name{color:#b4b6bf;font-size:12px;padding:0 7px 12px;overflow-wrap:anywhere}.yc-codepane,.yc-previewpane{display:flex;flex-direction:column;min-width:0;min-height:0}.yc-codepane{border-right:1px solid #34363c}.yc-tabs{height:38px;background:#23252a;display:flex;overflow:auto;flex:none}.yc-tab{border:0;border-top:2px solid transparent;background:transparent;color:#aeb0b9;padding:0 13px;white-space:nowrap;cursor:pointer;font:13px 'Segoe UI',sans-serif}.yc-tab.yc-selected{background:#17181c;border-top-color:#1689d4;color:#fff}.yc-editorwrap{display:none;flex:1;min-height:0;background:#17181c}.yc-editorwrap.yc-selected{display:flex}.yc-gutter{width:42px;flex:none;overflow:hidden;padding:12px 8px 12px 0;text-align:right;color:#707580;background:#17181c;font:13px/1.65 Consolas,monospace;white-space:pre;user-select:none}.yc-textarea{flex:1;min-width:0;min-height:0;resize:none;border:0;outline:0;padding:12px;background:#17181c;color:#e2e4e9;caret-color:white;font:13px/1.65 Consolas,'Courier New',monospace;white-space:pre;overflow:auto;tab-size:2}.yc-help{margin:0;padding:7px 12px;background:#22242a;border-top:1px solid #34363c;color:#a6a8b0;font-size:11px}.yc-previewhead{height:38px;display:flex;justify-content:space-between;align-items:center;padding:0 12px;background:#23252a;color:#c5c7ce;font-size:12px}.yc-previewwrap{flex:1;min-height:0;background:white;padding:7px}.yc-preview{width:100%;height:100%;display:block;border:0;background:white}.yc-console{height:120px;min-height:70px;resize:vertical;overflow:auto;background:#17181c;border-top:1px solid #34363c;padding:0 12px 8px}.yc-consolehead{height:32px;display:flex;justify-content:space-between;align-items:center;color:#c5c7ce;font-size:11px;text-transform:uppercase}.yc-consolehead button{border:0;background:transparent;color:#aeb0b9;cursor:pointer}.yc-output{margin:0;color:#d6d7dc;font:12px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.yc-output .yc-error{color:#ff8585}.yc-footer{min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 12px;background:#087caa;color:white;flex:none}.yc-footer-note{font-size:11px}.yc-modal{position:fixed;inset:0;z-index:10002;background:#0009;display:none;align-items:center;justify-content:center;padding:16px}.yc-modal.yc-show{display:flex}.yc-modalbox{width:min(440px,100%);background:#22242a;border:1px solid #454851;border-radius:10px;padding:20px;box-shadow:0 15px 50px #0008}.yc-modalbox h2{margin:0 0 14px;color:#fff}.yc-modalbox input{width:100%;padding:10px;background:#111318;border:1px solid #454851;border-radius:6px;color:#fff;font:inherit}.yc-modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.yc-toast{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);background:#3a2024;color:#ffd7d7;padding:8px 14px;border-radius:6px;display:none}.yc-toast.yc-show{display:block}@media(max-width:900px){.yc-editor-layout{grid-template-columns:155px minmax(0,1fr);grid-template-rows:minmax(300px,1fr) minmax(250px,.8fr)}.yc-sidebar{grid-row:1/3}.yc-codepane{border-right:0;border-bottom:1px solid #34363c}.yc-previewpane{grid-column:2}}@media(max-width:560px){.yc-top{padding:0 8px}.yc-brand{font-size:12px}.yc-actions{gap:4px}.yc-btn{padding:6px 8px;font-size:12px}.yc-editor-layout{grid-template-columns:110px minmax(0,1fr);grid-template-rows:minmax(280px,1fr) minmax(230px,.8fr)}.yc-sidebar{padding:10px 5px}.yc-file{font-size:12px;padding:7px 4px;gap:4px}.yc-footer-note{display:none}.yc-create{flex-direction:column}.yc-project-list{grid-template-columns:1fr}}`;
+  const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function readProjects() {
+    try { const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); return Array.isArray(data) ? data : []; }
+    catch (_) { return []; }
+  }
+  function writeProjects(projects) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(projects)); return true; }
+    catch (_) { return false; }
+  }
+  function validPath(raw) {
+    const path = String(raw || '').trim().replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+    if (!path || path.length > 120 || path.split('/').some(part => !part || part === '.' || part === '..')) return '';
+    if (!/^[\p{L}\p{N}_. -]+(?:\/[\p{L}\p{N}_. -]+)*\.(html|css|js)$/iu.test(path)) return '';
+    return path;
+  }
+  function normalizePath(path, from) {
+    const parts = (path.startsWith('/') ? [] : from.split('/').slice(0, -1));
+    for (const part of path.replace(/^\//, '').split('/')) {
+      if (!part || part === '.') continue;
+      if (part === '..') { if (parts.length) parts.pop(); else return ''; }
+      else parts.push(part);
+    }
+    return parts.join('/');
+  }
+  function setup() {
+    const oldLaunch = document.getElementById('startCodingButton');
+    if (!oldLaunch || document.getElementById('ycWorkspaceLaunch')) return;
+    document.getElementById('playgroundBackdrop')?.remove();
+
+    const launch = document.createElement('button');
+    launch.type = 'button'; launch.id = 'ycWorkspaceLaunch'; launch.className = oldLaunch.className;
+    launch.textContent = 'Créer un jeu'; oldLaunch.replaceWith(launch);
+
+    const style = document.createElement('style');
+    style.textContent = `
+      .ycw{position:fixed;inset:0;z-index:10000;background:#111318;color:#e5e7eb;display:none;flex-direction:column;font:14px/1.5 system-ui,sans-serif}.ycw.open{display:flex}.ycw *{box-sizing:border-box}.ycw button,.ycw input{font:inherit}.ycw button{padding:7px 11px;background:#292d35;color:#f3f4f6;border:1px solid #454a54;border-radius:6px;cursor:pointer}.ycw button:hover{background:#393f49}.ycw .primary{background:#087c58;border-color:#087c58}.ycw .danger{border-color:#87404a}.ycw header,.ycw footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;background:#20232a;flex:none}.ycw .actions{display:flex;gap:7px;flex-wrap:wrap}.ycw .body{flex:1;min-height:0;display:grid;grid-template-columns:230px minmax(0,1fr) minmax(280px,42%)}.ycw aside{overflow:auto;background:#191b20;padding:12px;border-right:1px solid #393d46}.ycw main{min-width:0;min-height:0;display:flex;flex-direction:column}.ycw .list{display:grid;gap:6px;margin-top:12px}.ycw .file,.ycw .project{width:100%;text-align:left;overflow-wrap:anywhere}.ycw .selected{outline:2px solid #1689d4}.ycw .editor-head{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#23262d}.ycw textarea{flex:1;min-height:0;width:100%;resize:none;border:0;outline:0;padding:14px;background:#17191f;color:#e5e7eb;font:13px/1.6 ui-monospace,Consolas,monospace;tab-size:2}.ycw .preview{border:0;border-left:1px solid #393d46;background:white;width:100%;height:100%}.ycw .preview-wrap{min-height:0;overflow:auto;background:white}.ycw .create{display:flex;gap:6px}.ycw input{min-width:0;width:100%;padding:8px;background:#111318;color:white;border:1px solid #454a54;border-radius:6px}.ycw .hint{color:#a7abb4;font-size:12px;margin:10px 0}.ycw .console{height:92px;overflow:auto;padding:6px 12px;background:#17191f;color:#d6d7dc;font:12px ui-monospace,monospace}.ycw .console div{white-space:pre-wrap;overflow-wrap:anywhere}.ycw .error{color:#ff8585}.ycw .notice{padding:6px 12px;color:#cbd5e1}.ycw .home{max-width:900px;margin:auto;padding:24px;width:100%}.ycw .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:18px 0}.ycw .card{padding:14px;background:#1c1e23;border:1px solid #373b44;border-radius:9px;overflow-wrap:anywhere}.ycw .card .actions{margin-top:12px}.ycw .backdrop{position:fixed;inset:0;z-index:10001;background:#000a;display:none;align-items:center;justify-content:center;padding:16px}.ycw .backdrop.show{display:flex}.ycw .dialog{width:min(480px,100%);background:#22252c;padding:20px;border:1px solid #454a54;border-radius:10px}.ycw .dialog h2{margin-top:0}.ycw .dialog .actions{justify-content:flex-end;margin-top:12px}
+      @media(max-width:850px){.ycw .body{grid-template-columns:150px minmax(0,1fr);grid-template-rows:minmax(0,1fr) 38vh}.ycw aside{grid-row:1/3}.ycw .preview-wrap{grid-column:2}.ycw .preview{border-left:0;border-top:1px solid #393d46}}
+      @media(max-width:520px){.ycw header,.ycw footer{padding:7px}.ycw .body{grid-template-columns:112px minmax(0,1fr);grid-template-rows:minmax(0,1fr) 34vh}.ycw .ycw-label{display:none}.ycw .home{padding:14px}.ycw .create{flex-direction:column}}
+    `;
     document.head.appendChild(style);
-    const app=document.createElement('section');app.className='yc-workspace';app.setAttribute('role','dialog');app.setAttribute('aria-modal','true');app.setAttribute('aria-label','Atelier de jeux');
-    app.innerHTML='<header class="yc-top"><div class="yc-brand">🎮 <span class="yc-title">Atelier de jeux</span></div><div class="yc-actions"><button class="yc-btn yc-new-top" type="button">＋ Nouveau dossier</button><button class="yc-btn yc-fullscreen" type="button">⛶ Plein écran</button></div></header><main class="yc-screen"><section class="yc-home"><h1>Mes projets</h1><p class="yc-subtitle">Crée un dossier de jeu, ouvre-le et code en HTML, CSS et JavaScript. Tes projets restent enregistrés sur cet appareil.</p><form class="yc-create"><input class="yc-folder-name" maxlength="50" required placeholder="Nom du dossier, ex. Mon jeu" aria-label="Nom du dossier"><button class="yc-btn yc-btn-primary" type="submit">＋ Créer un dossier</button></form><div class="yc-project-list"></div></section><section class="yc-editor-layout" hidden><aside class="yc-sidebar"><div class="yc-project-name"></div><h2 class="yc-sidebar-title">EXPLORATEUR · FICHIERS</h2><div class="yc-file-list"></div></aside><section class="yc-codepane"><div class="yc-tabs"></div><div class="yc-editors"></div><p class="yc-help">Modifie les fichiers puis clique sur « Lancer » pour voir ton jeu.</p></section><section class="yc-previewpane"><div class="yc-previewhead"><span>Aperçu du jeu</span><button class="yc-refresh" type="button" aria-label="Actualiser l’aperçu">⟳</button></div><div class="yc-previewwrap"><iframe class="yc-preview" title="Aperçu sécurisé du jeu" sandbox="allow-scripts"></iframe></div><section class="yc-console"><div class="yc-consolehead"><span>Console</span><button class="yc-clear" type="button">Effacer</button></div><pre class="yc-output" aria-live="polite"></pre></section></section></section></main><footer class="yc-footer"><div class="yc-footer-note">Projets enregistrés dans ce navigateur · HTML · CSS · JavaScript</div><div class="yc-actions"><button class="yc-btn yc-back" type="button" hidden>← Mes dossiers</button><button class="yc-btn yc-run yc-btn-primary" type="button" hidden>▶ Lancer le jeu</button><button class="yc-btn yc-exit yc-close" type="button">Quitter l’atelier</button></div></footer><div class="yc-toast" role="status"></div><div class="yc-modal" role="dialog" aria-modal="true"><form class="yc-modalbox"><h2>Renommer le dossier</h2><input class="yc-rename-input" maxlength="50" required aria-label="Nouveau nom du dossier"><div class="yc-modalactions"><button class="yc-btn yc-cancel-rename" type="button">Annuler</button><button class="yc-btn yc-btn-primary" type="submit">Enregistrer</button></div></form></div>';
+
+    const app = document.createElement('section');
+    app.className = 'ycw'; app.setAttribute('role','dialog'); app.setAttribute('aria-modal','true'); app.setAttribute('aria-label','Atelier de jeux');
+    app.innerHTML = `
+      <header><strong>🎮 Atelier de jeux</strong><div class="actions"><button class="new">＋ Nouveau dossier</button><button class="full">⛶ Plein écran</button></div></header>
+      <section class="home"><h1>Mes projets</h1><p>Crée un dossier, puis ajoute les fichiers de ton jeu. Exemple : crée <code>pages/aide.html</code> et ouvre-le depuis le HTML avec <code>&lt;a href="pages/aide.html"&gt;Aide&lt;/a&gt;</code>.</p>
+        <form class="create"><input class="project-name" maxlength="50" required placeholder="Nom du dossier, ex. Mon jeu"><button class="primary">Créer le dossier</button></form><div class="cards"></div></section>
+      <section class="body" hidden><aside><strong class="project-title"></strong><p class="hint">Fichiers du dossier</p><div class="list"></div><p class="hint">Ajoute un fichier avec son chemin et son extension : <code>pages/aide.html</code>, <code>css/extra.css</code> ou <code>js/bonus.js</code>.</p><form class="create add-file"><input class="file-name" required placeholder="ex. pages/aide.html"><button class="primary">＋</button></form></aside>
+        <main><div class="editor-head"><span class="active-name"></span><div class="actions"><button class="run primary">▶ Lancer</button></div></div><textarea spellcheck="false" aria-label="Éditeur du fichier"></textarea><div class="console"><div class="console-lines"></div></div></main>
+        <div class="preview-wrap"><div class="editor-head"><span>Aperçu (dossier local)</span><div class="actions"><button class="refresh">↻</button></div></div><iframe class="preview" title="Aperçu sécurisé" sandbox="allow-scripts"></iframe></div>
+      </section>
+      <footer><span class="notice">Les dossiers sont enregistrés dans ce navigateur (localStorage), pas dans GitHub.</span><div class="actions"><button class="back" hidden>← Mes projets</button><button class="exit">Quitter</button></div></footer>
+      <div class="backdrop"><form class="dialog rename"><h2>Renommer le dossier</h2><input class="rename-value" maxlength="50" required><div class="actions"><button type="button" class="cancel">Annuler</button><button class="primary">Enregistrer</button></div></form></div>`;
     document.body.appendChild(app);
-    const home=app.querySelector('.yc-home'),layout=app.querySelector('.yc-editor-layout'),projectList=app.querySelector('.yc-project-list'),form=app.querySelector('.yc-create'),nameInput=app.querySelector('.yc-folder-name'),fileList=app.querySelector('.yc-file-list'),tabs=app.querySelector('.yc-tabs'),editorsHost=app.querySelector('.yc-editors'),preview=app.querySelector('.yc-preview'),output=app.querySelector('.yc-output'),toast=app.querySelector('.yc-toast');
-    let projects=readProjects(),current=null,activeFile='index.html',focusBefore=null,renameId=null;
-    function message(text){toast.textContent=text;toast.classList.add('yc-show');setTimeout(()=>toast.classList.remove('yc-show'),2600);}
-    function persist(){if(!writeProjects(projects))message('Impossible d’enregistrer : le stockage du navigateur est plein.');}
-    function projectById(id){return projects.find(item=>item.id===id);}
-    function renderProjects(){projectList.innerHTML='';if(!projects.length){const empty=document.createElement('p');empty.className='yc-empty';empty.textContent='Aucun dossier pour le moment. Crée ton premier projet ci-dessus.';projectList.appendChild(empty);return;}projects.slice().sort((a,b)=>(b.updated||0)-(a.updated||0)).forEach(project=>{const card=document.createElement('article');card.className='yc-project-card';const label=document.createElement('strong');label.textContent='📁 '+project.name;const info=document.createElement('small');info.textContent='index.html · style.css · game.js';const actions=document.createElement('div');actions.className='yc-card-actions';const open=document.createElement('button');open.type='button';open.className='yc-btn yc-btn-primary';open.textContent='Ouvrir le dossier';open.addEventListener('click',()=>openProject(project.id));const rename=document.createElement('button');rename.type='button';rename.className='yc-btn';rename.textContent='Renommer';rename.addEventListener('click',()=>showRename(project));const remove=document.createElement('button');remove.type='button';remove.className='yc-btn';remove.textContent='Supprimer';remove.addEventListener('click',()=>{if(confirm('Supprimer le dossier « '+project.name+' » et son code ?')){projects=projects.filter(item=>item.id!==project.id);persist();renderProjects();}});actions.append(open,rename,remove);card.append(label,info,actions);projectList.appendChild(card);});}
-    function createProject(name){const clean=name.trim();if(!clean){nameInput.focus();return;}const project=makeProject(clean);projects.push(project);persist();renderProjects();nameInput.value='';openProject(project.id);}
-    function saveCurrent(){if(!current)return;current.updated=Date.now();editorsHost.querySelectorAll('.yc-textarea').forEach(area=>{current.files[area.dataset.file]=area.value;});persist();}
-    function updateGutter(area){const gutter=area.parentElement.querySelector('.yc-gutter');gutter.textContent=Array.from({length:Math.max(1,area.value.split('\n').length)},(_,i)=>i+1).join('\n');gutter.scrollTop=area.scrollTop;}
-    function selectFile(file){activeFile=file;tabs.querySelectorAll('.yc-tab').forEach(tab=>tab.classList.toggle('yc-selected',tab.dataset.file===file));editorsHost.querySelectorAll('.yc-editorwrap').forEach(wrap=>wrap.classList.toggle('yc-selected',wrap.dataset.file===file));fileList.querySelectorAll('.yc-file').forEach(button=>button.classList.toggle('yc-selected',button.dataset.file===file));}
-    function openProject(id){const project=projectById(id);if(!project)return;current=project;current.files=current.files||Object.assign({},STARTERS);FILES.forEach(file=>{if(typeof current.files[file]!=='string')current.files[file]=STARTERS[file];});activeFile='index.html';home.hidden=true;layout.hidden=false;app.querySelector('.yc-back').hidden=false;app.querySelector('.yc-run').hidden=false;app.querySelector('.yc-project-name').textContent='📁 '+current.name;fileList.innerHTML='';tabs.innerHTML='';editorsHost.innerHTML='';const icons={'index.html':'◇','style.css':'#','game.js':'JS'};FILES.forEach(file=>{const button=document.createElement('button');button.type='button';button.className='yc-file';button.dataset.file=file;button.innerHTML='<span class="yc-file-icon">'+icons[file]+'</span><span>'+file+'</span>';button.addEventListener('click',()=>selectFile(file));fileList.appendChild(button);const tab=document.createElement('button');tab.type='button';tab.className='yc-tab';tab.dataset.file=file;tab.textContent=icons[file]+' '+file;tab.addEventListener('click',()=>selectFile(file));tabs.appendChild(tab);const wrap=document.createElement('div');wrap.className='yc-editorwrap';wrap.dataset.file=file;const gutter=document.createElement('div');gutter.className='yc-gutter';gutter.setAttribute('aria-hidden','true');const area=document.createElement('textarea');area.className='yc-textarea';area.dataset.file=file;area.spellcheck=false;area.value=current.files[file];area.setAttribute('aria-label','Modifier '+file);area.addEventListener('input',()=>{current.files[file]=area.value;current.updated=Date.now();updateGutter(area);saveCurrent();});area.addEventListener('scroll',()=>{gutter.scrollTop=area.scrollTop;});area.addEventListener('keydown',event=>{if(event.key==='Tab'){event.preventDefault();area.setRangeText('  ',area.selectionStart,area.selectionEnd,'end');area.dispatchEvent(new Event('input'));}if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();runPreview();}});wrap.append(gutter,area);editorsHost.appendChild(wrap);updateGutter(area);});selectFile(activeFile);runPreview();}
-    function runPreview(){if(!current)return;saveCurrent();output.textContent='';const project=current;const css=project.files['style.css'];const js=JSON.stringify(project.files['game.js']).replace(/</g,'\\u003c');const csp="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";const html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="'+csp+'"></head><body>'+project.files['index.html']+'<script>(function(){var id="'+project.id+'-'+Date.now()+'",nativeLog=console.log;window.__ycProjectId="'+project.id+'";function fmt(v){if(typeof v==="string")return v;try{return JSON.stringify(v)??String(v)}catch(e){return String(v)}}console.log=function(){var args=Array.prototype.map.call(arguments,fmt);parent.postMessage({type:"yc-project-log",id:window.__ycProjectId,line:args.join(" ")},"*");nativeLog.apply(console,arguments)};window.onerror=function(m){parent.postMessage({type:"yc-project-error",id:window.__ycProjectId,line:String(m)},"*")};try{var style=document.createElement("style");style.textContent='+JSON.stringify(css)+';document.head.appendChild(style);(new Function('+js+'))()}catch(e){parent.postMessage({type:"yc-project-error",id:window.__ycProjectId,line:(e.name?e.name+": ":"")+e.message},"*")}})();<\\/script></body></html>';preview.srcdoc=html;}
-    window.addEventListener('message',event=>{if(event.source!==preview.contentWindow||!event.data||!current||event.data.id!==current.id)return;const line=document.createElement('div');line.textContent=(event.data.type==='yc-project-error'?'⚠ ':'› ')+event.data.line;if(event.data.type==='yc-project-error')line.className='yc-error';output.appendChild(line);});
-    form.addEventListener('submit',event=>{event.preventDefault();createProject(nameInput.value);});app.querySelector('.yc-new-top').addEventListener('click',()=>{home.hidden=false;layout.hidden=true;nameInput.focus();});app.querySelector('.yc-back').addEventListener('click',()=>{saveCurrent();current=null;preview.srcdoc='';layout.hidden=true;home.hidden=false;app.querySelector('.yc-back').hidden=true;app.querySelector('.yc-run').hidden=true;renderProjects();});app.querySelector('.yc-run').addEventListener('click',runPreview);app.querySelector('.yc-refresh').addEventListener('click',runPreview);app.querySelector('.yc-clear').addEventListener('click',()=>output.textContent='');
-    app.querySelector('.yc-exit').addEventListener('click',()=>{saveCurrent();preview.srcdoc='';app.classList.remove('yc-open');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(focusBefore)focusBefore.focus();});
-    app.querySelector('.yc-fullscreen').addEventListener('click',()=>{if(!document.fullscreenElement)app.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.().catch(()=>{});});
-    const renameModal=app.querySelector('.yc-modal'),renameInput=app.querySelector('.yc-rename-input');function showRename(project){renameId=project.id;renameInput.value=project.name;renameModal.classList.add('yc-show');renameInput.focus();renameInput.select();}app.querySelector('.yc-cancel-rename').addEventListener('click',()=>renameModal.classList.remove('yc-show'));renameModal.addEventListener('click',event=>{if(event.target===renameModal)renameModal.classList.remove('yc-show');});renameModal.querySelector('form').addEventListener('submit',event=>{event.preventDefault();const project=projectById(renameId);const name=renameInput.value.trim();if(project&&name){project.name=name;if(current&&current.id===project.id)app.querySelector('.yc-project-name').textContent='📁 '+name;persist();renderProjects();}renameModal.classList.remove('yc-show');});
-    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&app.classList.contains('yc-open')){if(renameModal.classList.contains('yc-show'))renameModal.classList.remove('yc-show');else app.querySelector('.yc-exit').click();}});
-    launch.addEventListener('click',()=>{focusBefore=launch;projects=readProjects();renderProjects();home.hidden=false;layout.hidden=true;app.querySelector('.yc-back').hidden=true;app.querySelector('.yc-run').hidden=true;app.classList.add('yc-open');});app.querySelector('.yc-new-top').addEventListener('click',()=>{home.hidden=false;layout.hidden=true;nameInput.focus();});
-    renderProjects();
+
+    const home = app.querySelector('.home'), body = app.querySelector('.body'), cards = app.querySelector('.cards');
+    const fileList = app.querySelector('.list'), area = app.querySelector('textarea'), preview = app.querySelector('iframe');
+    const consoleLines = app.querySelector('.console-lines'), pathLabel = app.querySelector('.active-name');
+    let projects = readProjects(), current = null, activeFile = 'index.html', previewPath = 'index.html', renameProject = null;
+
+    function save() {
+      if (!current) return;
+      if (activeFile && area) current.files[activeFile] = area.value;
+      current.updated = Date.now();
+      if (!writeProjects(projects)) notify('Le stockage du navigateur est plein : le fichier n’a pas pu être enregistré.');
+    }
+    function notify(text) { app.querySelector('.notice').textContent = text; }
+    function renderHome() {
+      cards.replaceChildren();
+      if (!projects.length) { const p=document.createElement('p');p.className='hint';p.textContent='Aucun dossier pour le moment.';cards.append(p);return; }
+      [...projects].sort((a,b)=>(b.updated||0)-(a.updated||0)).forEach(project=>{
+        const card=document.createElement('article');card.className='card';
+        const title=document.createElement('strong');title.textContent='📁 '+project.name;
+        const info=document.createElement('p');info.className='hint';info.textContent=Object.keys(project.files||{}).length+' fichiers';
+        const actions=document.createElement('div');actions.className='actions';
+        const open=document.createElement('button');open.className='primary';open.textContent='Ouvrir';open.onclick=()=>openProject(project.id);
+        const rename=document.createElement('button');rename.textContent='Renommer';rename.onclick=()=>showRename(project);
+        const remove=document.createElement('button');remove.className='danger';remove.textContent='Supprimer';remove.onclick=()=>{if(confirm('Supprimer le dossier « '+project.name+' » et ses fichiers de ce navigateur ?')){projects=projects.filter(p=>p.id!==project.id);writeProjects(projects);renderHome();}};
+        actions.append(open,rename,remove);card.append(title,info,actions);cards.append(card);
+      });
+    }
+    function openProject(id) {
+      current=projects.find(p=>p.id===id);if(!current)return;
+      current.files=current.files||{};Object.keys(STARTERS).forEach(name=>{if(typeof current.files[name]!=='string')current.files[name]=STARTERS[name];});
+      activeFile=Object.keys(current.files).includes('index.html')?'index.html':Object.keys(current.files)[0];
+      home.hidden=true;body.hidden=false;app.querySelector('.back').hidden=false;
+      app.querySelector('.project-title').textContent='📁 '+current.name;
+      renderFiles();selectFile(activeFile);runPreview();
+    }
+    function renderFiles() {
+      fileList.replaceChildren();
+      Object.keys(current.files).sort((a,b)=>a.localeCompare(b)).forEach(path=>{
+        const button=document.createElement('button');button.className='file'+(path===activeFile?' selected':'');button.textContent='📄 '+path;button.onclick=()=>selectFile(path);fileList.append(button);
+      });
+    }
+    function selectFile(path) {
+      save();if(typeof current.files[path]!=='string')return;
+      activeFile=path;area.value=current.files[path];pathLabel.textContent=path;renderFiles();
+    }
+    function addFile(raw) {
+      const path=validPath(raw);
+      if(!path){notify('Nom invalide. Utilise un chemin se terminant par .html, .css ou .js, sans ..');return false;}
+      if(Object.hasOwn(current.files,path)){notify('Ce fichier existe déjà.');return false;}
+      const ext=path.split('.').pop().toLowerCase();current.files[path]=ext==='html'?'<!doctype html>\n<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nouvelle page</title></head><body>\n  <h1>Ma nouvelle page</h1>\n  <a href="index.html">Retour au jeu</a>\n</body></html>':'/* Nouveau fichier '+path+' */\n';
+      save();renderFiles();selectFile(path);notify('Fichier créé : '+path);return true;
+    }
+    function showRename(project) { renameProject=project;app.querySelector('.rename-value').value=project.name;app.querySelector('.backdrop').classList.add('show');app.querySelector('.rename-value').focus(); }
+
+    function previewDocument(path) {
+      const source=current.files[path];
+      if(typeof source!=='string')return '<!doctype html><meta charset="utf-8"><h1>Fichier introuvable</h1><p>'+esc(path)+'</p><a href="index.html">Retour</a>';
+      const parser=new DOMParser();const doc=parser.parseFromString(source,'text/html');
+      doc.querySelectorAll('base').forEach(el=>el.remove());
+      doc.querySelectorAll('link[rel~="stylesheet"][href]').forEach(link=>{
+        const href=link.getAttribute('href');if(!href||/^(?:[a-z]+:|\/\/|#|data:)/i.test(href))return;
+        const asset=normalizePath(href,path);if(typeof current.files[asset]!=='string')return;
+        const styleEl=doc.createElement('style');styleEl.textContent=current.files[asset];link.replaceWith(styleEl);
+      });
+      doc.querySelectorAll('script[src]').forEach(script=>{
+        const src=script.getAttribute('src');if(!src||/^(?:[a-z]+:|\/\/|#|data:)/i.test(src)){script.remove();return;}
+        const asset=normalizePath(src,path);if(typeof current.files[asset]!=='string'){script.remove();return;}
+        const inline=doc.createElement('script');inline.textContent=current.files[asset].replace(/<\/script/gi,'<\\/script');script.replaceWith(inline);
+      });
+      const csp=doc.createElement('meta');csp.httpEquiv='Content-Security-Policy';csp.content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'";doc.head.prepend(csp);
+      const router=doc.createElement('script');router.textContent=`document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(!h||h[0]==='#'||/^(?:[a-z]+:|\\/\\/|mailto:|tel:)/i.test(h))return;e.preventDefault();parent.postMessage({type:'yc-file-nav',path:h,from:${JSON.stringify(path)}},'*')});`;
+      doc.body.append(router);
+      return '<!doctype html>\n'+doc.documentElement.outerHTML;
+    }
+    function runPreview(path) {
+      if(!current)return;save();previewPath=path||'index.html';consoleLines.replaceChildren();
+      const target=normalizePath(previewPath,'index.html')||'index.html';
+      preview.srcdoc=previewDocument(target);previewPath=target;
+    }
+    area.addEventListener('input',save);
+    area.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();area.setRangeText('  ',area.selectionStart,area.selectionEnd,'end');area.dispatchEvent(new Event('input'));}if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runPreview();}});
+    app.querySelector('.create:not(.add-file)').addEventListener('submit',e=>{e.preventDefault();const name=app.querySelector('.project-name').value.trim();if(!name)return;const project={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,updated:Date.now(),files:{...STARTERS}};projects.push(project);writeProjects(projects);e.target.reset();renderHome();openProject(project.id);});
+    app.querySelector('.add-file').addEventListener('submit',e=>{e.preventDefault();const input=app.querySelector('.file-name');if(addFile(input.value))input.value='';});
+    app.querySelector('.run').onclick=()=>runPreview();app.querySelector('.refresh').onclick=()=>runPreview();
+    app.querySelector('.back').onclick=()=>{save();current=null;preview.srcdoc='';body.hidden=true;home.hidden=false;app.querySelector('.back').hidden=true;renderHome();};
+    app.querySelector('.new').onclick=()=>{current=null;body.hidden=true;home.hidden=false;app.querySelector('.back').hidden=true;renderHome();app.querySelector('.project-name').focus();};
+    app.querySelector('.exit').onclick=()=>{save();preview.srcdoc='';app.classList.remove('open');if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});launch.focus();};
+    app.querySelector('.full').onclick=()=>{if(!document.fullscreenElement)app.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};
+    app.querySelector('.rename').addEventListener('submit',e=>{e.preventDefault();const name=app.querySelector('.rename-value').value.trim();if(name&&renameProject){renameProject.name=name;if(current?.id===renameProject.id)app.querySelector('.project-title').textContent='📁 '+name;writeProjects(projects);renderHome();}app.querySelector('.backdrop').classList.remove('show');});
+    app.querySelector('.cancel').onclick=()=>app.querySelector('.backdrop').classList.remove('show');
+    preview.addEventListener('load',()=>{});
+    window.addEventListener('message',event=>{
+      if(event.source!==preview.contentWindow||!current||!event.data||event.data.type!=='yc-file-nav')return;
+      const next=normalizePath(event.data.path,event.data.from||previewPath);
+      if(next&&typeof current.files[next]==='string')runPreview(next);else notify('Page introuvable : '+(next||event.data.path));
+    });
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&app.classList.contains('open')){if(app.querySelector('.backdrop').classList.contains('show'))app.querySelector('.backdrop').classList.remove('show');else app.querySelector('.exit').click();}});
+    launch.addEventListener('click',()=>{projects=readProjects();renderHome();home.hidden=false;body.hidden=true;app.classList.add('open');});
+    renderHome();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
 })();
