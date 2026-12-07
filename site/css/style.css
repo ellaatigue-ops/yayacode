@@ -47,7 +47,7 @@ h1{font-size:clamp(1.8rem,4.5vw,2.8rem);margin:.4rem 0}
 .chips li{background:#efeaff;color:var(--purple);border-radius:999px;padding:.15rem .8rem;font-weight:600}
 @media (max-width:760px){.hero{grid-template-columns:1fr}}
 /* الأزرار */
-.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:.5rem 1.1rem;cursor:pointer;background:var(--purple);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.btn{text-decoration:none;display:inline-block;font:inherit;font-weight:700;border:0;border-radius:12px;padding:.5rem 1.1rem;cursor:pointer;background:var(--purple);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15)}
 .btn:active{transform:translateY(2px);box-shadow:none}
 .btn.teal{background:var(--teal)} .btn.pink{background:var(--pink)} .btn.yellow{background:var(--yellow);color:var(--ink)} .btn.ghost{background:#efeaff;color:var(--purple)}
 .btn:disabled{opacity:.5;cursor:default}
@@ -89,6 +89,8 @@ canvas#snake{display:block;margin:1rem auto;background:#12102b;border-radius:14p
 .opts button:disabled{color:var(--ink);cursor:default}
 /* Bilingue / ثنائي اللغة : on cache la langue non choisie */
 html[lang="fr"] body [lang="ar"], html[lang="ar"] body [lang="fr"]{display:none!important}
+/* les boutons de langue restent toujours visibles / أزرار اللغة تبقى ظاهرة دائمًا */
+html body .lang-switch button[lang]{display:inline-block!important}
 .lang-switch{margin-inline-start:auto;display:flex;align-items:center;gap:.15rem;background:#efeaff;border-radius:999px;padding:.2rem}
 .lang-switch button{font:inherit;font-weight:700;border:0;background:transparent;color:var(--purple);border-radius:999px;padding:.2rem .75rem;cursor:pointer}
 .lang-switch button[aria-pressed="true"]{background:var(--purple);color:#fff}
@@ -100,3 +102,41 @@ html[lang="fr"] body [lang="ar"], html[lang="ar"] body [lang="fr"]{display:none!
 .feature h2{margin:.15rem 0 .4rem}
 .feature p{margin:.2rem 0 .7rem}
 @media (max-width:600px){.feature{flex-direction:column;align-items:flex-start}}
+
+/* Menu hamburger (petits écrans) / قائمة الهاتف */
+.burger{display:none;align-items:center;gap:.5rem;min-height:44px;padding:.3rem .9rem;border:2px solid var(--purple);background:#fff;color:var(--purple);border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+.burger .bars,.burger .bars::before,.burger .bars::after{display:block;width:18px;height:2px;background:currentColor;border-radius:1px}
+.burger .bars{position:relative}.burger .bars::before,.burger .bars::after{content:"";position:absolute;inset-inline-start:0}
+.burger .bars::before{top:-6px}.burger .bars::after{top:6px}
+.top.open .burger .bars{background:transparent}.top.open .burger .bars::before{top:0;transform:rotate(45deg)}.top.open .burger .bars::after{top:0;transform:rotate(-45deg)}
+.burger:focus-visible,.top nav a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+@media (max-width:760px){
+  .js-nav .burger{display:inline-flex}
+  .js-nav .top .in{flex-wrap:wrap;gap:.4rem .6rem}
+  .js-nav .top nav{display:none;flex:1 0 100%;order:5}
+  .js-nav .top.open nav{display:block;max-height:calc(100vh - 5rem);max-height:calc(100dvh - 5rem);overflow-y:auto}
+  .js-nav .top.open nav ul{flex-direction:column;gap:0}
+  .js-nav .top.open nav li{border-top:1px solid #e9e4ff}
+  .js-nav .top.open nav a{padding:.75rem 1rem;min-height:44px;border-radius:12px}
+  .js-nav .top .lang-switch{margin-inline-start:auto}
+}
+/* Accueil : texte à gauche, vidéo plafonnée à droite, bouton pause */
+.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"txt vid" "art art";gap:1.2rem 2rem;padding:1rem 0 1.5rem}
+.hero>div:not(.hero-intro):not(.code-art){grid-area:txt}
+.hero-intro{grid-area:vid;grid-column:auto;position:relative}
+.hero-intro video{max-height:min(330px,44vh)}
+.hero .code-art{grid-area:art;justify-self:start;width:100%;max-width:640px}
+.vbtn{position:absolute;inset-inline-end:10px;bottom:10px;display:inline-flex;align-items:center;gap:.4rem;min-height:44px;min-width:44px;padding:.3rem .8rem;border:2px solid #fff;border-radius:999px;background:rgba(31,27,58,.85);color:#fff;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.vbtn:hover{background:var(--ink)}.vbtn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+@media (max-width:760px){.hero{grid-template-columns:1fr;grid-template-areas:"txt" "vid" "art"}.hero-intro video{max-height:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}}
+/* très petits écrans : le bouton menu devient une icône (le texte reste lu par les lecteurs d'écran) */
+@media (max-width:480px){
+  .burger{padding:.3rem .75rem}
+  .burger [lang]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (max-width:480px){
+  .js-nav .top .in{gap:.4rem .4rem;padding-inline:.7rem}
+  .js-nav .top .logo{font-size:1.15rem}
+  .js-nav .top .lang-switch button{padding:.2rem .55rem}
+}
