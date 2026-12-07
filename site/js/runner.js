@@ -1,9 +1,12 @@
 // Exécute les exercices dans une iframe isolée et propose un atelier HTML/CSS/JavaScript avec aperçu de jeux.
 (function(){
   function guard(code){
+    const ar=window.LANG==='ar';
+    const m1=ar?'حلقة طويلة جدًا! تحقّق من العدّاد.':'Boucle trop longue ! Vérifie ton compteur.';
+    const m2=ar?'حلقة طويلة جدًا!':'Boucle trop longue !';
     return code
-      .replace(/\b(for|while)\s*\(((?:[^()]|\([^()]*\))*)\)\s*\{/g,(m,k,c)=>k+'('+c+'){if(++__loops>200000)throw new Error("Boucle trop longue ! Vérifie ton compteur.");')
-      .replace(/\bdo\s*\{/g,'do{if(++__loops>200000)throw new Error("Boucle trop longue !");');
+      .replace(/\b(for|while)\s*\(((?:[^()]|\([^()]*\))*)\)\s*\{/g,(m,k,c)=>k+'('+c+'){if(++__loops>200000)throw new Error('+JSON.stringify(m1)+');')
+      .replace(/\bdo\s*\{/g,'do{if(++__loops>200000)throw new Error('+JSON.stringify(m2)+');');
   }
   window.runCode=function(code,done){
     const id='r'+Math.random().toString(36).slice(2),frame=document.createElement('iframe');
@@ -18,7 +21,7 @@
     function finish(out,err){if(finished)return;finished=true;window.removeEventListener('message',onMsg);frame.remove();done(out,err);}
     function onMsg(e){if(e.source!==frame.contentWindow||!e.data||e.data.id!==id)return;finish(e.data.out,e.data.err);}
     window.addEventListener('message',onMsg);document.body.appendChild(frame);
-    setTimeout(()=>finish([], 'Temps écoulé : le programme a mis trop longtemps.'),4000);
+    setTimeout(()=>finish([],window.LANG==='ar'?'انتهى الوقت: استغرق البرنامج وقتًا أطول من اللازم.':'Temps écoulé : le programme a mis trop longtemps.'),4000);
   };
   window.showOutput=function(box,out,err){box.textContent=out.join('\n');if(err){const span=document.createElement('span');span.className='err';span.textContent=(out.length?'\n':'')+'⚠ '+err;box.appendChild(span);}};
 
