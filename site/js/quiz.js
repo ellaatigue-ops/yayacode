@@ -19,24 +19,30 @@ function start(k){
   qi=0;score=0;$('qScore').textContent=0;
   $('quizStart').hidden=true;$('quizEnd').hidden=true;$('quizBox').hidden=false;show();
 }
-function show(){
-  answered=false;
+let order=[],picked=-1;
+function show(){answered=false;picked=-1;order=shuffle(L(qs[qi]).o.map((_,i)=>i));render();}
+// Affiche la question en cours (et son explication si on a déjà répondu) dans la langue active.
+function render(){
   const q=L(qs[qi]);$('qCat').textContent=catLabel();
   $('qNum').textContent=t(`${qi+1} sur ${qs.length}`,`${qi+1} من ${qs.length}`);$('qBar').style.width=(qi/qs.length*100)+'%';
   $('qText').textContent=q.q;$('qExplain').hidden=true;$('qNext').hidden=true;
   const box=$('qOpts');box.innerHTML='';
-  shuffle(q.o.map((txt,i)=>({txt,ok:i===0}))).forEach(o=>{
-    const b=document.createElement('button');b.textContent=o.txt;b.dataset.ok=o.ok?'1':'';
-    b.onclick=()=>answer(b);box.appendChild(b);
+  order.forEach(i=>{
+    const b=document.createElement('button');b.textContent=q.o[i];b.dataset.ok=i===0?'1':'';b.dataset.i=i;
+    b.onclick=()=>answer(i);box.appendChild(b);
   });
+  if(answered)paint(false);
 }
-function answer(b){
-  answered=true;
-  const btns=[...$('qOpts').children];btns.forEach(x=>{x.disabled=true;if(x.dataset.ok)x.classList.add('right');});
-  if(b.dataset.ok){score++;$('qScore').textContent=score;}else b.classList.add('wrong');
+function answer(i){
+  if(answered)return;
+  answered=true;picked=i;if(i===0){score++;$('qScore').textContent=score;}
+  paint(true);
+}
+function paint(focusNext){
+  const btns=[...$('qOpts').children];btns.forEach(x=>{x.disabled=true;if(x.dataset.ok)x.classList.add('right');else if(+x.dataset.i===picked)x.classList.add('wrong');});
   const right=btns.find(x=>x.dataset.ok).textContent;
-  $('qExplain').textContent=(b.dataset.ok?t('✅ Bravo ! ','✅ صحيح! '):t(`❌ La bonne réponse : ${right}. `,`❌ الجواب الصحيح: ${right}. `))+L(qs[qi]).e;
-  $('qExplain').hidden=false;$('qNext').hidden=false;nextLabel();$('qNext').focus();
+  $('qExplain').textContent=(picked===0?t('✅ Bravo ! ','✅ صحيح! '):t(`❌ La bonne réponse : ${right}. `,`❌ الجواب الصحيح: ${right}. `))+L(qs[qi]).e;
+  $('qExplain').hidden=false;$('qNext').hidden=false;nextLabel();if(focusNext)$('qNext').focus();
 }
 function nextLabel(){$('qNext').textContent=qi+1<qs.length?t('Question suivante →','السؤال التالي ←'):t('Voir le résultat 🏁','عرض النتيجة 🏁');}
 $('qNext').onclick=()=>{qi++;if(qi<qs.length)show();else end();};
@@ -54,6 +60,6 @@ renderCats();
 // Changement de langue : on réaffiche la question en cours dans la nouvelle langue / عند تغيير اللغة
 document.addEventListener('langchange',()=>{
   renderCats();
-  if(!$('quizBox').hidden){ if(answered){ if(qi+1<qs.length){qi++;show();} else end(); } else show(); }
+  if(!$('quizBox').hidden) render();
   if(!$('quizEnd').hidden) $('endMsg').textContent=endMsg();
 });
