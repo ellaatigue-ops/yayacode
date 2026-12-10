@@ -3,7 +3,7 @@
   'use strict';
   const KEY = 'yc-game-projects-v1';
   const STARTERS = {
-    'index.html': '<link rel="stylesheet" href="style.css">\n<main class="game">\n  <h1>🎮 Mon jeu</h1>\n  <p>Score : <strong id="score">0</strong></p>\n  <button id="play">Clique-moi !</button>\n</main>\n<script src="game.js"></script>',
+    'index.html': '!',
     'style.css': 'body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #dbeafe; font-family: system-ui, sans-serif; }\n.game { padding: 2rem; background: white; border-radius: 1rem; text-align: center; }\nbutton { padding: .8rem 1.2rem; cursor: pointer; }',
     'game.js': 'let score = 0;\ndocument.querySelector("#play").addEventListener("click", () => {\n  score++;\n  document.querySelector("#score").textContent = score;\n});'
   };
@@ -90,7 +90,7 @@
         const line=area.value.slice(lineStart,lineEnd);
         if(line.trim()==='!'){
           e.preventDefault();
-          const boilerplate='<!DOCTYPE html>\n<html lang="fr">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Ma page</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  \n  <script src="game.js"><\\/script>\n</body>\n</html>';
+          const boilerplate='<!DOCTYPE html>\n<html lang="fr">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Ma page</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  \n  <script src="game.js"></script>\n</body>\n</html>';
           area.setRangeText(boilerplate,lineStart,lineEnd,'end');
           const bodyCursor=lineStart+boilerplate.indexOf('  \n')+2;
           area.setSelectionRange(bodyCursor,bodyCursor);
