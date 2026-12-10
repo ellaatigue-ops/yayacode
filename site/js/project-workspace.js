@@ -37,6 +37,64 @@
       <div class="backdrop"><form class="dialog rename"><h2 class="rename-title"></h2><input class="rename-value" maxlength="50" required><div class="actions"><button type="button" class="cancel"></button><button class="primary save-btn"></button></div></form></div>`;
     document.body.appendChild(app);
     const home=app.querySelector('.home'),work=app.querySelector('.workspace'),cards=app.querySelector('.cards'),fileList=app.querySelector('.file-list'),area=app.querySelector('textarea');
+    // Yaya AI : assistant de code et générateur d'images (clé API conservée côté serveur).
+    const aiEndpointKey='yc-ai-endpoint-v1';
+    let aiMode='chat',aiHistory=[];
+    const aiOpen=document.createElement('button');aiOpen.type='button';aiOpen.className='ai-open';aiOpen.textContent='✨ Yaya AI';
+    app.querySelector('.editor-head').append(aiOpen);
+    const aiPanel=document.createElement('section');aiPanel.className='yc-ai-panel';aiPanel.setAttribute('aria-label','Yaya AI');
+    aiPanel.innerHTML='<header class="yc-ai-head"><strong>✨ Yaya AI</strong><div class="actions"><button type="button" class="ai-settings">⚙</button><button type="button" class="ai-close" aria-label="Close">✕</button></div></header><div class="yc-ai-settings" hidden><label for="ycAiEndpoint">Adresse du serveur sécurisé</label><input id="ycAiEndpoint" type="url" placeholder="https://ton-agent.workers.dev"><button type="button" class="ai-save-endpoint">Enregistrer</button><p class="yc-ai-small">La clé API reste sur le serveur, jamais dans le navigateur.</p></div><div class="yc-ai-modes"><button type="button" class="ai-chat-mode primary">💬 Discussion / Code</button><button type="button" class="ai-image-mode">🎨 Créer une image</button></div><div class="yc-ai-messages" aria-live="polite"></div><form class="yc-ai-form"><textarea class="yc-ai-prompt" rows="3" maxlength="4000" placeholder="Demande quelque chose à Yaya AI…"></textarea><div class="yc-ai-actions"><span class="yc-ai-status"></span><button type="submit" class="primary ai-send">Envoyer ➤</button></div></form>';
+    app.append(aiPanel);
+    const aiMessages=aiPanel.querySelector('.yc-ai-messages'),aiPrompt=aiPanel.querySelector('.yc-ai-prompt'),aiStatus=aiPanel.querySelector('.yc-ai-status');
+    const aiStyle=document.createElement('style');aiStyle.textContent=`
+      .ycw .ai-open{background:#6045d8!important;border-color:#8b78ff!important;white-space:nowrap!important}
+      .ycw .yc-ai-panel{position:absolute!important;z-index:20!important;inset-inline-end:12px!important;bottom:54px!important;display:none!important;flex-direction:column!important;width:min(440px,calc(100vw - 24px))!important;height:min(720px,calc(100dvh - 125px))!important;min-height:300px!important;background:#1b1e26!important;border:1px solid #6254a6!important;border-radius:14px!important;box-shadow:0 16px 60px #0009!important;overflow:hidden!important}
+      .ycw .yc-ai-panel.show{display:flex!important}.ycw .yc-ai-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:10px 12px!important;background:#28243d!important;flex:none!important}
+      .ycw .yc-ai-head .actions{display:flex!important;gap:6px!important}.ycw .yc-ai-modes{display:flex!important;gap:6px!important;padding:9px!important;border-bottom:1px solid #373b44!important;flex:none!important}.ycw .yc-ai-modes button{flex:1!important;font-size:12px!important}
+      .ycw .yc-ai-messages{flex:1 1 auto!important;min-height:0!important;overflow:auto!important;padding:12px!important;display:flex!important;flex-direction:column!important;gap:10px!important}
+      .ycw .yc-ai-msg{max-width:95%!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;padding:9px 11px!important;border-radius:10px!important;background:#292d37!important;color:#edf0f7!important;font-size:13px!important;line-height:1.55!important;direction:auto!important;text-align:start!important}
+      .ycw .yc-ai-msg.user{align-self:flex-end!important;background:#44377e!important}.ycw .yc-ai-msg.assistant{align-self:flex-start!important}
+      .ycw .yc-ai-msg pre{white-space:pre-wrap!important;overflow-wrap:anywhere!important;direction:ltr!important;text-align:left!important;background:#111318!important;padding:8px!important;border-radius:7px!important}
+      .ycw .yc-ai-msg button{margin:7px 5px 0 0!important;background:#087c58!important;border-color:#087c58!important;font-size:12px!important}
+      .ycw .yc-ai-msg img{display:block!important;max-width:100%!important;height:auto!important;border-radius:8px!important;margin-top:8px!important}
+      .ycw .yc-ai-form{padding:9px!important;border-top:1px solid #373b44!important;flex:none!important}.ycw .yc-ai-prompt{display:block!important;width:100%!important;min-height:66px!important;max-height:130px!important;resize:vertical!important;padding:9px!important;background:#111318!important;color:#fff!important;border:1px solid #505563!important;border-radius:8px!important;font:13px/1.5 system-ui,sans-serif!important}
+      .ycw .yc-ai-actions{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin-top:7px!important}.ycw .yc-ai-status{font-size:11px!important;color:#aeb4c2!important}
+      .ycw .yc-ai-settings{padding:10px!important;background:#242731!important;border-bottom:1px solid #373b44!important}.ycw .yc-ai-settings label{display:block!important;font-size:12px!important;margin-bottom:5px!important}.ycw .yc-ai-settings input{margin-bottom:7px!important}.ycw .yc-ai-small{font-size:11px!important;color:#b6bac5!important;margin:5px 0 0!important}
+    `;app.append(aiStyle);
+    function aiText(fr,ar){return tr(fr,ar);}
+    function aiAddMessage(text,who='assistant'){const el=document.createElement('div');el.className='yc-ai-msg '+who;el.textContent=text;aiMessages.append(el);aiMessages.scrollTop=aiMessages.scrollHeight;return el;}
+    function aiBaseUrl(){return (localStorage.getItem(aiEndpointKey)||'').trim().replace(/\\/+$/,'');}
+    function aiSetMode(mode){aiMode=mode;aiPanel.querySelector('.ai-chat-mode').classList.toggle('primary',mode==='chat');aiPanel.querySelector('.ai-image-mode').classList.toggle('primary',mode==='image');aiPrompt.placeholder=mode==='image'?aiText('Décris l’image que tu veux créer…','صف الصورة التي تريد إنشاءها…'):aiText('Demande quelque chose à Yaya AI…','اطلب شيئًا من يايـا AI…');aiPanel.querySelector('.ai-send').textContent=mode==='image'?aiText('Créer l’image ✨','أنشئ الصورة ✨'):aiText('Envoyer ➤','إرسال ➤');}
+    async function aiRequest(path,payload){const base=aiBaseUrl();if(!base)throw new Error(aiText('Configure d’abord l’adresse du serveur dans ⚙.','أدخل عنوان الخادم أولًا من ⚙.'));if(!/^https:\/\//i.test(base)&&!/^http:\/\/localhost(?::\\d+)?$/i.test(base))throw new Error(aiText('Adresse invalide : utilise HTTPS.','العنوان غير صالح: استخدم HTTPS.'));const response=await fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let data={};try{data=await response.json();}catch(_){}if(!response.ok)throw new Error(data.error||('HTTP '+response.status));return data;}
+    function aiProjectContext(){if(!current)return null;const files={};Object.keys(current.files||{}).slice(0,10).forEach(path=>{files[path]=String(current.files[path]||'').slice(0,9000);});return {name:current.name,activeFile,files};}
+    function aiApplyChange(change){if(!current||!change||typeof change.content!=='string')return;const path=validPath(change.path);if(!path){aiAddMessage(aiText('Yaya AI a proposé un nom de fichier invalide.','اقترح يايـا AI اسم ملف غير صالح.'));return;}current.files[path]=change.content;current.updated=Date.now();persist();renderFiles();selectFile(path);aiAddMessage(aiText('✓ Modifications appliquées dans '+path,'✓ تم تطبيق التعديلات في '+path));}
+    async function aiSend(e){e?.preventDefault();const prompt=aiPrompt.value.trim();if(!prompt)return;aiPrompt.value='';aiAddMessage(prompt,'user');aiStatus.textContent=aiText('Yaya AI réfléchit…','يايا AI يفكر…');aiPanel.querySelector('.ai-send').disabled=true;
+      try{
+        if(aiMode==='image'){
+          const result=await aiRequest('/api/image',{prompt});
+          if(!result.image)throw new Error(aiText('Aucune image reçue.','لم يتم استلام صورة.'));
+          const box=document.createElement('div');box.className='yc-ai-msg assistant';box.append(document.createTextNode(aiText('Voici ton image :','هذه هي صورتك:')));
+          const img=document.createElement('img');img.alt='Image générée par Yaya AI';img.src='data:image/png;base64,'+result.image;box.append(img);
+          const download=document.createElement('a');download.href=img.src;download.download='yaya-ai-image.png';download.textContent=aiText('Télécharger l’image','تنزيل الصورة');download.style.cssText='display:inline-block;margin:8px 6px 0 0;color:#b9aaff';box.append(download);
+          const insert=document.createElement('button');insert.type='button';insert.textContent=aiText('Insérer dans le fichier ouvert','أدرجها في الملف المفتوح');insert.onclick=()=>{if(!current){aiAddMessage(aiText('Ouvre un projet avant d’insérer une image.','افتح مشروعًا قبل إدراج الصورة.'));return;}insertAtCursor('<img alt="Image créée avec Yaya AI" src="data:image/png;base64,'+result.image+'">');save();aiAddMessage(aiText('✓ Image insérée dans le code.','✓ تم إدراج الصورة في الكود.'));};box.append(insert);aiMessages.append(box);aiMessages.scrollTop=aiMessages.scrollHeight;
+        }else{
+          const result=await aiRequest('/api/chat',{message:prompt,history:aiHistory.slice(-10),project:aiProjectContext(),language:window.LANG==='ar'?'ar':'fr'});
+          const reply=String(result.reply||aiText('Je n’ai pas reçu de réponse.','لم أتلقّ ردًا.'));
+          aiAddMessage(reply);
+          aiHistory.push({role:'user',content:prompt},{role:'assistant',content:reply});
+          (Array.isArray(result.changes)?result.changes:[]).slice(0,5).forEach(change=>{const card=document.createElement('div');card.className='yc-ai-msg assistant';const title=document.createElement('strong');title.textContent=aiText('Fichier proposé : ','الملف المقترح: ')+String(change.path||'');const preview=document.createElement('pre');preview.textContent=String(change.content||'').slice(0,1400);const apply=document.createElement('button');apply.type='button';apply.textContent=aiText('Appliquer ce fichier','تطبيق هذا الملف');apply.onclick=()=>aiApplyChange(change);card.append(title,preview,apply);aiMessages.append(card);});
+          aiMessages.scrollTop=aiMessages.scrollHeight;
+        }
+      }catch(err){aiAddMessage(aiText('Erreur : ','خطأ: ')+(err?.message||String(err)));}finally{aiStatus.textContent='';aiPanel.querySelector('.ai-send').disabled=false;}
+    }
+    aiOpen.onclick=()=>{aiPanel.classList.toggle('show');if(aiPanel.classList.contains('show'))aiPrompt.focus();};
+    aiPanel.querySelector('.ai-close').onclick=()=>aiPanel.classList.remove('show');
+    aiPanel.querySelector('.ai-settings').onclick=()=>{const box=aiPanel.querySelector('.yc-ai-settings');box.hidden=!box.hidden;aiPanel.querySelector('#ycAiEndpoint').value=aiBaseUrl();};
+    aiPanel.querySelector('.ai-save-endpoint').onclick=()=>{localStorage.setItem(aiEndpointKey,aiPanel.querySelector('#ycAiEndpoint').value.trim());aiAddMessage(aiText('Adresse du serveur enregistrée sur cet appareil.','تم حفظ عنوان الخادم على هذا الجهاز.'));aiPanel.querySelector('.yc-ai-settings').hidden=true;};
+    aiPanel.querySelector('.ai-chat-mode').onclick=()=>aiSetMode('chat');aiPanel.querySelector('.ai-image-mode').onclick=()=>aiSetMode('image');aiPanel.querySelector('.yc-ai-form').addEventListener('submit',aiSend);
+    aiAddMessage(aiText('Salut ! Je suis Yaya AI. Je peux t’aider à coder, corriger ton projet et créer des images. Configure le serveur sécurisé avec ⚙ pour commencer.','مرحبًا! أنا يايـا AI. أستطيع مساعدتك في البرمجة وإصلاح مشروعك وإنشاء الصور. ابدأ بإعداد الخادم الآمن من ⚙.'));
+    aiSetMode('chat');
+
     let projects=read(),current=null,activeFile='index.html',renameProject=null,popup=null,popupFrame=null,navToken='';
     function notify(text){app.querySelector('.notice').textContent=text;}
     function persist(){if(!write(projects))notify(tr('Stockage plein : impossible d’enregistrer.','مساحة التخزين ممتلئة: تعذّر الحفظ.'));}
