@@ -12,7 +12,7 @@
     const id='r'+Math.random().toString(36).slice(2),frame=document.createElement('iframe');
     frame.setAttribute('sandbox','allow-scripts');frame.style.display='none';
     const src=JSON.stringify(guard(code)).replace(/</g,'\\u003c');
-    frame.srcdoc='<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\' \'unsafe-eval\'"><script>'+ 
+    frame.srcdoc='<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\' \'unsafe-eval\'"><h1 hidden>YayaCode</h1><script>'+ 
       'var __loops=0,__out=[];function __fmt(v){if(typeof v==="string")return v;try{return JSON.stringify(v)??String(v)}catch(e){return String(v)}}'+
       'var console={log:function(){__out.push(Array.prototype.map.call(arguments,__fmt).join(" "))},info:function(){},warn:function(){},error:function(){},clear:function(){}};var print=console.log;'+
       'var __err=null;try{(new Function('+src+'))()}catch(e){__err=(e&&e.name?e.name+": ":"")+(e&&e.message||e)}'+
