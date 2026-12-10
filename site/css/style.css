@@ -167,4 +167,48 @@ html body .lang-switch button[lang]{display:inline-block!important}
   .comic-panel{padding:.7rem;box-shadow:4px 4px 0 var(--ink)}
   .comic-nav .btn{padding:.42rem .75rem;font-size:.92rem;white-space:nowrap}
 }
+/* Progression globale, parcours, certificats et Robot Yaya en direct */
+.hub-card{border:2px solid #dcd4ff;background:linear-gradient(135deg,#ffffff,#f4f0ff)}
+.hub-top{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:.75rem}
+.hub-count{display:block;font-size:1.05rem}
+.hub-badges{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.35rem}
+.hub-badge{display:inline-flex;align-items:center;gap:.2rem;padding:.15rem .55rem;border-radius:999px;background:#efeaff;color:var(--muted);font-size:.88rem;font-weight:700}
+.hub-badge.earned{background:#dcfce7;color:#166534;outline:2px solid var(--green)}
+.yaya-stage{display:flex;align-items:center;gap:.9rem;margin:.75rem 0 .2rem;padding:.65rem .9rem;border-radius:14px;background:linear-gradient(135deg,#f5f3ff,#ecfeff);border:2px solid #d9d2ff}
+.yaya-stage-bot{flex:none;width:62px;height:78px;direction:ltr}
+.yaya-avatar{display:block;width:100%;height:100%}
+.yaya-stage-body{min-width:0;flex:1}
+.yaya-stage-bubble{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:.45rem .75rem;font-weight:700;font-size:.95rem;line-height:1.45}
+.yaya-stage-stars{margin-top:.25rem;color:#eab308;font-size:1.15rem;letter-spacing:2px;min-height:1.3em;direction:ltr}
+.yaya-stage.pop .yaya-stage-bot{animation:yayaPop .45s ease}
+.yaya-stage.shake .yaya-stage-bot{animation:yayaShake .4s ease}
+@keyframes yayaPop{0%,100%{transform:translateY(0)}45%{transform:translateY(-10px) scale(1.06)}}
+@keyframes yayaShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.track-tabs{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:.8rem 0 1rem}
+.track-tab{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.75rem .9rem;border-radius:14px;border:2px solid #dcd4ff;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-align:start;min-height:48px}
+.track-tab.on{background:var(--purple);color:#fff;border-color:var(--purple);box-shadow:0 4px 12px rgba(108,75,244,.25)}
+.track-tab.done:not(.on){border-color:var(--green);background:#f0fdf4}
+.track-meta{font-family:ui-monospace,Consolas,monospace;font-size:.85rem;white-space:nowrap;opacity:.9}
+.ex-bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.7rem;padding-bottom:.6rem;border-bottom:1px solid #ece8ff}
+.ex-pills{display:flex;gap:.4rem;flex-wrap:wrap}
+.ex-pill{min-width:40px;min-height:40px;padding:.25rem .65rem;border-radius:10px;border:2px solid #d9d2ff;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.ex-pill.done{background:#dcfce7;border-color:var(--green);color:#166534}
+.ex-pill.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.ex-pager{display:flex;justify-content:space-between;gap:.6rem;margin-top:1rem;padding-top:.8rem;border-top:1px solid #ece8ff;flex-wrap:wrap}
+.cert-card{display:flex;align-items:center;gap:1rem;margin-top:1rem;padding:1rem 1.1rem;border-radius:16px;border:2.5px solid var(--yellow);background:linear-gradient(135deg,#fffbea,#fef3c7)}
+.cert-ico{font-size:2.6rem;line-height:1;flex:none}
+.cert-card p{margin:.2rem 0 .6rem}
+.cert-name{font:inherit;font-weight:700;padding:.4rem .7rem;border:2px solid #d9d2ff;border-radius:10px;background:#fff;color:var(--ink);max-width:190px}
+.cert-lock{margin:.9rem 0 0;padding:.55rem .85rem;border-radius:10px;background:#f7f5ff;color:var(--muted);font-size:.92rem;font-weight:600}
+@media (max-width:640px){
+  .editor{font-size:16px;min-height:175px;padding:.85rem}
+  .btn{min-height:44px}
+  .yaya-stage{gap:.65rem;padding:.55rem .7rem}
+  .yaya-stage-bot{width:52px;height:66px}
+  .cert-card{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  .yaya-stage.pop .yaya-stage-bot,.yaya-stage.shake .yaya-stage-bot{animation:none}
+}
+
 

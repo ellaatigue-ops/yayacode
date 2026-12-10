@@ -17,33 +17,225 @@
     {t:['14. Textes et méthodes','14. النصوص ودوالها'],e:['Un texte a des méthodes comme toUpperCase(). length donne le nombre de caractères.','للنص دوال مثل toUpperCase(). وتعطي length عدد الحروف.'],q:['Affiche GHAITH en majuscules.','اطبع GHAITH بحروف كبيرة.'],s:'const prenom = "Ghaith";\nconsole.log(/* passe en majuscules */);\n',a:'const prenom = "Ghaith";\nconsole.log(/* حوّل إلى حروف كبيرة */);\n',x:['GHAITH','GHAITH'],h:['Utilise prenom.toUpperCase().','استعمل prenom.toUpperCase().']},
     {t:['15. Projet final : calculer un score','15. المشروع النهائي: حساب النقاط'],e:['Réunis variables, tableaux, boucles, conditions et fonctions dans un petit programme.','اجمع المتغيرات والمصفوفات والحلقات والشروط والدوال في برنامج صغير.'],q:['Calcule le total 15 et affiche Bravo Ghaith !','احسب المجموع 15 واطبع أحسنت يا غيث!'],s:'const joueur = "Ghaith";\nconst scores = [5, 4, 6];\nlet total = 0;\nfor (const points of scores) {\n  // ajoute points au total\n}\nconsole.log("Total :", total);\nif (total >= 15) {\n  console.log(/* message */);\n}\n',a:'const joueur = "غيث";\nconst scores = [5, 4, 6];\nlet total = 0;\nfor (const points of scores) {\n  // أضف points إلى total\n}\nconsole.log("Total :", total);\nif (total >= 15) {\n  console.log(/* الرسالة */);\n}\n',x:['Total : 15\nBravo Ghaith !','Total : 15\nأحسنت يا غيث!'],h:['Ajoute points à total; affiche "Bravo " + joueur + " !".','أضف points إلى total واطبع "أحسنت يا " + joueur + "!".']}
   ];
+  const TRACKS=[
+    {id:'bases',icon:'🧱',name:['1. Les bases','1. الأساسيات'],cert:['Certificat · Explorateur des bases','شهادة · مستكشف الأساسيات'],items:[0,1,2,3]},
+    {id:'logic',icon:'🔀',name:['2. Conditions & boucles','2. الشروط والحلقات'],cert:['Certificat · Maître de la logique','شهادة · بطل المنطق والحلقات'],items:[4,5,6,7]},
+    {id:'funcs',icon:'⚙️',name:['3. Fonctions & données','3. الدوال والبيانات'],cert:['Certificat · Architecte du code','شهادة · مهندس الدوال والبيانات'],items:[8,9,10,11,12]},
+    {id:'proj',icon:'🚀',name:['4. Textes & Projet','4. النصوص والمشروع'],cert:['Certificat · Créateur JavaScript','شهادة · مبدع JavaScript'],items:[13,14]}
+  ];
   const lang=()=>window.LANG==='ar'?1:0;
   const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const app=window.YayaCodeApp||{
+    getSolvedChallenges:()=>[],challengeCount:5,
+    getDraft:(_,f)=>f,setDraft:()=>{},clearDraft:()=>{},saveLast:()=>{},emitProgress:()=>{}
+  };
   const lessons=document.getElementById('lessons');
   if(!lessons||document.getElementById('guidedLessons'))return;
   let solved=[];
   try{const saved=JSON.parse(localStorage.getItem('yc-js-course')||'[]');if(Array.isArray(saved))solved=saved;}catch(e){}
+  const trackOf=idx=>Math.max(0,TRACKS.findIndex(tr=>tr.items.includes(idx)));
+  let firstUnsolved=C.findIndex((_,i)=>!solved.includes(i));
+  let activeIdx=firstUnsolved>=0?firstUnsolved:0;
+  let activeTrack=trackOf(activeIdx);
+
+  function downloadCert(track,isAr){
+    const savedName=(()=>{try{return localStorage.getItem('yc-cert-name')||'';}catch(e){return '';}})();
+    const student=savedName.trim()||(isAr?'غيث':'Ghaith');
+    const cv=document.createElement('canvas');cv.width=1200;cv.height=800;
+    const cx=cv.getContext('2d');
+    const bg=cx.createLinearGradient(0,0,1200,800);bg.addColorStop(0,'#f7f5ff');bg.addColorStop(1,'#ecfeff');
+    cx.fillStyle=bg;cx.fillRect(0,0,1200,800);
+    cx.strokeStyle='#6c4bf4';cx.lineWidth=18;cx.strokeRect(28,28,1144,744);
+    cx.strokeStyle='#ffc93c';cx.lineWidth=6;cx.strokeRect(52,52,1096,696);
+    cx.fillStyle='#1f1b3a';cx.textAlign='center';
+    cx.font='bold 34px "Segoe UI","Noto Sans Arabic",sans-serif';
+    cx.fillText('</> YayaCode',600,132);
+    cx.fillStyle='#11b5a4';cx.font='bold 52px "Segoe UI","Noto Sans Arabic",sans-serif';
+    cx.fillText(track.icon+'  '+track.cert[isAr?1:0],600,235);
+    cx.fillStyle='#5d5880';cx.font='28px "Segoe UI","Noto Sans Arabic",sans-serif';
+    cx.fillText(isAr?'تُمنح هذه الشهادة إلى':'Décerné avec fierté à',600,320);
+    cx.fillStyle='#6c4bf4';cx.font='bold 74px "Segoe UI","Noto Sans Arabic",sans-serif';
+    cx.fillText(student,600,425);
+    cx.fillStyle='#1f1b3a';cx.font='30px "Segoe UI","Noto Sans Arabic",sans-serif';
+    cx.fillText(isAr?`لإتمام مسار «${track.name[1]}» بنجاح (${track.items.length}/${track.items.length})`:`Pour avoir terminé le parcours « ${track.name[0]} » (${track.items.length}/${track.items.length})`,600,525);
+    cx.fillStyle='#ffc93c';cx.font='bold 46px sans-serif';
+    cx.fillText('★ ★ ★ ★ ★',600,610);
+    cx.fillStyle='#5d5880';cx.font='24px ui-monospace,Consolas,monospace';
+    cx.fillText('yayacode.laatigue.com · '+new Date().toISOString().slice(0,10),600,695);
+    const a=document.createElement('a');a.download='yayacode-'+track.id+'.png';a.href=cv.toDataURL('image/png');a.click();
+  }
+
+  function renderHub(){
+    const hub=document.getElementById('progressHub');if(!hub)return;
+    const ar=lang(),isAr=ar===1;
+    const chSolved=app.getSolvedChallenges?app.getSolvedChallenges():[];
+    const totalDone=solved.length+chSolved.length;
+    const totalAll=C.length+(app.challengeCount||5);
+    const pct=Math.round((totalDone/totalAll)*100);
+    const nextGuided=C.findIndex((_,i)=>!solved.includes(i));
+    const nextCh=Array.from({length:app.challengeCount||5},(_,i)=>i).find(i=>!chSolved.includes(i));
+    const allDone=nextGuided<0&&nextCh===undefined;
+    const badges=TRACKS.map(tr=>{
+      const ok=tr.items.every(i=>solved.includes(i));
+      return `<span class="hub-badge${ok?' earned':''}" title="${esc(tr.name[ar])}">${tr.icon} ${ok?'🏅':'○'}</span>`;
+    }).join('')+`<span class="hub-badge${chSolved.length>=(app.challengeCount||5)?' earned':''}" title="${isAr?'التحديات':'Défis'}">🏆 ${chSolved.length>=(app.challengeCount||5)?'🏅':'○'}</span>`;
+    const resumeLabel=allDone
+      ?(isAr?'🎉 أكملت كل التمارين! مراجعة':'🎉 Tout est terminé ! Réviser')
+      :(totalDone===0?(isAr?'▶ ابدأ أول تمرين':'▶ Commencer le 1er exercice'):(isAr?'▶ أكمل من حيث توقّفت':'▶ Reprendre où j’en étais'));
+    hub.innerHTML=`<div class="card hub-card">
+      <div class="hub-top">
+        <div>
+          <strong class="hub-count">${isAr?`تقدّمك: ${totalDone} من ${totalAll} تمرينًا (${pct}%)`:`Ta progression : ${totalDone} sur ${totalAll} exercices (${pct} %)`}</strong>
+          <div class="hub-badges" aria-label="${isAr?'الشهادات':'Certificats'}">${badges}</div>
+        </div>
+        <button type="button" class="btn yellow hub-resume">${resumeLabel}</button>
+      </div>
+      <div class="progress" aria-hidden="true"><span style="width:${pct}%"></span></div>
+    </div>`;
+    hub.querySelector('.hub-resume').onclick=()=>{
+      if(nextGuided>=0){
+        activeIdx=nextGuided;activeTrack=trackOf(activeIdx);render();
+        const ed=section.querySelector('.guided-editor');
+        if(ed){ed.scrollIntoView({behavior:'smooth',block:'center'});ed.focus();}
+      }else if(nextCh!==undefined&&app.openChallenge){
+        app.openChallenge(nextCh);
+      }else{
+        activeIdx=0;activeTrack=0;render();
+        section.scrollIntoView({behavior:'smooth',block:'start'});
+      }
+    };
+  }
+
   const section=document.createElement('section');section.id='guidedLessons';
-  section.innerHTML='<h2></h2><p class="lead"></p><p class="stat" id="courseProgress"></p><div id="guidedLessonCards"></div>';
+  section.innerHTML='<h2></h2><p class="lead"></p><div class="track-tabs" role="tablist"></div><div id="guidedTrackBody"></div>';
   lessons.insertAdjacentElement('afterend',section);
+
   function render(){
     const ar=lang(),isAr=ar===1;
-    section.querySelector('h2').textContent=isAr?'🧩 دروس JavaScript الإضافية — تعلّم خطوة خطوة':'🧩 Leçons supplémentaires de JavaScript — progresse étape par étape';
-    section.querySelector('.lead').textContent=isAr?'بعد الدروس الخمسة أعلاه، تابع هذه الدروس والتمارين من الأساسيات إلى مشروع نهائي.':'Après les cinq leçons ci-dessus, continue avec ces cours et exercices, des bases jusqu’au projet final.';
-    section.querySelector('#courseProgress').textContent=isAr?`أكملت ${solved.length} من ${C.length} درسًا`:`${solved.length} leçons terminées sur ${C.length}`;
-    section.querySelector('#guidedLessonCards').innerHTML=C.map((l,i)=>`<article class="card guided-card"><h3>${esc(l.t[ar])} ${solved.includes(i)?'<span class="badge ok">✔</span>':''}</h3><p>${esc(l.e[ar])}</p><p><strong>${isAr?'التمرين:':'Exercice :'}</strong> ${esc(l.q[ar])}</p><label class="stat">${isAr?'أكمل الكود:':'Complète le code :'}</label><textarea class="editor guided-editor" rows="${l[ar?'a':'s'].split('\n').length+2}" spellcheck="false">${esc(l[ar?'a':'s'])}</textarea><div class="row" style="margin-top:.5rem"><button type="button" class="btn teal check">${isAr?'تحقّق ✔':'Vérifier ✔'}</button><button type="button" class="btn ghost reset">${isAr?'إعادة':'Réinitialiser'}</button></div><p class="feedback" aria-live="polite"></p><details class="hint"><summary>${isAr?'تلميح 💡':'Indice 💡'}</summary><p>${esc(l.h[ar])}</p></details><pre class="output result" aria-live="polite"></pre></article>`).join('');
-    section.querySelectorAll('.guided-card').forEach((card,i)=>{
-      const editor=card.querySelector('.guided-editor'),out=card.querySelector('.output'),feedback=card.querySelector('.feedback');
-      editor.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();editor.setRangeText('  ',editor.selectionStart,editor.selectionEnd,'end');}if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();card.querySelector('.check').click();}});
-      card.querySelector('.check').onclick=()=>runCode(editor.value,(lines,error)=>{
-        showOutput(out,lines,error);const expected=C[i].x[ar];const ok=!error&&lines.join('\n').trim()===expected;
-        feedback.textContent=error?(isAr?'يوجد خطأ في الكود، اقرأ الرسالة وحاول مجددًا.':'Il y a une erreur : lis le message et réessaie.'):(ok?(isAr?'✅ أحسنت، الدرس مكتمل!':'✅ Bravo, leçon terminée !'):(isAr?'ليست النتيجة المطلوبة بعد، حاول مجددًا.':'Ce n’est pas encore le résultat attendu, réessaie.'));
-        feedback.className='feedback badge '+(ok?'ok':'no');
-        if(ok&&!solved.includes(i)){solved.push(i);try{localStorage.setItem('yc-js-course',JSON.stringify(solved));}catch(e){}section.querySelector('#courseProgress').textContent=isAr?`أكملت ${solved.length} من ${C.length} درسًا`:`${solved.length} leçons terminées sur ${C.length}`;}
-      });
-      
-      card.querySelector('.reset').onclick=()=>{editor.value=C[i][ar?'a':'s'];out.textContent='';feedback.textContent='';feedback.className='feedback';};
+    const track=TRACKS[activeTrack];
+    if(!track.items.includes(activeIdx))activeIdx=track.items[0];
+    const l=C[activeIdx];
+    const doneInTrack=track.items.filter(i=>solved.includes(i)).length;
+    const trackComplete=doneInTrack===track.items.length;
+
+    section.querySelector('h2').textContent=isAr?'🗺️ مسارات JavaScript الأربعة — تعلّم واحصل على الشهادات':'🗺️ Les 4 parcours JavaScript — progresse et gagne tes certificats';
+    section.querySelector('.lead').textContent=isAr?'اختر مسارًا، وأنجز تمارينه واحدًا تلو الآخر لفتح شهادة المسار!':'Choisis un parcours et réussis ses exercices un par un pour débloquer ton certificat !';
+
+    const tabsEl=section.querySelector('.track-tabs');
+    tabsEl.innerHTML=TRACKS.map((tr,ti)=>{
+      const cnt=tr.items.filter(i=>solved.includes(i)).length;
+      const done=cnt===tr.items.length;
+      return `<button type="button" class="track-tab${ti===activeTrack?' on':''}${done?' done':''}" role="tab" aria-selected="${ti===activeTrack?'true':'false'}" data-track="${ti}">
+        <span class="track-name">${tr.icon} ${esc(tr.name[ar])}</span>
+        <span class="track-meta">${cnt}/${tr.items.length} ${done?'🏅':''}</span>
+      </button>`;
+    }).join('');
+    tabsEl.querySelectorAll('[data-track]').forEach(b=>{
+      b.onclick=()=>{
+        activeTrack=Number(b.dataset.track);
+        const firstOpen=TRACKS[activeTrack].items.find(i=>!solved.includes(i));
+        activeIdx=firstOpen!==undefined?firstOpen:TRACKS[activeTrack].items[0];
+        app.saveLast('guided',activeIdx);
+        render();
+      };
     });
+
+    const dk='guided-'+activeIdx+'-'+(isAr?'ar':'fr');
+    const starter=l[isAr?'a':'s'];
+    const codeVal=app.getDraft(dk,starter);
+    const pills=track.items.map((idx,pos)=>{
+      const ok=solved.includes(idx);
+      return `<button type="button" class="ex-pill${idx===activeIdx?' on':''}${ok?' done':''}" data-ex="${idx}">${pos+1}${ok?' ✔':''}</button>`;
+    }).join('');
+    const posInTrack=track.items.indexOf(activeIdx);
+    const prevTxt=isAr?'→ التمرين السابق':'← Exercice précédent';
+    const nextTxt=isAr?'التمرين التالي ←':'Exercice suivant →';
+    const idleMsg=isAr?'أكمل الكود ثم اضغط «تحقّق ✔» ليحتفل الروبوت يايا!':'Complète le code puis clique sur « Vérifier ✔ » pour faire réagir le Robot Yaya !';
+    const stage=window.YayaRobot?window.YayaRobot.stageHtml(idleMsg):'';
+    const savedName=(()=>{try{return localStorage.getItem('yc-cert-name')||'';}catch(e){return '';}})();
+    const certHtml=trackComplete
+      ?`<div class="cert-card">
+          <div class="cert-ico">🏅</div>
+          <div>
+            <strong>${esc(track.cert[ar])}</strong>
+            <p>${isAr?`أحسنت! أنهيت جميع تمارين مسار «${track.name[1]}».`:`Bravo ! Tu as terminé tout le parcours « ${track.name[0]} ».`}</p>
+            <div class="row">
+              <input type="text" class="cert-name" maxlength="30" value="${esc(savedName||(isAr?'غيث':'Ghaith'))}" aria-label="${isAr?'الاسم على الشهادة':'Prénom sur le certificat'}">
+              <button type="button" class="btn yellow cert-dl">${isAr?'⬇ حفظ الشهادة (PNG)':'⬇ Télécharger (PNG)'}</button>
+            </div>
+          </div>
+        </div>`
+      :`<p class="cert-lock">${isAr?`🔒 أكمل تمارين هذا المسار (${doneInTrack}/${track.items.length}) لفتح شهادة «${track.name[1]}»`:`🔒 Termine ce parcours (${doneInTrack}/${track.items.length}) pour débloquer le certificat « ${track.name[0]} »`}</p>`;
+
+    const body=section.querySelector('#guidedTrackBody');
+    body.innerHTML=`<article class="card guided-card">
+      <div class="ex-bar"><div class="ex-pills" role="tablist">${pills}</div><span class="stat">${doneInTrack} / ${track.items.length} ${isAr?'مكتمل':'terminés'}</span></div>
+      <h3>${esc(l.t[ar])} ${solved.includes(activeIdx)?'<span class="badge ok">✔</span>':''}</h3>
+      <p>${esc(l.e[ar])}</p>
+      <p><strong>${isAr?'التمرين:':'Exercice :'}</strong> ${esc(l.q[ar])}</p>
+      <label class="stat">${isAr?'أكمل الكود:':'Complète le code :'}</label>
+      <textarea class="editor guided-editor" dir="ltr" rows="${Math.max(4,codeVal.split('\n').length+2)}" spellcheck="false">${esc(codeVal)}</textarea>
+      <div class="row" style="margin-top:.6rem">
+        <button type="button" class="btn teal check">${isAr?'تحقّق ✔':'Vérifier ✔'}</button>
+        <button type="button" class="btn ghost reset">${isAr?'إعادة':'Réinitialiser'}</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      ${stage}
+      <details class="hint"><summary>${isAr?'تلميح 💡':'Indice 💡'}</summary><p>${esc(l.h[ar])}</p></details>
+      <pre class="output result" dir="ltr" aria-live="polite"></pre>
+      <div class="ex-pager">
+        <button type="button" class="btn ghost ex-prev"${posInTrack===0?' disabled':''}>${prevTxt}</button>
+        <button type="button" class="btn ghost ex-next"${posInTrack===track.items.length-1?' disabled':''}>${nextTxt}</button>
+      </div>
+      ${certHtml}
+    </article>`;
+
+    const card=body.querySelector('.guided-card');
+    const editor=card.querySelector('.guided-editor'),out=card.querySelector('.output'),feedback=card.querySelector('.feedback');
+    editor.addEventListener('input',()=>app.setDraft(dk,editor.value));
+    editor.addEventListener('keydown',e=>{
+      if(e.key==='Tab'){e.preventDefault();editor.setRangeText('  ',editor.selectionStart,editor.selectionEnd,'end');app.setDraft(dk,editor.value);}
+      if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();card.querySelector('.check').click();}
+    });
+    card.querySelectorAll('[data-ex]').forEach(b=>{
+      b.onclick=()=>{activeIdx=Number(b.dataset.ex);app.saveLast('guided',activeIdx);render();};
+    });
+    card.querySelector('.ex-prev').onclick=()=>{if(posInTrack>0){activeIdx=track.items[posInTrack-1];app.saveLast('guided',activeIdx);render();}};
+    card.querySelector('.ex-next').onclick=()=>{if(posInTrack<track.items.length-1){activeIdx=track.items[posInTrack+1];app.saveLast('guided',activeIdx);render();}};
+    card.querySelector('.check').onclick=()=>runCode(editor.value,(lines,error)=>{
+      showOutput(out,lines,error);
+      const expected=C[activeIdx].x[ar];
+      const ok=!error&&lines.join('\n').trim()===expected;
+      feedback.textContent=error?(isAr?'يوجد خطأ في الكود، اقرأ الرسالة وحاول مجددًا.':'Il y a une erreur : lis le message et réessaie.'):(ok?(isAr?'✅ أحسنت، الدرس مكتمل!':'✅ Bravo, leçon terminée !'):(isAr?'ليست النتيجة المطلوبة بعد، حاول مجددًا.':'Ce n’est pas encore le résultat attendu, réessaie.'));
+      feedback.className='feedback badge '+(ok?'ok':'no');
+      const st=card.querySelector('.yaya-stage');
+      if(window.YayaRobot&&st)window.YayaRobot.react(st,{lines,err:error,ok});
+      if(ok&&!solved.includes(activeIdx)){
+        solved.push(activeIdx);
+        try{localStorage.setItem('yc-js-course',JSON.stringify(solved));}catch(e){}
+        const nowDone=track.items.every(i=>solved.includes(i));
+        app.emitProgress();
+        if(nowDone){render();}
+        else{
+          const pill=card.querySelector(`[data-ex="${activeIdx}"]`);
+          if(pill){pill.classList.add('done');pill.textContent=`${posInTrack+1} ✔`;}
+          renderHub();
+        }
+      }
+    });
+    card.querySelector('.reset').onclick=()=>{
+      editor.value=starter;app.clearDraft(dk);out.textContent='';feedback.textContent='';feedback.className='feedback';
+      const st=card.querySelector('.yaya-stage');
+      if(st&&window.YayaRobot)st.outerHTML=window.YayaRobot.stageHtml(idleMsg);
+    };
+    const certNameInput=card.querySelector('.cert-name');
+    if(certNameInput)certNameInput.addEventListener('input',()=>{try{localStorage.setItem('yc-cert-name',certNameInput.value);}catch(e){}});
+    const certDl=card.querySelector('.cert-dl');
+    if(certDl)certDl.onclick=()=>downloadCert(track,isAr);
+    renderHub();
   }
-  render();document.addEventListener('langchange',render);
+
+  render();
+  document.addEventListener('langchange',render);
+  document.addEventListener('yc-progress',renderHub);
 })();
