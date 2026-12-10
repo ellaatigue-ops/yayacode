@@ -102,14 +102,25 @@ export default {
         const prompt = String(body.prompt || "").trim().slice(0, 1800);
         if (!prompt) return json({ error: "Décris l'image à créer." }, 400, headers);
 
-        const generated = await env.AI.run(IMAGE_MODEL, {
-          prompt,
-          width: 1024,
-          height: 1024
+        const form = new FormData();
+        form.append("prompt", prompt);
+        form.append("width", "1024");
+        form.append("height", "1024");
+        const formRequest = new Request("https://workers-ai-upload.invalid", {
+          method: "POST",
+          body: form
         });
-        const bytes = new Uint8Array(await new Response(generated).arrayBuffer());
-        if (!bytes.length) return json({ error: "Le modèle n'a pas renvoyé d'image." }, 502, headers);
-        return json({ image: bytesToBase64(bytes), mimeType: "image/png" }, 200, headers);
+        const generated = await env.AI.run(IMAGE_MODEL, {
+          multipart: {
+            body: formRequest.body,
+            contentType: formRequest.headers.get("content-type")
+          }
+        });
+        const imageBytes = generated?.image
+          ? Uint8Array.from(atob(generated.image), char => char.charCodeAt(0))
+          : new Uint8Array(await new Response(generated).arrayBuffer());
+        if (!imageBytes.length) return json({ error: "Le modèle n'a pas renvoyé d'image." }, 502, headers);
+        return json({ image: bytesToBase64(imageBytes), mimeType: "image/png" }, 200, headers);
       }
 
       const message = String(body.message || "").trim().slice(0, 3500);
