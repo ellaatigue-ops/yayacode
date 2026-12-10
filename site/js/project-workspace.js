@@ -83,6 +83,20 @@
     area.addEventListener('keydown',e=>{
       if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save();notify(tr('✓ Projet enregistré dans ce navigateur.','✓ تم حفظ المشروع في هذا المتصفح.'));return;}
       if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();openGame('index.html');return;}
+      if(e.key==='Enter'&&activeFile.toLowerCase().endsWith('.html')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+        const start=area.selectionStart,end=area.selectionEnd,lineStart=area.value.lastIndexOf('\\n',start-1)+1,lineEnd=area.value.indexOf('\\n',end)===-1?area.value.length:area.value.indexOf('\\n',end),line=area.value.slice(lineStart,lineEnd);
+        if(line.trim()==='!'){
+          e.preventDefault();
+          const boilerplate='<!DOCTYPE html>\\n<html lang="fr">\\n<head>\\n  <meta charset="UTF-8">\\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\\n  <title>Ma page</title>\\n  <link rel="stylesheet" href="style.css">\\n</head>\\n<body>\\n  \\n  <script src="game.js"><\\/script>\\n</body>\\n</html>';
+          area.setRangeText(boilerplate,lineStart,lineEnd,'end');
+          const bodyCursor=lineStart+boilerplate.indexOf('  \\n')+2;
+          area.setSelectionRange(bodyCursor,bodyCursor);
+          area.dispatchEvent(new Event('input',{bubbles:true}));
+          updateEditorMeta();
+          notify(tr('✓ Structure HTML créée automatiquement !','✓ تم إنشاء هيكل HTML تلقائيًا!'));
+          return;
+        }
+      }
       if(e.key==='Tab'){e.preventDefault();insertAtCursor('  ');return;}
       const pairs={'(' : ')','[':']','{':'}','"':'"',"'":"'","\u0060":"\u0060"};
       if(pairs[e.key]&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&area.selectionStart===area.selectionEnd){e.preventDefault();insertAtCursor(e.key+pairs[e.key],1);return;}
