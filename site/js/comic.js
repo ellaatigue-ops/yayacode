@@ -59,7 +59,7 @@
     </g>`;
   }
 
-  const EPISODE = {
+  const EPISODES = [{
     title: {
       fr: 'BD · Les aventures du Robot Yaya — Épisode 1 : Les boîtes magiques',
       ar: 'قصة مصوّرة · مغامرات الروبوت يايا — الحلقة 1: الصناديق السحرية'
@@ -254,7 +254,20 @@
         </svg>`
       }
     ]
-  };
+
+  }, {
+    title:{fr:'BD · Les aventures du Robot Yaya — Épisode 2 : La page interactive',ar:'قصة مصوّرة · مغامرات الروبوت يايا — الحلقة 2: الصفحة التفاعلية'},
+    sub:{fr:'Découvre le DOM, les clics et la mémoire du navigateur en 5 nouvelles planches !',ar:'اكتشف DOM والنقرات وذاكرة المتصفح في 5 لوحات جديدة!'},
+    panels:[
+      {badge:{fr:'Planche 1 · Une page silencieuse',ar:'اللوحة 1 · صفحة صامتة'},speech:{fr:'Ma page affiche un titre… mais comment le retrouver ?',ar:'صفحتي تعرض عنوانًا… لكن كيف أصل إليه؟'},caption:{fr:'Le navigateur transforme le HTML en une structure appelée DOM.',ar:'يحوّل المتصفح HTML إلى بنية تسمى DOM.'},code:'document.querySelector("h1");',svg:()=>`<svg viewBox="0 0 420 290" role="img" aria-label="Yaya découvre une page"><rect width="420" height="290" fill="#e0f2fe"/><rect x="155" y="42" width="220" height="170" rx="14" fill="#fff" stroke="#1f1b3a" stroke-width="4"/><rect x="155" y="42" width="220" height="28" rx="12" fill="#6c4bf4"/><text x="178" y="116" fill="#1f1b3a" font-size="23" font-weight="800">YayaCode</text><text x="178" y="148" fill="#64748b" font-size="14">Ma première page</text>${yayaSvg(82,180,'idea',1.05)}</svg>`},
+      {badge:{fr:'Planche 2 · Trouver le titre',ar:'اللوحة 2 · العثور على العنوان'},speech:{fr:'querySelector("h1") sélectionne le titre de ma page !',ar:'تختار querySelector("h1") عنوان صفحتي!'},caption:{fr:'On peut ensuite lire son texte avec textContent.',ar:'بعد ذلك يمكن قراءة النص باستعمال textContent.'},code:'const titre = document.querySelector("h1");\nconsole.log(titre.textContent);',svg:()=>`<svg viewBox="0 0 420 290" role="img" aria-label="Le titre est sélectionné"><rect width="420" height="290" fill="#fef3c7"/><rect x="190" y="48" width="190" height="170" rx="12" fill="#fff" stroke="#1f1b3a" stroke-width="4"/><rect x="207" y="88" width="155" height="48" rx="8" fill="#fde68a" stroke="#6c4bf4" stroke-width="4"/><text x="224" y="119" fill="#1f1b3a" font-size="22" font-weight="800">h1</text><path d="M90 140 Q140 90 205 105" fill="none" stroke="#ff5d8f" stroke-width="5" stroke-dasharray="7 6"/>${yayaSvg(82,180,'proud',1)}</svg>`},
+      {badge:{fr:'Planche 3 · Réagir à un clic',ar:'اللوحة 3 · التفاعل مع النقرة'},speech:{fr:'Je veux que mon bouton fasse quelque chose quand on clique dessus !',ar:'أريد أن ينفذ الزر أمرًا عندما نضغط عليه!'},caption:{fr:'addEventListener("click", ...) écoute les clics.',ar:'تستمع addEventListener("click", ...) إلى النقرات.'},code:'bouton.addEventListener("click", auClic);',svg:()=>`<svg viewBox="0 0 420 290" role="img" aria-label="Yaya clique sur un bouton"><rect width="420" height="290" fill="#fce7f3"/><rect x="170" y="100" width="180" height="70" rx="18" fill="#11b5a4" stroke="#1f1b3a" stroke-width="4"/><text x="260" y="143" fill="#fff" font-size="22" font-weight="800" text-anchor="middle">CLIQUE !</text>${yayaSvg(82,180,'cheer',1)}</svg>`},
+      {badge:{fr:'Planche 4 · Se souvenir',ar:'اللوحة 4 · التذكّر'},speech:{fr:'Avec localStorage, je peux garder mon meilleur score dans le navigateur !',ar:'باستعمال localStorage يمكنني حفظ أفضل نتيجة في المتصفح!'},caption:{fr:'setItem() enregistre une valeur et getItem() la relit.',ar:'تحفظ setItem() قيمة وتقرأها getItem().' },code:'localStorage.setItem("score", "10");\nlocalStorage.getItem("score");',svg:()=>`<svg viewBox="0 0 420 290" role="img" aria-label="Yaya sauvegarde un score"><rect width="420" height="290" fill="#dcfce7"/><rect x="185" y="75" width="190" height="130" rx="16" fill="#1f1b3a" stroke="#11b5a4" stroke-width="5"/><text x="208" y="112" fill="#5eead4" font-size="17">localStorage</text><text x="208" y="150" fill="#ffc93c" font-size="24" font-weight="800">score = 10</text>${yayaSvg(82,180,'idea',1)}</svg>`},
+      {badge:{fr:'Planche 5 · Mission réussie !',ar:'اللوحة 5 · نجحت المهمة!'},speech:{fr:'Ma page réagit aux clics et se souvient du score. À toi de coder !',ar:'صفحتي تتفاعل مع النقرات وتتذكر النتيجة. حان دورك للبرمجة!'},caption:{fr:'Tu sais maintenant relier JavaScript aux éléments d’une page web.',ar:'أصبحت تعرف ربط JavaScript بعناصر صفحة الويب.'},code:'bouton.addEventListener("click", () => {\n  console.log("Bravo !");\n});',svg:()=>`<svg viewBox="0 0 420 290" role="img" aria-label="Yaya célèbre sa page interactive"><rect width="420" height="290" fill="#ede9fe"/><circle cx="320" cy="60" r="8" fill="#ff5d8f"/><circle cx="365" cy="110" r="7" fill="#11b5a4"/><circle cx="160" cy="48" r="7" fill="#ffc93c"/><rect x="190" y="55" width="190" height="155" rx="14" fill="#1f1b3a"/><text x="210" y="100" fill="#5eead4" font-size="20">Bravo !</text><text x="210" y="135" fill="#ffc93c" font-size="14">Page interactive</text>${yayaSvg(82,180,'cheer',1.05)}</svg>`}
+    ]
+  }];
+  let episodeIndex=0;
+  let EPISODE=EPISODES[0];
 
   function mount() {
     const host = document.getElementById('yayaComic');
@@ -309,13 +322,14 @@
         ? `<div class="comic-cta"><button type="button" class="btn yellow comic-try">${tr('Essayer dans l’éditeur ↓', 'جرّب الكود في المحرّر ↓')}</button></div>`
         : '';
 
+      const episodeButtons = EPISODES.map((ep, i) => `<button type="button" class="btn ${i === episodeIndex ? 'teal' : 'ghost'} comic-episode" data-episode="${i}">${tr('Épisode', 'الحلقة')} ${i + 1}</button>`).join('');
       host.innerHTML = `<article class="card comic-card">
         <div class="comic-top">
           <div>
             <h2 class="comic-title">📖 ${L(EPISODE.title)}</h2>
             <p class="comic-sub">${L(EPISODE.sub)}</p>
           </div>
-          <button type="button" class="btn ghost comic-mode">${modeTxt}</button>
+          <div class="row comic-actions">${episodeButtons}<button type="button" class="btn ghost comic-mode">${modeTxt}</button></div>
         </div>
         ${panelsMarkup}
         ${controls}
@@ -323,6 +337,7 @@
       </article>`;
 
       host.querySelector('.comic-mode').onclick = () => { showAll = !showAll; render(); };
+      host.querySelectorAll('[data-episode]').forEach(b => b.onclick = () => { episodeIndex = Number(b.dataset.episode); EPISODE = EPISODES[episodeIndex]; idx = 0; showAll = false; render(); });
       const prevBtn = host.querySelector('.comic-prev');
       const nextBtn = host.querySelector('.comic-next');
       if (prevBtn) prevBtn.onclick = () => { if (idx > 0) { idx--; render(); } };
