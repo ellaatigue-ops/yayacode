@@ -136,49 +136,127 @@ const CHALLENGES=[
 ];
 const L=o=>o[LANG]||o.fr;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function editorBlock(code,extraBtns=''){
-  return `<textarea class="editor" rows="${code.split("\n").length+1}" spellcheck="false" aria-label="${t('Éditeur de code','محرر الكود')}">${esc(code)}</textarea>
-  <div class="row" style="margin-top:.5rem"><button class="btn teal run">${t('Lancer ▶','شغّل ▶')}</button><button class="btn ghost reset">${t('Code de départ','إعادة الكود الأصلي')}</button>${extraBtns}</div>
-  <pre class="output result" aria-live="polite"></pre>`;
+function readDrafts(){try{const d=JSON.parse(localStorage.getItem('yc-js-drafts')||'{}');return d&&typeof d==='object'?d:{};}catch(e){return {};}}
+function getDraft(key,fallback){const d=readDrafts();return typeof d[key]==='string'?d[key]:fallback;}
+function setDraft(key,val){try{const d=readDrafts();d[key]=val;localStorage.setItem('yc-js-drafts',JSON.stringify(d));}catch(e){}}
+function clearDraft(key){try{const d=readDrafts();delete d[key];localStorage.setItem('yc-js-drafts',JSON.stringify(d));}catch(e){}}
+function saveLast(kind,index){try{localStorage.setItem('yc-js-last',JSON.stringify({kind,index}));}catch(e){}}
+function emitProgress(){document.dispatchEvent(new CustomEvent('yc-progress'));}
+
+function editorBlock(code,extraBtns='',idleMsg=''){
+  const stage=window.YayaRobot?window.YayaRobot.stageHtml(idleMsg):'';
+  return `<textarea class="editor" dir="ltr" rows="${Math.max(4,code.split("\n").length+1)}" spellcheck="false" aria-label="${t('Éditeur de code','محرر الكود')}">${esc(code)}</textarea>
+  <div class="row" style="margin-top:.6rem"><button type="button" class="btn teal run">${t('Lancer ▶','شغّل ▶')}</button><button type="button" class="btn ghost reset">${t('Code de départ','إعادة الكود الأصلي')}</button>${extraBtns}</div>
+  ${stage}
+  <pre class="output result" dir="ltr" aria-live="polite"></pre>`;
 }
-function wire(card,original,onCheck){
+function wire(card,original,draftKey,opts){
   const ta=card.querySelector('textarea'),out=card.querySelector('.output.result');
-  ta.addEventListener('keydown',e=>{ if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.setRangeText('  ',s,ta.selectionEnd,'end');}
-    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();card.querySelector('.run').click();}});
-  card.querySelector('.run').onclick=()=>runCode(ta.value,(o,err)=>showOutput(out,o,err));
-  card.querySelector('.reset').onclick=()=>{ta.value=original;out.textContent='';const r=card.querySelector('.res');if(r)r.innerHTML='';};
-  if(onCheck) card.querySelector('.check').onclick=()=>runCode(ta.value,(o,err)=>{showOutput(out,o,err);onCheck(o,err);});
+  ta.addEventListener('input',()=>setDraft(draftKey,ta.value));
+  ta.addEventListener('keydown',e=>{
+    if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.setRangeText('  ',s,ta.selectionEnd,'end');setDraft(draftKey,ta.value);}
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();card.querySelector('.run').click();}
+  });
+  card.querySelector('.run').onclick=()=>runCode(ta.value,(o,err)=>{
+    showOutput(out,o,err);
+    const st=card.querySelector('.yaya-stage');
+    if(window.YayaRobot&&st) window.YayaRobot.react(st,{lines:o,err,lessonIdx:opts&&opts.lessonIdx});
+  });
+  card.querySelector('.reset').onclick=()=>{
+    ta.value=original;clearDraft(draftKey);out.textContent='';
+    const r=card.querySelector('.res');if(r)r.innerHTML='';
+    const st=card.querySelector('.yaya-stage');
+    if(st&&window.YayaRobot){
+      const msg=opts&&opts.idleMsg?opts.idleMsg:'';
+      st.outerHTML=window.YayaRobot.stageHtml(msg);
+    }
+  };
+  if(opts&&opts.onCheck){
+    card.querySelector('.check').onclick=()=>runCode(ta.value,(o,err)=>{
+      showOutput(out,o,err);
+      const ok=opts.onCheck(o,err);
+      const st=card.querySelector('.yaya-stage');
+      if(window.YayaRobot&&st) window.YayaRobot.react(st,{lines:o,err,ok});
+    });
+  }
 }
 const lessonsEl=document.getElementById('lessons'),nav=document.getElementById('lessonNav'),chEl=document.getElementById('challenges');
-const solved=JSON.parse(localStorage.getItem('yc-solved')||'[]');
+let solved=[];
+try{const s=JSON.parse(localStorage.getItem('yc-solved')||'[]');if(Array.isArray(s))solved=s;}catch(e){}
 let current=0;
+let activeChallenge=Math.max(0,CHALLENGES.findIndex((_,i)=>!solved.includes(i)));
+if(activeChallenge<0) activeChallenge=0;
+
 function renderLessons(){
   nav.innerHTML='';lessonsEl.innerHTML='';
-  LESSONS.forEach((l,i)=>{
-    const b=document.createElement('button');b.className='btn '+(i===current?'':'ghost');b.textContent=L(l.t);b.setAttribute('role','tab');
-    b.onclick=()=>{current=i;[...nav.children].forEach((x,j)=>x.className='btn '+(j===i?'':'ghost'));[...lessonsEl.children].forEach((x,j)=>x.hidden=j!==i);};
+  const l=LESSONS[current];
+  LESSONS.forEach((item,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='btn '+(i===current?'':'ghost');b.textContent=L(item.t);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===current?'true':'false');
+    b.onclick=()=>{current=i;saveLast('lesson',i);renderLessons();};
     nav.appendChild(b);
-    const c=document.createElement('article');c.className='card lesson';c.hidden=i!==current;
-    c.innerHTML=`<h2>${L(l.t)}</h2>${L(l.html)}${editorBlock(L(l.code))}`;
-    lessonsEl.appendChild(c);wire(c,L(l.code));
   });
+  const dk='lesson-'+current+'-'+LANG;
+  const startCode=L(l.code);
+  const val=getDraft(dk,startCode);
+  const idleMsg=t('Clique sur « Lancer ▶ » pour voir le Robot Yaya réagir !','اضغط «شغّل ▶» لترى كيف يتفاعل الروبوت يايا!');
+  const c=document.createElement('article');c.className='card lesson';
+  c.innerHTML=`<h2>${L(l.t)}</h2>${L(l.html)}${editorBlock(val,'',idleMsg)}`;
+  lessonsEl.appendChild(c);
+  wire(c,startCode,dk,{lessonIdx:current,idleMsg});
 }
+
 function renderChallenges(){
   chEl.innerHTML='';
-  CHALLENGES.forEach((ch,i)=>{
-    const c=document.createElement('article');c.className='card challenge';
-    const done=`<span class="badge ok">${t('✔ Résolu','✔ محلول')}</span>`;
-    c.innerHTML=`<h3>${t('Défi','تحدّي')} ${i+1} : ${esc(L(ch.t))} <span class="res">${solved.includes(i)?done:''}</span></h3><p>${esc(L(ch.d))}</p>
-    <p class="stat">${t('Résultat attendu :','النتيجة المطلوبة:')}</p><pre class="output">${esc(ch.expect)}</pre>
-    ${editorBlock(L(ch.start),`<button class="btn check">${t('Vérifier ✔','تحقّق ✔')}</button>`)}
-    <details class="hint"><summary>${t('Indice 💡','تلميح 💡')}</summary><p>${esc(L(ch.hint))}</p></details>`;
-    chEl.appendChild(c);
-    wire(c,L(ch.start),(o,err)=>{
+  const ch=CHALLENGES[activeChallenge];
+  const dk='challenge-'+activeChallenge+'-'+LANG;
+  const startCode=L(ch.start);
+  const val=getDraft(dk,startCode);
+  const isSolved=solved.includes(activeChallenge);
+  const done=`<span class="badge ok">${t('✔ Résolu','✔ محلول')}</span>`;
+  const pills=CHALLENGES.map((item,i)=>{
+    const ok=solved.includes(i);
+    return `<button type="button" class="ex-pill${i===activeChallenge?' on':''}${ok?' done':''}" data-ch="${i}">${i+1}${ok?' ✔':''}</button>`;
+  }).join('');
+  const prevTxt=LANG==='ar'?'→ التحدّي السابق':'← Défi précédent';
+  const nextTxt=LANG==='ar'?'التحدّي التالي ←':'Défi suivant →';
+  const idleMsg=t('Complète le défi puis clique sur « Vérifier ✔ » !','أكمل التحدّي ثم اضغط «تحقّق ✔»!');
+  const c=document.createElement('article');c.className='card challenge';
+  c.innerHTML=`<div class="ex-bar"><div class="ex-pills" role="tablist" aria-label="${t('Choisir un défi','اختر تحدّيًا')}">${pills}</div><span class="stat">${solved.length} / ${CHALLENGES.length} ${t('résolus','محلول')}</span></div>
+    <h3>${t('Défi','تحدّي')} ${activeChallenge+1} : ${esc(L(ch.t))} <span class="res">${isSolved?done:''}</span></h3>
+    <p>${esc(L(ch.d))}</p>
+    <p class="stat">${t('Résultat attendu :','النتيجة المطلوبة:')}</p><pre class="output" dir="ltr">${esc(ch.expect)}</pre>
+    ${editorBlock(val,`<button type="button" class="btn check">${t('Vérifier ✔','تحقّق ✔')}</button>`,idleMsg)}
+    <details class="hint"><summary>${t('Indice 💡','تلميح 💡')}</summary><p>${esc(L(ch.hint))}</p></details>
+    <div class="ex-pager"><button type="button" class="btn ghost ch-prev"${activeChallenge===0?' disabled':''}>${prevTxt}</button><button type="button" class="btn ghost ch-next"${activeChallenge===CHALLENGES.length-1?' disabled':''}>${nextTxt}</button></div>`;
+  chEl.appendChild(c);
+  c.querySelectorAll('[data-ch]').forEach(b=>{b.onclick=()=>{activeChallenge=Number(b.dataset.ch);saveLast('challenge',activeChallenge);renderChallenges();};});
+  c.querySelector('.ch-prev').onclick=()=>{if(activeChallenge>0){activeChallenge--;saveLast('challenge',activeChallenge);renderChallenges();}};
+  c.querySelector('.ch-next').onclick=()=>{if(activeChallenge<CHALLENGES.length-1){activeChallenge++;saveLast('challenge',activeChallenge);renderChallenges();}};
+  wire(c,startCode,dk,{
+    idleMsg,
+    onCheck:(o,err)=>{
       const ok=!err&&o.join('\n').trim()===ch.expect;
       c.querySelector('.res').innerHTML=ok?`<span class="badge ok">${t('✔ Bravo ! Bonne réponse','✔ أحسنت! حل صحيح')}</span>`:`<span class="badge no">${t('✘ Pas encore, réessaie','✘ ليس بعد، حاول مرة أخرى')}</span>`;
-      if(ok&&!solved.includes(i)){solved.push(i);localStorage.setItem('yc-solved',JSON.stringify(solved));}
-    });
+      if(ok&&!solved.includes(activeChallenge)){
+        solved.push(activeChallenge);
+        try{localStorage.setItem('yc-solved',JSON.stringify(solved));}catch(e){}
+        const pill=c.querySelector(`[data-ch="${activeChallenge}"]`);
+        if(pill){pill.classList.add('done');pill.textContent=`${activeChallenge+1} ✔`;}
+        c.querySelector('.ex-bar .stat').textContent=`${solved.length} / ${CHALLENGES.length} ${t('résolus','محلول')}`;
+        emitProgress();
+      }
+      return ok;
+    }
   });
 }
+
+window.YayaCodeApp={
+  openLesson(i){if(i>=0&&i<LESSONS.length){current=i;saveLast('lesson',i);renderLessons();}},
+  openChallenge(i){if(i>=0&&i<CHALLENGES.length){activeChallenge=i;saveLast('challenge',i);renderChallenges();const ed=chEl.querySelector('textarea');if(ed){ed.scrollIntoView({behavior:'smooth',block:'center'});ed.focus();}}},
+  getSolvedChallenges(){return [...solved];},
+  challengeCount:CHALLENGES.length,
+  getDraft,setDraft,clearDraft,saveLast,emitProgress
+};
+
 renderLessons();renderChallenges();
 document.addEventListener('langchange',()=>{renderLessons();renderChallenges();});
