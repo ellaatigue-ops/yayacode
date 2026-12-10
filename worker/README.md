@@ -1,45 +1,33 @@
-# Yaya AI — déploiement du serveur
+# Yaya AI — déploiement du serveur (Cloudflare Workers AI)
 
-L'interface Yaya AI se trouve dans l'atelier de programmation. Le site GitHub Pages ne contient aucune clé API : les appels passent par ce Cloudflare Worker.
+L’interface **Yaya AI** se trouve dans l’atelier de programmation (`site/code.html`). Le site GitHub Pages ne contient aucune clé secrète : les appels passent par ce Cloudflare Worker utilisant **Cloudflare Workers AI**.
 
-## 1. Créer le Worker
+## 1. Créer et configurer le Worker
 
-1. Crée un compte Cloudflare et ouvre **Workers & Pages**.
-2. Crée un Worker nommé `yayacode-ai`.
-3. Dans l'éditeur du Worker, colle le contenu de `worker/src/index.js`, puis déploie.
+1. Ouvre **Cloudflare Dashboard → Workers & Pages** et crée un Worker nommé `yayacode-ai`.
+2. Colle le contenu de `worker/src/index.js` et déploie.
+3. Dans **Settings → Bindings**, ajoute un lien **Workers AI** nommé `AI`.
 4. Dans **Settings → Variables and Secrets**, ajoute :
-   - `OPENAI_API_KEY` comme **Secret** (colle ta clé API OpenAI).
-   - `YAYACODE_ORIGIN` comme variable : `https://yayacode.laatigue.com`.
-   - `OPENAI_TEXT_MODEL` comme variable : `gpt-4.1-mini`.
-   - `OPENAI_IMAGE_MODEL` comme variable : `gpt-image-1`.
-5. Vérifie que le Worker est déployé et que son adresse affiche `{"ok":true,"service":"Yaya AI"}` à la route `/health`.
-
-Tu peux aussi déployer avec Wrangler depuis le dossier `worker` :
-```bash
-npm install -g wrangler
-wrangler login
-wrangler secret put OPENAI_API_KEY
-wrangler deploy
-```
-Configure les variables dans le tableau de bord Cloudflare ou dans `wrangler.toml` (copie `wrangler.toml.example`).
+   - `YAYACODE_ORIGIN` (Variable) : `https://yayacode.laatigue.com`
+   - `YAYA_ACCESS_CODE` (**Secret**, recommandé) : un code privé choisi par le parent pour réserver le Worker à Ghaith.
+   - Optionnel : `RATE_LIMIT_PER_MIN` (défaut `12`) et `IMAGE_RATE_LIMIT_PER_MIN` (défaut `4`).
+5. Ou déploie via Wrangler depuis le dossier `worker/` :
+   ```bash
+   cp wrangler.toml.example wrangler.toml
+   wrangler login
+   wrangler secret put YAYA_ACCESS_CODE
+   wrangler deploy
+   ```
 
 ## 2. Connecter le site
 
-1. Ouvre https://yayacode.laatigue.com/code.html.
-2. Ouvre l'atelier de jeux et clique sur **✨ Yaya AI**.
-3. Clique sur ⚙ et colle l'adresse du Worker, par exemple `https://yayacode-ai.ton-compte.workers.dev`.
-4. Enregistre. Essaie la discussion, puis le mode **Créer une image**.
+1. Ouvre https://yayacode.laatigue.com/code.html puis **Créer un jeu / إنشاء لعبة**.
+2. Ouvre un projet et clique sur **✨ Yaya AI** puis **⚙**.
+3. Colle l’adresse du Worker (ex. `https://yayacode-ai.ton-compte.workers.dev`) et, si configuré, ton **Code d’accès**.
+4. Enregistre et essaie la discussion puis la création d’images.
 
-## Fonctionnalités
+## Sécurité et maîtrise des coûts
 
-- Discussion en français ou arabe.
-- Aide HTML, CSS et JavaScript avec le contexte du projet ouvert.
-- Propositions de fichiers complets, appliquées seulement après clic sur **Appliquer**.
-- Génération d'images, aperçu, téléchargement et insertion dans le code.
-
-## Sécurité et coûts
-
-- Ne mets jamais la clé OpenAI dans les fichiers du site ou dans le champ adresse du Worker.
-- Garde le Worker privé à ton usage : configure des limites de requêtes et surveille les dépenses dans Cloudflare et OpenAI. CORS limite les navigateurs autorisés mais ne remplace pas une authentification.
-- La génération d'images et les réponses IA peuvent entraîner des frais selon ton compte et les modèles utilisés. Vérifie les tarifs et active des limites de dépenses.
-- Le site n'envoie au Worker que le message et les fichiers du projet actuellement ouvert, pour donner du contexte à l'assistant.
+- **Code d’accès (`YAYA_ACCESS_CODE`) :** CORS protège contre d’autres sites dans le navigateur, mais seul un code d’accès secret empêche des requêtes externes d’utiliser ton quota Workers AI.
+- **Limites de requêtes :** le Worker applique une limite par minute (`429 Too Many Requests`), en complément des plafonds de facturation/alertes dans Cloudflare.
+- **CSP stricte :** une fois l’URL exacte de ton Worker connue, remplace `connect-src https: http://localhost:*` dans `site/code.html` par `connect-src https://cloudflareinsights.com https://yayacode-ai.ton-compte.workers.dev`.
