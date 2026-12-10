@@ -55,7 +55,7 @@ export default {
       if (origin !== allowedOrigin) return new Response(null, { status: 403 });
       return new Response(null, { status: 204, headers });
     }
-    if (origin && origin !== allowedOrigin) return json({ error: "Origin not allowed." }, 403, headers);
+    if (origin !== allowedOrigin) return json({ error: "Origin not allowed." }, 403, headers);
 
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/health") {
