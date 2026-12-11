@@ -6,11 +6,39 @@ function corsHeaders(origin, allowedOrigin) {
   return {
     "Access-Control-Allow-Origin": origin === allowedOrigin ? origin : "null",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, X-Yaya-Code",
     "Vary": "Origin",
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": "no-store"
   };
+}
+
+const rateHits = new Map();
+function checkRateLimit(key, limit, windowMs) {
+  const now = Date.now();
+  const prev = (rateHits.get(key) || []).filter(ts => now - ts < windowMs);
+  if (prev.length >= limit) {
+    rateHits.set(key, prev);
+    return false;
+  }
+  prev.push(now);
+  rateHits.set(key, prev);
+  if (rateHits.size > 500) {
+    for (const [k, v] of rateHits) {
+      if (!v.length || now - v[v.length - 1] >= windowMs) rateHits.delete(k);
+    }
+  }
+  return true;
+}
+
+function safeEqual(a, b) {
+  const enc = new TextEncoder();
+  const ba = enc.encode(String(a || ""));
+  const bb = enc.encode(String(b || ""));
+  if (ba.length !== bb.length || ba.length === 0) return false;
+  let diff = 0;
+  for (let i = 0; i < ba.length; i++) diff |= ba[i] ^ bb[i];
+  return diff === 0;
 }
 
 function json(data, status, headers) {
@@ -33,8 +61,8 @@ function safeChanges(changes) {
 function parseAgentReply(raw) {
   const cleaned = String(raw || "").trim()
     .replace(/^\uFEFF/, "")
-    .replace(/^\`\`\`(?:json)?\s*/i, "")
-    .replace(/\s*\`\`\`$/, "");
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/, "");
   try {
     const parsed = JSON.parse(cleaned);
     return {
@@ -79,10 +107,19 @@ export default {
 
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/health") {
-      return json({ ok: true, service: "Yaya AI", provider: "Cloudflare Workers AI" }, 200, headers);
+      return json({ ok: true, service: "Yaya AI", provider: "Cloudflare Workers AI", authRequired: Boolean(env.YAYA_ACCESS_CODE) }, 200, headers);
     }
     if (request.method !== "POST" || !["/api/chat", "/api/image"].includes(url.pathname)) {
       return json({ error: "Route introuvable." }, 404, headers);
+    }
+    if (env.YAYA_ACCESS_CODE && !safeEqual(request.headers.get("X-Yaya-Code"), env.YAYA_ACCESS_CODE)) {
+      return json({ error: "Code d'accès requis ou incorrect (configure-le dans ⚙)." }, 401, headers);
+    }
+    const ip = request.headers.get("CF-Connecting-IP") || "local";
+    const isImg = url.pathname === "/api/image";
+    const maxPerMin = Number(isImg ? env.IMAGE_RATE_LIMIT_PER_MIN : env.RATE_LIMIT_PER_MIN) || (isImg ? 4 : 12);
+    if (!checkRateLimit(`${ip}:${url.pathname}`, maxPerMin, 60000)) {
+      return json({ error: "Trop de requêtes. Attends une minute avant de réessayer." }, 429, { ...headers, "Retry-After": "60" });
     }
     if (!env.AI || typeof env.AI.run !== "function") {
       return json({ error: "Le lien Workers AI (AI) n'est pas activé dans les paramètres du Worker." }, 503, headers);
