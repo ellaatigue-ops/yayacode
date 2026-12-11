@@ -1,7 +1,7 @@
 /* YayaCode — couleurs et design du site : change les couleurs ici / ألوان وتصميم الموقع. غيّر الألوان من هنا */
 :root{
   --bg:#f7f5ff; --card:#ffffff; --ink:#1f1b3a; --muted:#5d5880;
-  --purple:#6c4bf4; --teal:#11b5a4; --yellow:#ffc93c; --pink:#ff5d8f; --blue:#2f8cff; --green:#22c55e; --red:#ef4444;
+  --purple:#6c4bf4; --teal:#0b7a70; --yellow:#ffc93c; --pink:#c81e5a; --blue:#2f8cff; --green:#22c55e; --red:#ef4444;
   --radius:18px; --shadow:0 6px 20px rgba(60,40,140,.10);
   font-size:17px;
 }
@@ -159,12 +159,17 @@ html body .lang-switch button[lang]{display:inline-block!important}
 .comic-code{margin:0;background:#1f1b3a;color:#a7f3d0;border-radius:10px;padding:.5rem .75rem;font:13px/1.5 ui-monospace,Consolas,monospace;direction:ltr;text-align:left;overflow-x:auto}
 .comic-cap{font-size:.9rem;color:var(--muted);text-align:center;margin-top:auto}
 .comic-nav{display:flex;align-items:center;justify-content:space-between;gap:.5rem;max-width:560px;margin:.95rem auto 0}
-.comic-dots{display:flex;gap:.4rem;align-items:center}
-.comic-dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--purple);background:#fff;padding:0;cursor:pointer}
-.comic-dot.on{background:var(--purple);transform:scale(1.2)}
+.comic-dots{display:flex;gap:.1rem;align-items:center}
+.comic-dot{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:0;background:transparent;padding:0;cursor:pointer;border-radius:50%}
+.comic-dot::after{content:"";display:block;width:12px;height:12px;border-radius:50%;border:2px solid var(--purple);background:#fff;transition:transform .15s,background .15s}
+.comic-dot.on::after{background:var(--purple);transform:scale(1.25)}
+.comic-dot:focus-visible{outline:3px solid var(--yellow);outline-offset:-2px}
+.lesson-nav .btn.done:not(.active){background:#dcfce7;color:#166534;outline:2px solid var(--green)}
 .comic-cta{text-align:center;margin-top:.9rem}
-@media (max-width:480px){
+@media (max-width:520px){
   .comic-panel{padding:.7rem;box-shadow:4px 4px 0 var(--ink)}
+  .comic-nav{flex-wrap:wrap;justify-content:space-between}
+  .comic-dots{order:-1;flex:1 0 100%;justify-content:center}
   .comic-nav .btn{padding:.42rem .75rem;font-size:.92rem;white-space:nowrap}
 }
 /* Progression globale, parcours, certificats et Robot Yaya en direct */
