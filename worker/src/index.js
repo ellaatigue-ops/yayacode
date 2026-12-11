@@ -143,30 +143,30 @@ export default {
         form.append("prompt", prompt);
         form.append("width", "1024");
         form.append("height", "1024");
-        const formRequest = new Request("https://workers-ai-upload.invalid", {
-          method: "POST",
-          body: form
-        });
+        // FLUX.2 Klein attend un corps multipart sérialisé par Response(form).
+        const formResponse = new Response(form);
         const generated = await env.AI.run(IMAGE_MODEL, {
           multipart: {
-            body: formRequest.body,
-            contentType: formRequest.headers.get("content-type")
+            body: formResponse.body,
+            contentType: formResponse.headers.get("content-type")
           }
         });
-        const imageBytes = generated?.image
-          ? Uint8Array.from(atob(generated.image), char => char.charCodeAt(0))
-          : new Uint8Array(await new Response(generated).arrayBuffer());
-        if (!imageBytes.length) return json({ error: "Le modèle n'a pas renvoyé d'image." }, 502, headers);
+        // Workers AI renvoie normalement generated.image en base64.
+        if (typeof generated?.image === "string" && generated.image.length) {
+          return json({ image: generated.image, mimeType: "image/png" }, 200, headers);
+        }
+        const imageBytes = new Uint8Array(await new Response(generated).arrayBuffer());
+        if (!imageBytes.length) return json({ error: "Le modèle n'a pas renvoyé d'image exploitable." }, 502, headers);
         return json({ image: bytesToBase64(imageBytes), mimeType: "image/png" }, 200, headers);
       }
 
       const message = String(body.message || "").trim().slice(0, 3500);
       if (!message) return json({ error: "Écris un message." }, 400, headers);
 
-      const history = Array.isArray(body.history) ? body.history.slice(-8).map(item => ({
+      const history = Array.isArray(body.history) ? body.history.slice(-12).map(item => ({
         role: item?.role === "assistant" ? "assistant" : "user",
-        content: String(item?.content || "").slice(0, 1800)
-      })) : [];
+        content: String(item?.content || "").slice(0, 3000)
+      })).filter(item => item.content.trim()) : [];
       const project = body.project && typeof body.project === "object" ? body.project : null;
       const language = body.language === "ar" ? "arabe" : "français";
 
@@ -194,8 +194,9 @@ export default {
 
       const result = await env.AI.run(CHAT_MODEL, {
         messages,
-        max_tokens: 6000,
-        temperature: 0.3
+        max_completion_tokens: 3000,
+        temperature: 0.65,
+        chat_template_kwargs: { enable_thinking: false }
       });
       const answer = extractText(result);
       if (!answer) return json({ error: "Le modèle n'a pas renvoyé de texte. Réessaie dans un instant." }, 502, headers);
