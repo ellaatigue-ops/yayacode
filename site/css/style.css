@@ -14,12 +14,12 @@ img{max-width:100%}
 .skip:focus{inset-inline-start:0}
 /* الشريط العلوي */
 .top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e9e4ff}
-.top .in{max-width:1100px;margin:auto;display:flex;align-items:center;gap:1rem;padding:.6rem 1rem;flex-wrap:wrap}
-.logo{font-weight:800;font-size:1.35rem;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:.4rem;direction:ltr}
+.top .in{max-width:1120px;margin:auto;display:flex;align-items:center;gap:.65rem;padding:.55rem 1rem;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.3rem;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:.4rem;direction:ltr}
 .logo b{color:var(--purple)} .logo i{font-style:normal;color:var(--teal)}
 .logo .br{background:var(--yellow);border-radius:10px;padding:0 .35rem;font-family:ui-monospace,Consolas,monospace;font-size:1rem}
-nav ul{list-style:none;display:flex;gap:.3rem;margin:0;padding:0;flex-wrap:wrap}
-nav a{display:block;padding:.35rem .8rem;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600}
+nav ul{list-style:none;display:flex;gap:.2rem;margin:0;padding:0;flex-wrap:wrap}
+nav a{display:block;padding:.35rem .65rem;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;white-space:nowrap}
 nav a:hover{background:#efeaff}
 nav a[aria-current=page]{background:var(--purple);color:#fff}
 main{max-width:1100px;margin:auto;padding:1.2rem 1rem 3rem}
