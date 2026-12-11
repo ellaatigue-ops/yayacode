@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-title-fr="L’IA pour tous" data-title-ar="الذكاء الاصطناعي للعموم">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L’IA pour tous · YayaCode</title>
+<meta name="description" content="Comprendre l’intelligence artificielle de A à Z pour tous : fonctionnement des modèles, coulisses des centres de données (GPU, alimentation électrique, refroidissement), prompts et sécurité.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+<script src="js/i18n.js"></script>
+<script src="js/nav.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ai-guide.css">
+</head>
+<body>
+<a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="ar">انتقل إلى المحتوى</span></a>
+<header class="top"><div class="in">
+<a class="logo" href="index.html"><span class="br">&lt;/&gt;</span><b>Yaya</b><i>Code</i></a>
+<nav aria-label="Menu / القائمة"><ul>
+  <li><a href="index.html"><span lang="fr">Accueil</span><span lang="ar">الرئيسية</span></a></li>
+  <li><a href="code.html"><span lang="fr">Programmer</span><span lang="ar">البرمجة</span></a></li>
+  <li><a href="ai.html" aria-current="page"><span lang="fr">IA pour tous</span><span lang="ar">الذكاء الاصطناعي</span></a></li>
+  <li><a href="games.html"><span lang="fr">Jeux</span><span lang="ar">الألعاب</span></a></li>
+  <li><a href="quiz.html"><span lang="fr">Culture générale</span><span lang="ar">الثقافة العامة</span></a></li>
+  <li><a href="projects.html"><span lang="fr">Mes projets</span><span lang="ar">مشاريعي</span></a></li>
+</ul></nav>
+<div class="lang-switch" role="group" aria-label="Langue / اللغة"><button type="button" data-setlang="fr" lang="fr-x" aria-pressed="true">FR</button><span aria-hidden="true">|</span><button type="button" data-setlang="ar" aria-pressed="false">عربي</button></div>
+</div></header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="ai-hero">
+    <div>
+      <p class="kicker"><span lang="fr">Guide interactif grand public · De A à Z</span><span lang="ar">دليل تفاعلي مبسّط للعموم · من الألف إلى الياء</span></p>
+      <h1><span lang="fr">Comprendre l’Intelligence Artificielle &amp; les Centres de Données</span><span lang="ar">الذكاء الاصطناعي للعموم: كيف يعمل ومن أين تأتي قوته؟</span></h1>
+      <p lang="fr" class="lead">Un parcours clair, sans jargon inutile, pour comprendre ce qu’est vraiment l’IA, comment les modèles écrivent, comment fonctionnent les <strong>Data Centers</strong> de l’intérieur (énergie, refroidissement, GPU), et comment l’utiliser avec recul et sécurité.</p>
+      <p lang="ar" class="lead">رحلة واضحة ومبسّطة لجميع الفئات لفهم حقيقة الذكاء الاصطناعي، وكيف يفكر النموذج اللغوي، وكيف تعمل <strong>مراكز البيانات العملاقة</strong> من الداخل (المعالجات، تأمين الكهرباء، والتبريد)، مع قواعد الاستخدام الذكي والآمن.</p>
+      <div class="row">
+        <a class="btn" href="#sec-datacenter"><span lang="fr">Explorer un Data Center →</span><span lang="ar">استكشف مركز البيانات ←</span></a>
+        <a class="btn teal" href="#sec-basics"><span lang="fr">Commencer au chapitre 1</span><span lang="ar">ابدأ من الفصل الأول</span></a>
+      </div>
+      <div class="ai-hero-facts">
+        <div class="ai-fact"><strong>6</strong><span lang="fr">Chapitres progressifs illustrés</span><span lang="ar">فصول متدرجة ومبسّطة</span></div>
+        <div class="ai-fact"><strong>4</strong><span lang="fr">Simulateurs interactifs en direct</span><span lang="ar">محاكيات تفاعلية مباشرة</span></div>
+        <div class="ai-fact"><strong>99.999%</strong><span lang="fr">Continuité électrique visée en Data Center</span><span lang="ar">استمرارية الكهرباء في مراكز البيانات</span></div>
+      </div>
+    </div>
+    <div class="ai-hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 420 270">
+        <rect x="6" y="6" width="408" height="258" rx="16" fill="#f8fafc" stroke="#dbe4ff" stroke-width="2"/>
+        <!-- User prompt node -->
+        <rect x="22" y="92" width="102" height="82" rx="12" fill="#ede9fe" stroke="#6c4bf4" stroke-width="2"/>
+        <text x="73" y="122" text-anchor="middle" font-size="22">💬</text>
+        <text x="73" y="144" text-anchor="middle" font-size="11" font-weight="800" fill="#3b0764">PROMPT</text>
+        <text x="73" y="160" text-anchor="middle" font-size="9.5" fill="#5b21b6">Question / سؤال</text>
+        <!-- Fiber link -->
+        <path class="flow-line" d="M124 133 L164 133" stroke="#6c4bf4" stroke-width="3.5" fill="none"/>
+        <!-- Data center core -->
+        <rect x="164" y="26" width="234" height="218" rx="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+        <text x="281" y="47" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">AI DATA CENTER · مركز البيانات</text>
+        <!-- GPU Racks -->
+        <rect x="180" y="60" width="96" height="90" rx="10" fill="#1e293b"/>
+        <text x="228" y="78" text-anchor="middle" font-size="9.5" font-weight="700" fill="#93c5fd">GPU CLUSTERS</text>
+        <rect x="192" y="88" width="72" height="12" rx="3" fill="#334155"/><circle cx="200" cy="94" r="2.5" fill="#4ade80"/>
+        <rect x="192" y="106" width="72" height="12" rx="3" fill="#334155"/><circle cx="200" cy="112" r="2.5" fill="#4ade80"/>
+        <rect x="192" y="124" width="72" height="12" rx="3" fill="#334155"/><circle cx="200" cy="130" r="2.5" fill="#4ade80"/>
+        <!-- Cooling -->
+        <rect x="288" y="60" width="96" height="90" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+        <text x="336" y="86" text-anchor="middle" font-size="20">❄️</text>
+        <text x="336" y="108" text-anchor="middle" font-size="10" font-weight="800" fill="#155e75">LIQUID COOLING</text>
+        <text x="336" y="126" text-anchor="middle" font-size="9.5" fill="#0e7490">التبريد السائل</text>
+        <path class="flow-line" d="M276 92 L288 92" stroke="#ef4444" stroke-width="3" fill="none"/>
+        <path class="flow-line" d="M288 120 L276 120" stroke="#0284c7" stroke-width="3" fill="none"/>
+        <!-- Power bar -->
+        <rect x="180" y="164" width="204" height="64" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+        <text x="282" y="185" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">⚡ POWER SECURITY · تأمين الطاقة</text>
+        <text x="282" y="204" text-anchor="middle" font-size="8.6" font-weight="700" fill="#78350f">Grid A+B → UPS Batteries → Generators</text>
+        <text x="282" y="219" text-anchor="middle" font-size="8.8" fill="#92400e">الشبكة ← بطاريات UPS ← المولدات الاحتياطية</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- STICKY TOC + PROGRESS -->
+  <div class="ai-toc-wrap">
+    <nav class="ai-toc" id="aiToc" aria-label="Chapitres / الفصول">
+      <a href="#sec-basics" data-chapter="sec-basics"><span lang="fr">01 · Bases</span><span lang="ar">01 · الأساسيات</span></a>
+      <a href="#sec-llm" data-chapter="sec-llm"><span lang="fr">02 · Comment ça pense ?</span><span lang="ar">02 · كيف يكتب؟</span></a>
+      <a href="#sec-datacenter" data-chapter="sec-datacenter"><span lang="fr">03 · Data Centers &amp; Énergie</span><span lang="ar">03 · مراكز البيانات والطاقة والتبريد</span></a>
+      <a href="#sec-prompts" data-chapter="sec-prompts"><span lang="fr">04 · Bien parler à l’IA</span><span lang="ar">04 · فن الأوامر</span></a>
+      <a href="#sec-safety" data-chapter="sec-safety"><span lang="fr">05 · Limites &amp; Sécurité</span><span lang="ar">05 · الحدود والأمان</span></a>
+      <a href="#sec-quiz" data-chapter="sec-quiz"><span lang="fr">06 · Glossaire &amp; Quiz</span><span lang="ar">06 · القاموس والاختبار</span></a>
+    </nav>
+    <div class="ai-progress-row">
+      <span id="aiProgressText"></span>
+      <div class="progress" aria-hidden="true"><span id="aiProgressBar"></span></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CHAPITRE 01 : LES BASES DE L'IA
+       ========================================================= -->
+  <section class="ai-section card" id="sec-basics">
+    <div class="ai-sec-head">
+      <div>
+        <span class="ai-sec-num">01 / 06</span>
+        <h2><span lang="fr">Qu’est-ce que l’Intelligence Artificielle vraiment ?</span><span lang="ar">ما هو الذكاء الاصطناعي فعلاً؟ (بدون غموض)</span></h2>
+        <p lang="fr">Oublie les films de science-fiction : l’IA n’a ni conscience ni émotions. C’est un programme informatique qui apprend à repérer des régularités dans des millions d’exemples.</p>
+        <p lang="ar">انسَ أفلام الخيال العلمي: الذكاء الاصطناعي ليس لديه وعي ولا مشاعر؛ إنه برنامج حاسوبي يتعلّم استخراج الأنماط والعلاقات من ملايين الأمثلة.</p>
+      </div>
+      <button type="button" class="ai-mark-btn" data-chapter="sec-basics" aria-pressed="false"></button>
+    </div>
+
+    <div class="ai-cols-2">
+      <div class="ai-box">
+        <h3><span lang="fr">⚙️ Programme classique vs 🧠 Intelligence Artificielle</span><span lang="ar">⚙️ البرمجة التقليدية مقابل 🧠 الذكاء الاصطناعي</span></h3>
+        <ul>
+          <li><span lang="fr"><strong>Code classique :</strong> l’humain écrit chaque règle à la main (<em>« Si la température dépasse 30 °C, allume le ventilateur »</em>).</span><span lang="ar"><strong>البرمجة التقليدية:</strong> يكتب الإنسان كل قاعدة يدوياً (<em>«إذا تجاوزت الحرارة 30 درجة، شغّل المروحة»</em>).</span></li>
+          <li><span lang="fr"><strong>Apprentissage automatique (ML) :</strong> on montre à l’ordinateur 100 000 photos de chats et de chiens, et il ajuste tout seul ses calculs jusqu’à les reconnaître.</span><span lang="ar"><strong>تعلّم الآلة (Machine Learning):</strong> نعرض على الحاسوب 100 ألف صورة، فيضبط حساباته تلقائياً حتى يميّز الأنماط بنفسه.</span></li>
+        </ul>
+      </div>
+      <div class="ai-box">
+        <h3><span lang="fr">📦 Les 4 poupées russes de l’IA</span><span lang="ar">📦 الطبقات الأربع للذكاء الاصطناعي</span></h3>
+        <div class="ai-layers">
+          <div class="ai-layer"><span class="ai-layer-tag">AI</span><span lang="fr"><strong>Intelligence Artificielle :</strong> tout système qui imite une tâche intelligente (GPS, jeu d’échecs, traduction).</span><span lang="ar"><strong>الذكاء الاصطناعي:</strong> المظلة الكبرى لكل نظام يؤدي مهمة ذكية (الخرائط، الشطرنج، الترجمة).</span></div>
+          <div class="ai-layer"><span class="ai-layer-tag">ML</span><span lang="fr"><strong>Machine Learning :</strong> l’ordinateur apprend à partir de données au lieu de règles fixes.</span><span lang="ar"><strong>تعلّم الآلة:</strong> يتعلّم من البيانات والأمثلة بدلاً من القواعد الثابتة.</span></div>
+          <div class="ai-layer"><span class="ai-layer-tag">DL</span><span lang="fr"><strong>Deep Learning :</strong> réseaux de neurones artificiels empilés en couches profondes.</span><span lang="ar"><strong>التعلّم العميق:</strong> شبكات عصبية اصطناعية متعددة الطبقات تفهم الصور والصوت واللغة.</span></div>
+          <div class="ai-layer"><span class="ai-layer-tag">GenAI</span><span lang="fr"><strong>IA Générative :</strong> crée du nouveau contenu (texte, code, image, audio) — ex. ChatGPT, Gemini, Claude.</span><span lang="ar"><strong>الذكاء التوليدي:</strong> يُنشئ محتوى جديداً (نصوص، كود، صور، صوت) مثل ChatGPT وGemini وClaude.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHAPITRE 02 : COMMENT UN LLM ÉCRIT ? (LABO TOKENS)
+       ========================================================= -->
+  <section class="ai-section card" id="sec-llm">
+    <div class="ai-sec-head">
+      <div>
+        <span class="ai-sec-num">02 / 06</span>
+        <h2><span lang="fr">Comment un modèle de langage « comprend » et répond ?</span><span lang="ar">كيف يفهم النموذج اللغوي (LLM) ويكتب الإجابة؟</span></h2>
+        <p lang="fr">Un LLM ne “réfléchit” pas comme un humain : il découpe ton texte en <strong>tokens</strong> (morceaux de mots), puis calcule quel token suivant est le plus probable — un par un, très vite.</p>
+        <p lang="ar">النموذج اللغوي يقطّع النص إلى وحدات صغيرة تُسمّى <strong>التوكنز (Tokens)</strong>، ثم يحسب احتمالات الكلمة التالية الأكثر منطقية واحدة تلو الأخرى بسرعة هائلة.</p>
+      </div>
+      <button type="button" class="ai-mark-btn" data-chapter="sec-llm" aria-pressed="false"></button>
+    </div>
+
+    <div class="lab-panel">
+      <div class="lab-head">
+        <h3><span lang="fr">🧪 Mini-labo : Simulateur de prédiction &amp; Température</span><span lang="ar">🧪 مختبر تفاعلي: محاكي توقّع الكلمة التالية و«درجة الحرارة»</span></h3>
+        <button type="button" class="btn" id="tokPredictBtn"><span lang="fr">Prédire le mot suivant ✨</span><span lang="ar">توقّع الكلمة التالية ✨</span></button>
+      </div>
+      <p lang="fr" class="stat">Choisis une phrase, règle la <strong>Température</strong> (précision vs créativité) et observe comment les probabilités changent :</p>
+      <p lang="ar" class="stat">اختر جملة، حرّك شريط <strong>درجة الحرارة (Temperature)</strong> بين الدقة والإبداع، ولاحظ كيف تتغيّر الاحتمالات فوراً:</p>
+      <div class="lab-chips" id="tokScenarios"></div>
+      <div class="token-stream" id="tokStream" aria-live="polite"></div>
+      <div class="slider-row">
+        <label for="tokTemp"><strong><span lang="fr">Température :</span><span lang="ar">درجة الحرارة (Temperature):</span></strong></label>
+        <input id="tokTemp" type="range" min="0.1" max="1.2" step="0.1" value="0.5">
+        <span id="tokTempVal" class="badge ok"></span>
+      </div>
+      <div class="prob-list" id="tokProbs"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHAPITRE 03 : INFRASTRUCTURE & CENTRES DE DONNÉES (SECTION PHARE)
+       ========================================================= -->
+  <section class="ai-section" id="sec-datacenter">
+    <div class="dc-card">
+      <div class="ai-sec-head">
+        <div>
+          <span class="ai-sec-num">03 / 06 · INFRASTRUCTURE</span>
+          <h2><span lang="fr">Dans les coulisses : comment fonctionne un Centre de Données IA ?</span><span lang="ar">البنية التحتية: كيف يعمل مركز بيانات الذكاء الاصطناعي من الداخل؟</span></h2>
+          <p lang="fr">On parle souvent du “Cloud” (le nuage), mais l’IA vit bien sur Terre : dans d’immenses bâtiments ultra-sécurisés remplis de puces de calcul, de kilomètres de fibre optique, de systèmes électriques géants et de centrales de refroidissement.</p>
+          <p lang="ar">نسمّيه «السحابة» (Cloud)، لكن الحقيقة أن الذكاء الاصطناعي يعيش على الأرض داخل مبانٍ صناعية فائقة التنظيم تُسمّى <strong>مراكز البيانات (Data Centers)</strong>. اضغط على أي جزء في المخطط لاكتشاف دوره من الداخل!</p>
+        </div>
+        <button type="button" class="ai-mark-btn" data-chapter="sec-datacenter" aria-pressed="false"></button>
+      </div>
+
+      <!-- 3A. EXPLORATEUR ARCHITECTURAL -->
+      <h3><span lang="fr">🏗️ 1. Visite intérieure d’un Data Center IA (clique sur une zone)</span><span lang="ar">🏗️ 1. جولة داخل مركز البيانات (اضغط على أي قسم لاستكشافه)</span></h3>
+      <div class="dc-blueprint-grid">
+        <div>
+          <div class="dc-svg-wrap">
+            <svg viewBox="0 0 600 320" role="group" aria-label="AI Data Center Cross Section">
+              <rect x="8" y="8" width="584" height="304" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+              <text x="300" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">AI DATA CENTER ARCHITECTURE · البنية الداخلية لمركز البيانات</text>
+
+              <!-- Zone 1: GPU Compute Hall -->
+              <g class="dc-zone" data-zone="gpu" tabindex="0" role="button" aria-label="GPU Clusters">
+                <rect class="dc-outline" x="24" y="46" width="210" height="128" rx="12" fill="#ede9fe" stroke="#6c4bf4"/>
+                <text x="129" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3b0764">1. GPU / TPU HALL</text>
+                <rect x="42" y="80" width="44" height="76" rx="6" fill="#1e293b"/>
+                <rect x="107" y="80" width="44" height="76" rx="6" fill="#1e293b"/>
+                <rect x="172" y="80" width="44" height="76" rx="6" fill="#1e293b"/>
+                <circle cx="52" cy="94" r="3" fill="#4ade80"/><circle cx="117" cy="94" r="3" fill="#4ade80"/><circle cx="182" cy="94" r="3" fill="#4ade80"/>
+                <circle cx="52" cy="112" r="3" fill="#38bdf8"/><circle cx="117" cy="112" r="3" fill="#38bdf8"/><circle cx="182" cy="112" r="3" fill="#38bdf8"/>
+                <circle cx="52" cy="130" r="3" fill="#f59e0b"/><circle cx="117" cy="130" r="3" fill="#f59e0b"/><circle cx="182" cy="130" r="3" fill="#f59e0b"/>
+              </g>
+
+              <!-- Zone 2: Optical Network -->
+              <g class="dc-zone" data-zone="network" tabindex="0" role="button" aria-label="Optical Network">
+                <rect class="dc-outline" x="252" y="46" width="150" height="128" rx="12" fill="#eff6ff" stroke="#2563eb"/>
+                <text x="327" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">2. FIBER NETWORK</text>
+                <path class="flow-line" d="M270 100 L384 100" stroke="#2563eb" stroke-width="3.5" fill="none"/>
+                <path class="flow-line" d="M270 124 L384 124" stroke="#0891b2" stroke-width="3.5" fill="none"/>
+                <path class="flow-line" d="M270 148 L384 148" stroke="#6c4bf4" stroke-width="3.5" fill="none"/>
+                <text x="327" y="90" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">400–800 Gb/s</text>
+              </g>
+
+              <!-- Zone 3: Storage -->
+              <g class="dc-zone" data-zone="storage" tabindex="0" role="button" aria-label="NVMe Storage">
+                <rect class="dc-outline" x="420" y="46" width="156" height="128" rx="12" fill="#f0fdf4" stroke="#16a34a"/>
+                <text x="498" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#14532d">3. NVMe STORAGE</text>
+                <rect x="444" y="84" width="108" height="20" rx="5" fill="#bbf7d0" stroke="#16a34a"/>
+                <rect x="444" y="110" width="108" height="20" rx="5" fill="#bbf7d0" stroke="#16a34a"/>
+                <rect x="444" y="136" width="108" height="20" rx="5" fill="#bbf7d0" stroke="#16a34a"/>
+                <text x="498" y="98" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">Datasets / البيانات</text>
+                <text x="498" y="124" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">Model Weights</text>
+                <text x="498" y="150" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">Checkpoints</text>
+              </g>
+
+              <!-- Zone 4: Power Plant -->
+              <g class="dc-zone" data-zone="power" tabindex="0" role="button" aria-label="Power Security">
+                <rect class="dc-outline" x="24" y="192" width="268" height="104" rx="12" fill="#fffbeb" stroke="#d97706"/>
+                <text x="158" y="214" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">4. POWER · تأمين الكهرباء (24/7)</text>
+                <rect x="38" y="226" width="72" height="54" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+                <text x="74" y="250" text-anchor="middle" font-size="14">⚡</text>
+                <text x="74" y="268" text-anchor="middle" font-size="9" font-weight="700" fill="#78350f">GRID A+B</text>
+                <rect x="122" y="226" width="72" height="54" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+                <text x="158" y="250" text-anchor="middle" font-size="14">🔋</text>
+                <text x="158" y="268" text-anchor="middle" font-size="9" font-weight="700" fill="#78350f">UPS 0ms</text>
+                <rect x="206" y="226" width="72" height="54" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+                <text x="242" y="250" text-anchor="middle" font-size="14">🏭</text>
+                <text x="242" y="268" text-anchor="middle" font-size="9" font-weight="700" fill="#78350f">GÉNÉRAT.</text>
+              </g>
+
+              <!-- Zone 5: Cooling Plant -->
+              <g class="dc-zone" data-zone="cooling" tabindex="0" role="button" aria-label="Cooling Plant">
+                <rect class="dc-outline" x="308" y="192" width="268" height="104" rx="12" fill="#ecfeff" stroke="#0891b2"/>
+                <text x="442" y="214" text-anchor="middle" font-size="11.5" font-weight="800" fill="#155e75">5. COOLING · منظومة التبريد</text>
+                <rect x="326" y="228" width="106" height="52" rx="8" fill="#cffafe" stroke="#06b6d4"/>
+                <text x="379" y="250" text-anchor="middle" font-size="10" font-weight="800" fill="#0e7490">❄️ COLD PLATES</text>
+                <text x="379" y="267" text-anchor="middle" font-size="9" fill="#155e75">Liquid / Air Loop</text>
+                <rect x="452" y="228" width="106" height="52" rx="8" fill="#cffafe" stroke="#06b6d4"/>
+                <text x="505" y="250" text-anchor="middle" font-size="10" font-weight="800" fill="#0e7490">🌡️ CHILLERS</text>
+                <text x="505" y="267" text-anchor="middle" font-size="9" fill="#155e75">Heat Rejection</text>
+                <path class="flow-line" d="M432 254 L452 254" stroke="#0284c7" stroke-width="3.5" fill="none"/>
+              </g>
+            </svg>
+          </div>
+          <div class="dc-zone-btns" role="group" aria-label="Zones du Data Center / أقسام مركز البيانات">
+            <button type="button" class="dc-zone-btn" data-zone="gpu"><span lang="fr">1. GPU / TPU</span><span lang="ar">1. شرائح GPU/TPU</span></button>
+            <button type="button" class="dc-zone-btn" data-zone="network"><span lang="fr">2. Fibre optique</span><span lang="ar">2. الشبكة الضوئية</span></button>
+            <button type="button" class="dc-zone-btn" data-zone="storage"><span lang="fr">3. Stockage NVMe</span><span lang="ar">3. التخزين السريع</span></button>
+            <button type="button" class="dc-zone-btn" data-zone="power"><span lang="fr">4. Électricité 24/7</span><span lang="ar">4. تأمين الكهرباء</span></button>
+            <button type="button" class="dc-zone-btn" data-zone="cooling"><span lang="fr">5. Refroidissement</span><span lang="ar">5. التبريد</span></button>
+          </div>
+        </div>
+        <aside class="dc-inspector" id="dcInspector" aria-live="polite"></aside>
+      </div>
+
+      <div class="ai-cols-2" style="margin-top:1rem">
+        <div class="ai-box">
+          <h3><span lang="fr">🏋️ Entraînement (Training) vs 💬 Inférence (Usage)</span><span lang="ar">🏋️ التدريب (Training) مقابل 💬 الاستخدام اليومي (Inference)</span></h3>
+          <p lang="fr"><strong>Entraîner</strong> un grand modèle IA mobilise des dizaines de milliers de GPU pendant des semaines en consommant des mégawatts. Une fois prêt, l’<strong>inférence</strong> (répondre à ta question) prend moins d’une seconde et consomme une fraction minuscule d’énergie par requête — mais multipliée par des millions d’utilisateurs !</p>
+          <p lang="ar"><strong>تدريب</strong> نموذج كبير يشبه بناء مصنع كامل: يستغرق أسابيع على عشرات الآلاف من بطاقات GPU. أما بعد التدريب، فـ<strong>الاستدلال (Inference)</strong> — أي الإجابة عن سؤالك — يتم في أجزاء من الثانية بطاقة صغيرة لكل سؤال، لكنها تتضاعف مع ملايين المستخدمين حول العالم.</p>
+        </div>
+        <div class="ai-box">
+          <h3><span lang="fr">🔒 Sécurité physique &amp; cybersécurité</span><span lang="ar">🔒 الحماية الفيزيائية والأمن السيبراني</span></h3>
+          <p lang="fr">Un Data Center moderne ressemble à une forteresse : accès biométrique en plusieurs sas, caméras 24/7, détection incendie par gaz inerte (sans eau sur les serveurs !) et chiffrement complet des disques et des communications.</p>
+          <p lang="ar">مركز البيانات الحديث محصّن كالقلعة: أبواب ببصمة الهوية متعددة المراحل، كشف حرائق بغازات خاملة (تُطفئ النار دون رش الماء على الخوادم!)، وتشفير كامل للبيانات في التخزين وأثناء النقل.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3B. COMMENT L'ÉNERGIE EST SÉCURISÉE (SIMULATEUR DE COUPURE) -->
+    <div class="dc-card">
+      <h3><span lang="fr">⚡ 2. Comment sécurise-t-on l’énergie d’un Data Center ?</span><span lang="ar">⚡ 2. كيف يتم تأمين الطاقة الكهربائية لمركز البيانات دون انقطاع؟</span></h3>
+      <p lang="fr">Un grand campus IA peut consommer entre <strong>20 MW et plus de 200 MW</strong> (l’équivalent d’une ville moyenne). Pour ne jamais s’éteindre, l’électricité est protégée par une chaîne redondante à plusieurs étages — teste-la en direct !</p>
+      <p lang="ar">قد يستهلك مركز بيانات ذكاء اصطناعي كبير بين <strong>20 و200+ ميغاواط</strong> (ما يعادل مدينة متوسطة!). ولضمان عدم توقفه ولا لثانية واحدة، تُؤمَّن الكهرباء عبر 4 طبقات متكاملة — جرّب محاكاة انقطاع الكهرباء الآن:</p>
+
+      <div class="power-status-banner" id="powerStatusBanner" aria-live="polite">
+        <span id="powerStatusText"></span>
+        <div class="row">
+          <button type="button" class="btn pink" id="btnOutageSim"><span lang="fr">⚡ Simuler une coupure</span><span lang="ar">⚡ محاكاة انقطاع الكهرباء</span></button>
+          <button type="button" class="btn ghost" id="btnPowerReset"><span lang="fr">🔄 Rétablir le réseau</span><span lang="ar">🔄 استعادة الشبكة</span></button>
+        </div>
+      </div>
+
+      <div class="power-chain">
+        <div class="power-node" id="pNodeGrid">
+          <div class="p-ico">🗼</div>
+          <h4><span lang="fr">1. Réseau Haute Tension (A+B)</span><span lang="ar">1. شبكة الجهد العالي (خطّان A+B)</span></h4>
+          <p lang="fr">Deux arrivées électriques distinctes + sous-station privée qui abaisse la tension (ex. 220 kV → 480 V → 48 V dans les baies).</p>
+          <p lang="ar">خطّان كهربائيان مستقلان + محطة تحويل خاصة تخفض الجهد تدريجياً من الجهد العالي (مثل 220 kV) إلى 480V ثم 48V داخل الخزانات.</p>
+          <span class="p-state"></span>
+        </div>
+        <div class="power-node" id="pNodeUps">
+          <div class="p-ico">🔋</div>
+          <h4><span lang="fr">2. Batteries UPS (Relais 0 ms)</span><span lang="ar">2. بطاريات UPS الفورية (0 ms)</span></h4>
+          <p lang="fr">Salles entières de batteries lithium-ion ou volants d’inertie qui prennent le relais instantanément pendant 10 à 15 minutes.</p>
+          <p lang="ar">غرف ضخمة من بطاريات الليثيوم تتدخل في أقل من ميلي ثانية لسد الفجوة فوراً لمدة 10 إلى 15 دقيقة دون أي انقطاع.</p>
+          <span class="p-state"></span>
+        </div>
+        <div class="power-node" id="pNodeGen">
+          <div class="p-ico">🏭</div>
+          <h4><span lang="fr">3. Générateurs de secours</span><span lang="ar">3. المولدات الاحتياطية العملاقة</span></h4>
+          <p lang="fr">Moteurs diesel, biocarburant (HVO) ou piles à combustible qui démarrent en ~10–15 s avec 48 à 72 h de réserve sur site.</p>
+          <p lang="ar">مولدات ضخمة (ديزل أو وقود حيوي أو خلايا وقود) تشتغل خلال ~10 إلى 15 ثانية مع خزانات وقود تكفي 48 إلى 72 ساعة.</p>
+          <span class="p-state"></span>
+        </div>
+        <div class="power-node" id="pNodeSrv">
+          <div class="p-ico">🖥️</div>
+          <h4><span lang="fr">4. Serveurs IA (Double alim)</span><span lang="ar">4. خوادم الذكاء الاصطناعي</span></h4>
+          <p lang="fr">Chaque serveur possède deux blocs d’alimentation indépendants (voie A + voie B) pour survivre même à la panne d’un câble interne.</p>
+          <p lang="ar">كل خادم مزوّد بمزودي طاقة مستقلين (A وB) بحيث يستمر في العمل حتى لو تعطل أحد الكابلات الداخلية.</p>
+          <span class="p-state"></span>
+        </div>
+      </div>
+
+      <div class="ai-callout">
+        <span lang="fr"><strong>☀️ D’où vient cette électricité ?</strong> Pour réduire leur empreinte carbone tout en assurant une énergie stable 24 h/24, les opérateurs combinent contrats solaires et éoliens + batteries géantes de stockage réseau, énergie hydraulique/géothermique, et explorent de plus en plus le nucléaire pilotable (dont les petits réacteurs modulaires SMR).</span>
+        <span lang="ar"><strong>☀️ من أين تأتي هذه الكهرباء مستقبلاً؟</strong> لتأمين طاقة مستقرة 24/7 مع تقليل الانبعاثات، تجمع الشركات الكبرى بين عقود الطاقة الشمسية والرياح + بطاريات تخزين عملاقة، والطاقة المائية والحرارية الأرضية، كما تستثمر بشكل متزايد في الطاقة النووية النظيفة والمفاعلات المعيارية الصغيرة (SMR).</span>
+      </div>
+    </div>
+
+    <!-- 3C. COMMENT REFROIDIT-ON UN DATA CENTER ? + CALCULATEUR PUE -->
+    <div class="dc-card">
+      <h3><span lang="fr">❄️ 3. Comment refroidit-on toute cette chaleur ?</span><span lang="ar">❄️ 3. كيف يتم تبريد مراكز البيانات والتعامل مع الحرارة الهائلة؟</span></h3>
+      <p lang="fr">En physique, presque 100 % de l’électricité utilisée par un GPU se transforme en <strong>chaleur</strong>. Une seule puce IA moderne dissipe 700 à 1 200 W (comme un grille-pain !), et une baie en rassemble des dizaines. Compare les 4 méthodes de refroidissement :</p>
+      <p lang="ar">في الفيزياء، تتحول قرابة 100% من الكهرباء التي تستهلكها شريحة GPU إلى <strong>حرارة</strong>! الشريحة الواحدة تولّد 700 إلى 1200 واط (كأنك تضع عشرات المدافئ الكهربائية داخل خزانة بحجم ثلاجة!). قارن بين تقنيات التبريد الأربع:</p>
+
+      <div class="cool-tabs" id="coolTabs" role="tablist"></div>
+      <div class="cool-stage" id="coolStage" aria-live="polite"></div>
+
+      <div class="pue-calc">
+        <div class="lab-head" style="margin-bottom:.4rem">
+          <h3><span lang="fr">📊 Calculateur en direct : Puissance, Chaleur &amp; PUE</span><span lang="ar">📊 حاسبة تفاعلية: استهلاك الطاقة والتبريد ومعامل PUE</span></h3>
+          <span id="rackCountVal" class="badge ok"></span>
+        </div>
+        <p lang="fr" style="margin:0;font-size:.92rem;color:var(--muted)">Le <strong>PUE</strong> (<em>Power Usage Effectiveness</em>) mesure l’efficacité : <code class="ltr">PUE = Énergie totale ÷ Énergie des serveurs</code>. Change le mode de refroidissement ci-dessus et déplace le curseur :</p>
+        <p lang="ar" style="margin:0;font-size:.92rem;color:var(--muted)">يقيس <strong>معامل PUE</strong> كفاءة المركز: <code class="ltr">PUE = إجمالي الكهرباء ÷ كهرباء الخوادم</code> (المثالي هو 1.0). غيّر نوع التبريد أعلاه وحرّك عدد الخزانات لترى الفرق:</p>
+        <div class="slider-row">
+          <label for="rackCount"><strong><span lang="fr">Nombre de baies GPU :</span><span lang="ar">عدد خزانات الـ GPU:</span></strong></label>
+          <input id="rackCount" type="range" min="2" max="100" step="2" value="24">
+        </div>
+        <div class="pue-grid">
+          <div class="pue-stat"><small><span lang="fr">Calcul IA (IT)</span><span lang="ar">طاقة الحوسبة (IT)</span></small><strong id="pueItPower"></strong></div>
+          <div class="pue-stat"><small><span lang="fr">Refroidissement &amp; pertes</span><span lang="ar">طاقة التبريد والفواقد</span></small><strong id="pueCoolPower"></strong></div>
+          <div class="pue-stat"><small><span lang="fr">Puissance totale du site</span><span lang="ar">إجمالي قدرة المركز</span></small><strong id="pueTotalPower"></strong></div>
+          <div class="pue-stat"><small><span lang="fr">Équivalent foyers alimentés</span><span lang="ar">يعادل كهرباء (منزل تقريباً)</span></small><strong id="pueHomes"></strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHAPITRE 04 : BIEN PARLER À L'IA (PROMPTING)
+       ========================================================= -->
+  <section class="ai-section card" id="sec-prompts">
+    <div class="ai-sec-head">
+      <div>
+        <span class="ai-sec-num">04 / 06</span>
+        <h2><span lang="fr">Bien utiliser l’IA au quotidien : la méthode en 4 briques</span><span lang="ar">كيف تستخدم الذكاء الاصطناعي بذكاء؟ (صيغة الـ 4 عناصر)</span></h2>
+        <p lang="fr">La qualité de la réponse dépend directement de la clarté de ta consigne (<strong>Prompt</strong>). Plus tu donnes de contexte, moins l’IA devine au hasard.</p>
+        <p lang="ar">جودة إجابة الذكاء الاصطناعي تعتمد مباشرة على وضوح طلبك (<strong>Prompt</strong>). كلما أوضحت الدور والهدف والسياق والشكل، حصلت على نتيجة مذهلة.</p>
+      </div>
+      <button type="button" class="ai-mark-btn" data-chapter="sec-prompts" aria-pressed="false"></button>
+    </div>
+
+    <div class="prompt-compare">
+      <div class="prompt-bad">
+        <strong><span lang="fr">❌ Consigne trop vague</span><span lang="ar">❌ طلب غامض جداً</span></strong>
+        <p lang="fr">« Explique-moi les data centers. » → Réponse longue, trop technique ou hors sujet.</p>
+        <p lang="ar">«اشرح لي مراكز البيانات.» ← إجابة عامة وطويلة وقد تكون معقدة أو غير مناسبة لك.</p>
+      </div>
+      <div class="prompt-good">
+        <strong><span lang="fr">✅ Consigne structurée (4 briques)</span><span lang="ar">✅ طلب منظّم (4 عناصر)</span></strong>
+        <p lang="fr">« <strong>Rôle :</strong> ingénieur pédagogue. <strong>Objectif :</strong> explique le refroidissement liquide. <strong>Public :</strong> débutant de 14 ans. <strong>Format :</strong> 4 points + une analogie. »</p>
+        <p lang="ar">«<strong>الدور:</strong> مهندس مبسّط. <strong>الهدف:</strong> اشرح التبريد السائل. <strong>السياق:</strong> لمبتدئ بدون خلفية تقنية. <strong>الشكل:</strong> 4 نقاط + تشبيه يومي.»</p>
+      </div>
+    </div>
+
+    <div class="lab-panel">
+      <div class="lab-head">
+        <h3><span lang="fr">🛠️ Constructeur de Prompt prêt à copier</span><span lang="ar">🛠️ منشئ الأوامر الذكية (جاهز للنسخ)</span></h3>
+        <div class="row">
+          <button type="button" class="btn teal" id="copyPromptBtn"><span lang="fr">Copier le prompt 📋</span><span lang="ar">نسخ الأمر 📋</span></button>
+          <span id="copyPromptMsg" class="stat"></span>
+        </div>
+      </div>
+      <div class="prompt-form-grid">
+        <div class="prompt-field">
+          <label for="pf-role"><span lang="fr">1. Rôle</span><span lang="ar">1. الدور (من يجيب؟)</span></label>
+          <select id="pf-role"></select>
+        </div>
+        <div class="prompt-field">
+          <label for="pf-goal"><span lang="fr">2. Objectif</span><span lang="ar">2. الهدف (ماذا تريد؟)</span></label>
+          <select id="pf-goal"></select>
+        </div>
+        <div class="prompt-field">
+          <label for="pf-context"><span lang="fr">3. Public / Contexte</span><span lang="ar">3. الجمهور / السياق</span></label>
+          <select id="pf-context"></select>
+        </div>
+        <div class="prompt-field">
+          <label for="pf-format"><span lang="fr">4. Format de réponse</span><span lang="ar">4. شكل الإجابة</span></label>
+          <select id="pf-format"></select>
+        </div>
+      </div>
+      <div class="prompt-preview" id="promptPreview" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHAPITRE 05 : LIMITES, HALLUCINATIONS & SÉCURITÉ
+       ========================================================= -->
+  <section class="ai-section card" id="sec-safety">
+    <div class="ai-sec-head">
+      <div>
+        <span class="ai-sec-num">05 / 06</span>
+        <h2><span lang="fr">Limites, hallucinations &amp; les 5 règles d’or de sécurité</span><span lang="ar">الحدود، «الهلوسة»، والقواعد الذهبية الخمس للأمان</span></h2>
+        <p lang="fr">Utiliser l’IA avec intelligence, c’est aussi savoir quand ne pas lui faire confiance aveuglément.</p>
+        <p lang="ar">استخدام الذكاء الاصطناعي بوعي يعني أن نعرف نقاط ضعفه ونحمي أنفسنا وخصوصيتنا دائماً.</p>
+      </div>
+      <button type="button" class="ai-mark-btn" data-chapter="sec-safety" aria-pressed="false"></button>
+    </div>
+
+    <div class="ai-cols-3">
+      <div class="ai-box">
+        <h3><span lang="fr">🌀 Les hallucinations</span><span lang="ar">🌀 الهلوسة (اختراع المعلومات)</span></h3>
+        <p lang="fr">Parce que l’IA prédit des mots probables, elle peut inventer un livre, une loi ou une statistique avec un ton très convaincant. <strong>Vérifie toujours</strong> les faits importants.</p>
+        <p lang="ar">لأن النموذج يتوقع كلمات محتملة، قد يخترع كتاباً أو تاريخاً أو إحصائية بأسلوب واثق جداً. <strong>تحقق دائماً</strong> من الحقائق المهمة.</p>
+      </div>
+      <div class="ai-box">
+        <h3><span lang="fr">🎭 Biais &amp; Deepfakes</span><span lang="ar">🎭 التحيز والتزييف العميق</span></h3>
+        <p lang="fr">Une IA reproduit parfois les erreurs présentes dans ses données d’entraînement. De plus, des images ou voix réalistes peuvent être fabriquées : vérifie la source avant de partager !</p>
+        <p lang="ar">قد ينقل النموذج أخطاء موجودة في بيانات تدريبه، كما يمكن صناعة صور وأصوات مزيفة شديدة الواقعية؛ لا تنشر أي خبر أو فيديو قبل التحقق من مصدره.</p>
+      </div>
+      <div class="ai-box">
+        <h3><span lang="fr">🛡️ 5 règles d’or de vie privée</span><span lang="ar">🛡️ 5 قواعد ذهبية لحماية خصوصيتك</span></h3>
+        <ul>
+          <li><span lang="fr">Jamais de mot de passe ni de code bancaire.</span><span lang="ar">لا تشارك أبداً كلمات المرور أو البيانات البنكية.</span></li>
+          <li><span lang="fr">Jamais de carte d’identité, d’adresse ou de dossier médical.</span><span lang="ar">لا ترفع بطاقة الهوية أو عنوانك أو ملفاتك الطبية.</span></li>
+          <li><span lang="fr">L’IA aide à apprendre, elle ne remplace pas ton esprit critique ni un médecin/professeur.</span><span lang="ar">الذكاء الاصطناعي أداة مساعدة للفهم، ولا يعوّض عقلك النقدي ولا الطبيب أو الأستاذ.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ai-callout warn">
+      <span lang="fr"><strong>💡 Bon réflexe familial :</strong> demande à l’IA <em>« Quelles sont tes sources ? Qu’est-ce qui pourrait être faux dans cette réponse ? »</em> — c’est un excellent entraînement à l’esprit critique.</span>
+      <span lang="ar"><strong>💡 عادة مفيدة للأسرة والتلاميذ:</strong> جرّب أن تسأل الذكاء الاصطناعي دائماً: <em>«ما مصدر هذه المعلومة؟ وما النقاط التي يجب أن أتحقق منها بنفسي؟»</em> — هذا يبني التفكير النقدي الحقيقي.</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHAPITRE 06 : GLOSSAIRE A-Z & QUIZ FINAL
+       ========================================================= -->
+  <section class="ai-section card" id="sec-quiz">
+    <div class="ai-sec-head">
+      <div>
+        <span class="ai-sec-num">06 / 06</span>
+        <h2><span lang="fr">Glossaire express A–Z &amp; Quiz interactif</span><span lang="ar">القاموس المبسّط واختبار الفهم السريع</span></h2>
+        <p lang="fr">Retrouve les mots-clés essentiels de l’IA et des Data Centers, puis teste tes nouvelles connaissances en 8 questions.</p>
+        <p lang="ar">راجع أهم المصطلحات في الذكاء الاصطناعي ومراكز البيانات، ثم اختبر فهمك في 8 أسئلة تفاعلية سريعة.</p>
+      </div>
+      <button type="button" class="ai-mark-btn" data-chapter="sec-quiz" aria-pressed="false"></button>
+    </div>
+
+    <div class="gloss-controls">
+      <input type="search" id="glossSearch" class="gloss-search" placeholder="Rechercher un mot (GPU, PUE, UPS, Token...) / ابحث عن مصطلح...">
+      <div class="lab-chips" id="glossFilters" style="margin:0">
+        <button type="button" class="lab-chip on" data-cat="all"><span lang="fr">Tout</span><span lang="ar">الكل</span></button>
+        <button type="button" class="lab-chip" data-cat="basics"><span lang="fr">Bases IA</span><span lang="ar">الأساسيات</span></button>
+        <button type="button" class="lab-chip" data-cat="dc"><span lang="fr">Data Centers</span><span lang="ar">مراكز البيانات</span></button>
+        <button type="button" class="lab-chip" data-cat="safety"><span lang="fr">Sécurité</span><span lang="ar">الأمان</span></button>
+      </div>
+    </div>
+    <div class="gloss-grid" id="glossGrid"></div>
+
+    <div class="ai-quiz-card">
+      <h3 style="margin-top:0"><span lang="fr">🎯 Quiz : As-tu bien compris l’IA &amp; les Data Centers ?</span><span lang="ar">🎯 اختبار سريع: هل أصبحت تفهم الذكاء الاصطناعي ومراكز البيانات؟</span></h3>
+      <div id="aiQuizBox" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer><span lang="fr">© 2026 YayaCode · Le site de Ghaith · <a href="https://lab.laatigue.com" target="_blank" rel="noopener noreferrer">Le Labo de Taha</a> · Sans publicité ni pistage · Supervisé par un parent</span><span lang="ar">© 2026 YayaCode · موقع غيث · <a href="https://lab.laatigue.com" target="_blank" rel="noopener noreferrer">مختبر طه</a> · بلا إعلانات ولا تتبع · يشرف عليه أحد الوالدين</span></footer>
+<script src="js/ai-guide.js"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0b229be65fae469bb505c6f008c844b3"}'></script><!-- End Cloudflare Web Analytics --></body>
+</html>
