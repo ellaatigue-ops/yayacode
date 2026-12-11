@@ -134,27 +134,55 @@ const CHALLENGES=[
   start:{fr:'for (let i = 1; i <= 15; i++) {\n  // Complète ici\n}',ar:'for (let i = 1; i <= 15; i++) {\n  // أكمل هنا\n}'},expect:'1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz',
   hint:{fr:'Commence par tester i % 15 === 0, puis 3, puis 5.',ar:'ابدأ بفحص i % 15 === 0 أولًا، ثم 3، ثم 5.'}}
 ];
+const LESSON_CHECKS=[
+  {mission:{fr:'Exécute le programme avec au moins une variable (let ou const) qui affiche 2 lignes ou plus, puis clique sur « Vérifier ✔ ».',ar:'شغّل البرنامج بمتغيّر (let أو const) يطبع سطرين أو أكثر، ثم اضغط «تحقّق ✔».'},
+   fn:(code,o,err)=>!err&&/\b(let|const)\b/.test(code)&&o.length>=2},
+  {mission:{fr:'Teste une condition if (essaie de changer temperature !) qui affiche au moins un message, puis clique sur « Vérifier ✔ ».',ar:'اختبر شرطًا بـ if (جرّب تغيير temperature!) يطبع رسالة واحدة على الأقل، ثم اضغط «تحقّق ✔».'},
+   fn:(code,o,err)=>!err&&/\bif\s*\(/.test(code)&&o.length>=1},
+  {mission:{fr:'Utilise une boucle (for ou while) qui affiche au moins 5 lignes, puis clique sur « Vérifier ✔ ».',ar:'استعمل حلقة (for أو while) تطبع 5 أسطر على الأقل، ثم اضغط «تحقّق ✔».'},
+   fn:(code,o,err)=>!err&&/\b(for|while)\s*\(/.test(code)&&o.length>=5},
+  {mission:{fr:'Définis une fonction et appelle-la pour afficher au moins 2 résultats, puis clique sur « Vérifier ✔ ».',ar:'عرّف دالة واستدعِها لطباعة نتيجتين على الأقل، ثم اضغط «تحقّق ✔».'},
+   fn:(code,o,err)=>!err&&(/\bfunction\b/.test(code)||/=>/.test(code))&&o.length>=2},
+  {mission:{fr:'Utilise une liste [ ] et affiche au moins 3 lignes de résultat, puis clique sur « Vérifier ✔ ».',ar:'استعمل قائمة [ ] واطبع 3 أسطر من النتائج على الأقل، ثم اضغط «تحقّق ✔».'},
+   fn:(code,o,err)=>!err&&/\[[^\]]*\]/.test(code)&&o.length>=3}
+];
 const L=o=>o[LANG]||o.fr;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const frPl=(n,s,p)=>n>1?p:s;
 function readDrafts(){try{const d=JSON.parse(localStorage.getItem('yc-js-drafts')||'{}');return d&&typeof d==='object'?d:{};}catch(e){return {};}}
-function getDraft(key,fallback){const d=readDrafts();return typeof d[key]==='string'?d[key]:fallback;}
+function getDraft(key,fallback){
+  const d=readDrafts();
+  if(typeof d[key]==='string')return d[key];
+  if(typeof d[key+'-'+LANG]==='string')return d[key+'-'+LANG];
+  const other=LANG==='ar'?'fr':'ar';
+  if(typeof d[key+'-'+other]==='string')return d[key+'-'+other];
+  return fallback;
+}
 function setDraft(key,val){try{const d=readDrafts();d[key]=val;localStorage.setItem('yc-js-drafts',JSON.stringify(d));}catch(e){}}
-function clearDraft(key){try{const d=readDrafts();delete d[key];localStorage.setItem('yc-js-drafts',JSON.stringify(d));}catch(e){}}
+function clearDraft(key){try{const d=readDrafts();delete d[key];delete d[key+'-fr'];delete d[key+'-ar'];localStorage.setItem('yc-js-drafts',JSON.stringify(d));}catch(e){}}
 function saveLast(kind,index){try{localStorage.setItem('yc-js-last',JSON.stringify({kind,index}));}catch(e){}}
 function emitProgress(){document.dispatchEvent(new CustomEvent('yc-progress'));}
+function autoSizeEditor(ta){
+  if(!ta)return;
+  ta.style.height='auto';
+  const lines=ta.value.split('\n').length;
+  const fallbackH=lines*25+36;
+  ta.style.height=Math.min(420,Math.max(170,ta.scrollHeight?ta.scrollHeight+4:fallbackH))+'px';
+}
 
 function editorBlock(code,extraBtns='',idleMsg=''){
   const stage=window.YayaRobot?window.YayaRobot.stageHtml(idleMsg):'';
-  return `<textarea class="editor" dir="ltr" rows="${Math.max(4,code.split("\n").length+1)}" spellcheck="false" aria-label="${t('Éditeur de code','محرر الكود')}">${esc(code)}</textarea>
-  <div class="row" style="margin-top:.6rem"><button type="button" class="btn teal run">${t('Lancer ▶','شغّل ▶')}</button><button type="button" class="btn ghost reset">${t('Code de départ','إعادة الكود الأصلي')}</button>${extraBtns}</div>
+  return `<textarea class="editor" dir="ltr" rows="${Math.max(6,code.split("\n").length+1)}" spellcheck="false" aria-label="${t('Éditeur de code','محرر الكود')}">${esc(code)}</textarea>
+  <div class="row" style="margin-top:.6rem"><button type="button" class="btn teal run">${t('Lancer ▶','شغّل ▶')}</button>${extraBtns}<button type="button" class="btn ghost reset">${t('Code de départ','إعادة الكود الأصلي')}</button></div>
   ${stage}
   <pre class="output result" dir="ltr" aria-live="polite"></pre>`;
 }
 function wire(card,original,draftKey,opts){
   const ta=card.querySelector('textarea'),out=card.querySelector('.output.result');
-  ta.addEventListener('input',()=>setDraft(draftKey,ta.value));
+  autoSizeEditor(ta);
+  ta.addEventListener('input',()=>{setDraft(draftKey,ta.value);autoSizeEditor(ta);});
   ta.addEventListener('keydown',e=>{
-    if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.setRangeText('  ',s,ta.selectionEnd,'end');setDraft(draftKey,ta.value);}
+    if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.setRangeText('  ',s,ta.selectionEnd,'end');setDraft(draftKey,ta.value);autoSizeEditor(ta);}
     if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();card.querySelector('.run').click();}
   });
   card.querySelector('.run').onclick=()=>runCode(ta.value,(o,err)=>{
@@ -163,8 +191,8 @@ function wire(card,original,draftKey,opts){
     if(window.YayaRobot&&st) window.YayaRobot.react(st,{lines:o,err,lessonIdx:opts&&opts.lessonIdx});
   });
   card.querySelector('.reset').onclick=()=>{
-    ta.value=original;clearDraft(draftKey);out.textContent='';
-    const r=card.querySelector('.res');if(r)r.innerHTML='';
+    ta.value=original;clearDraft(draftKey);autoSizeEditor(ta);out.textContent='';
+    const r=card.querySelector('.res');if(r&&!(opts&&opts.keepBadgeOnReset))r.innerHTML='';
     const st=card.querySelector('.yaya-stage');
     if(st&&window.YayaRobot){
       const msg=opts&&opts.idleMsg?opts.idleMsg:'';
@@ -174,15 +202,17 @@ function wire(card,original,draftKey,opts){
   if(opts&&opts.onCheck){
     card.querySelector('.check').onclick=()=>runCode(ta.value,(o,err)=>{
       showOutput(out,o,err);
-      const ok=opts.onCheck(o,err);
+      const ok=opts.onCheck(o,err,ta.value);
       const st=card.querySelector('.yaya-stage');
-      if(window.YayaRobot&&st) window.YayaRobot.react(st,{lines:o,err,ok});
+      if(window.YayaRobot&&st) window.YayaRobot.react(st,{lines:o,err,ok,lessonIdx:opts&&opts.lessonIdx});
     });
   }
 }
 const lessonsEl=document.getElementById('lessons'),nav=document.getElementById('lessonNav'),chEl=document.getElementById('challenges');
 let solved=[];
 try{const s=JSON.parse(localStorage.getItem('yc-solved')||'[]');if(Array.isArray(s))solved=s;}catch(e){}
+let lessonsDone=[];
+try{const ld=JSON.parse(localStorage.getItem('yc-lessons-done')||'[]');if(Array.isArray(ld))lessonsDone=ld;}catch(e){}
 let current=0;
 let activeChallenge=Math.max(0,CHALLENGES.findIndex((_,i)=>!solved.includes(i)));
 if(activeChallenge<0) activeChallenge=0;
@@ -190,25 +220,58 @@ if(activeChallenge<0) activeChallenge=0;
 function renderLessons(){
   nav.innerHTML='';lessonsEl.innerHTML='';
   const l=LESSONS[current];
+  const lCheck=LESSON_CHECKS[current];
   LESSONS.forEach((item,i)=>{
-    const b=document.createElement('button');b.type='button';b.className='btn '+(i===current?'':'ghost');b.textContent=L(item.t);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===current?'true':'false');
+    const isDone=lessonsDone.includes(i);
+    const b=document.createElement('button');b.type='button';
+    b.className='btn '+(i===current?'active':'ghost')+(isDone?' done':'');
+    b.textContent=L(item.t)+(isDone?' ✔':'');
+    b.setAttribute('role','tab');b.setAttribute('aria-selected',i===current?'true':'false');
     b.onclick=()=>{current=i;saveLast('lesson',i);renderLessons();};
     nav.appendChild(b);
   });
-  const dk='lesson-'+current+'-'+LANG;
+  const dk='lesson-'+current;
   const startCode=L(l.code);
   const val=getDraft(dk,startCode);
-  const idleMsg=t('Clique sur « Lancer ▶ » pour voir le Robot Yaya réagir !','اضغط «شغّل ▶» لترى كيف يتفاعل الروبوت يايا!');
+  const isDone=lessonsDone.includes(current);
+  const doneBadge=`<span class="badge ok">${t('✔ Terminée','✔ مكتمل')}</span>`;
+  const idleMsg=t('Clique sur « Lancer ▶ » pour tester, puis « Vérifier ✔ » pour valider la leçon !','اضغط «شغّل ▶» للتجربة، ثم «تحقّق ✔» لتسجيل إتمام الدرس!');
+  const countLabel=LANG==='ar'
+    ?`${lessonsDone.length} / ${LESSONS.length} مكتمل`
+    :`${lessonsDone.length} / ${LESSONS.length} ${frPl(lessonsDone.length,'leçon terminée','leçons terminées')}`;
   const c=document.createElement('article');c.className='card lesson';
-  c.innerHTML=`<h2>${L(l.t)}</h2>${L(l.html)}${editorBlock(val,'',idleMsg)}`;
+  c.innerHTML=`<div class="ex-bar"><h2 style="margin:0">${L(l.t)} <span class="res">${isDone?doneBadge:''}</span></h2><span class="stat lesson-count">${countLabel}</span></div>
+    ${L(l.html)}
+    <p class="stat">🎯 ${esc(L(lCheck.mission))}</p>
+    ${editorBlock(val,`<button type="button" class="btn check">${t('Vérifier ✔','تحقّق ✔')}</button>`,idleMsg)}`;
   lessonsEl.appendChild(c);
-  wire(c,startCode,dk,{lessonIdx:current,idleMsg});
+  wire(c,startCode,dk,{
+    lessonIdx:current,
+    idleMsg,
+    onCheck:(o,err,code)=>{
+      const ok=lCheck.fn(code,o,err);
+      c.querySelector('.res').innerHTML=ok
+        ?`<span class="badge ok">${t('✔ Bravo ! Leçon validée','✔ أحسنت! تم إتمام الدرس')}</span>`
+        :`<span class="badge no">${t('✘ Vérifie le code et réessaie','✘ راجع الكود وحاول مرة أخرى')}</span>`;
+      if(ok&&!lessonsDone.includes(current)){
+        lessonsDone.push(current);
+        try{localStorage.setItem('yc-lessons-done',JSON.stringify(lessonsDone));}catch(e){}
+        const tabBtn=nav.children[current];
+        if(tabBtn&&!tabBtn.classList.contains('done')){tabBtn.classList.add('done');tabBtn.textContent=L(l.t)+' ✔';}
+        c.querySelector('.lesson-count').textContent=LANG==='ar'
+          ?`${lessonsDone.length} / ${LESSONS.length} مكتمل`
+          :`${lessonsDone.length} / ${LESSONS.length} ${frPl(lessonsDone.length,'leçon terminée','leçons terminées')}`;
+        emitProgress();
+      }
+      return ok;
+    }
+  });
 }
 
 function renderChallenges(){
   chEl.innerHTML='';
   const ch=CHALLENGES[activeChallenge];
-  const dk='challenge-'+activeChallenge+'-'+LANG;
+  const dk='challenge-'+activeChallenge;
   const startCode=L(ch.start);
   const val=getDraft(dk,startCode);
   const isSolved=solved.includes(activeChallenge);
@@ -220,8 +283,9 @@ function renderChallenges(){
   const prevTxt=LANG==='ar'?'→ التحدّي السابق':'← Défi précédent';
   const nextTxt=LANG==='ar'?'التحدّي التالي ←':'Défi suivant →';
   const idleMsg=t('Complète le défi puis clique sur « Vérifier ✔ » !','أكمل التحدّي ثم اضغط «تحقّق ✔»!');
+  const solvedTxt=LANG==='ar'?`${solved.length} / ${CHALLENGES.length} محلول`:`${solved.length} / ${CHALLENGES.length} ${frPl(solved.length,'résolu','résolus')}`;
   const c=document.createElement('article');c.className='card challenge';
-  c.innerHTML=`<div class="ex-bar"><div class="ex-pills" role="tablist" aria-label="${t('Choisir un défi','اختر تحدّيًا')}">${pills}</div><span class="stat">${solved.length} / ${CHALLENGES.length} ${t('résolus','محلول')}</span></div>
+  c.innerHTML=`<div class="ex-bar"><div class="ex-pills" role="tablist" aria-label="${t('Choisir un défi','اختر تحدّيًا')}">${pills}</div><span class="stat">${solvedTxt}</span></div>
     <h3>${t('Défi','تحدّي')} ${activeChallenge+1} : ${esc(L(ch.t))} <span class="res">${isSolved?done:''}</span></h3>
     <p>${esc(L(ch.d))}</p>
     <p class="stat">${t('Résultat attendu :','النتيجة المطلوبة:')}</p><pre class="output" dir="ltr">${esc(ch.expect)}</pre>
@@ -242,7 +306,7 @@ function renderChallenges(){
         try{localStorage.setItem('yc-solved',JSON.stringify(solved));}catch(e){}
         const pill=c.querySelector(`[data-ch="${activeChallenge}"]`);
         if(pill){pill.classList.add('done');pill.textContent=`${activeChallenge+1} ✔`;}
-        c.querySelector('.ex-bar .stat').textContent=`${solved.length} / ${CHALLENGES.length} ${t('résolus','محلول')}`;
+        c.querySelector('.ex-bar .stat').textContent=LANG==='ar'?`${solved.length} / ${CHALLENGES.length} محلول`:`${solved.length} / ${CHALLENGES.length} ${frPl(solved.length,'résolu','résolus')}`;
         emitProgress();
       }
       return ok;
@@ -251,11 +315,13 @@ function renderChallenges(){
 }
 
 window.YayaCodeApp={
-  openLesson(i){if(i>=0&&i<LESSONS.length){current=i;saveLast('lesson',i);renderLessons();}},
+  openLesson(i){if(i>=0&&i<LESSONS.length){current=i;saveLast('lesson',i);renderLessons();const ed=lessonsEl.querySelector('textarea');if(ed){ed.scrollIntoView({behavior:'smooth',block:'center'});ed.focus();}}},
   openChallenge(i){if(i>=0&&i<CHALLENGES.length){activeChallenge=i;saveLast('challenge',i);renderChallenges();const ed=chEl.querySelector('textarea');if(ed){ed.scrollIntoView({behavior:'smooth',block:'center'});ed.focus();}}},
+  getSolvedLessons(){return [...lessonsDone];},
+  lessonCount:LESSONS.length,
   getSolvedChallenges(){return [...solved];},
   challengeCount:CHALLENGES.length,
-  getDraft,setDraft,clearDraft,saveLast,emitProgress
+  getDraft,setDraft,clearDraft,saveLast,emitProgress,autoSizeEditor,frPl
 };
 
 renderLessons();renderChallenges();

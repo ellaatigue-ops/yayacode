@@ -447,7 +447,7 @@
           speech: { fr: 'Je veux que mon bouton fasse quelque chose quand on clique dessus !', ar: 'أريد أن ينفذ الزر أمرًا عندما نضغط عليه!' },
           caption: { fr: 'addEventListener("click", ...) écoute les clics.', ar: 'تستمع addEventListener("click", ...) إلى النقرات.' },
           code: 'bouton.addEventListener("click", auClic);',
-          svg: () => `<svg viewBox="0 0 420 290" role="img" aria-label="Yaya clique sur un bouton"><rect width="420" height="290" fill="#fce7f3"/><rect x="170" y="100" width="180" height="70" rx="18" fill="#11b5a4" stroke="#1f1b3a" stroke-width="4"/><text x="260" y="143" fill="#fff" font-size="22" font-weight="800" text-anchor="middle">CLIQUE !</text>${yayaSvg(82, 180, 'cheer', 1)}</svg>`
+          svg: () => `<svg viewBox="0 0 420 290" role="img" aria-label="Yaya clique sur un bouton"><rect width="420" height="290" fill="#fce7f3"/><rect x="170" y="100" width="180" height="70" rx="18" fill="#0b7a70" stroke="#1f1b3a" stroke-width="4"/><text x="260" y="143" fill="#fff" font-size="22" font-weight="800" text-anchor="middle">CLIQUE !</text>${yayaSvg(82, 180, 'cheer', 1)}</svg>`
         },
         {
           badge: { fr: 'Planche 4 · Se souvenir', ar: 'اللوحة 4 · التذكّر' },

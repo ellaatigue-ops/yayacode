@@ -57,7 +57,7 @@
     cx.fillStyle='#1f1b3a';cx.textAlign='center';
     cx.font='bold 34px "Segoe UI","Noto Sans Arabic",sans-serif';
     cx.fillText('</> YayaCode',600,132);
-    cx.fillStyle='#11b5a4';cx.font='bold 52px "Segoe UI","Noto Sans Arabic",sans-serif';
+    cx.fillStyle='#0b7a70';cx.font='bold 52px "Segoe UI","Noto Sans Arabic",sans-serif';
     cx.fillText(track.icon+'  '+track.cert[isAr?1:0],600,235);
     cx.fillStyle='#5d5880';cx.font='28px "Segoe UI","Noto Sans Arabic",sans-serif';
     cx.fillText(isAr?'تُمنح هذه الشهادة إلى':'Décerné avec fierté à',600,320);
@@ -72,27 +72,34 @@
     const a=document.createElement('a');a.download='yayacode-'+track.id+'.png';a.href=cv.toDataURL('image/png');a.click();
   }
 
+  const frPl=app.frPl||((n,s,p)=>n>1?p:s);
+
   function renderHub(){
     const hub=document.getElementById('progressHub');if(!hub)return;
     const ar=lang(),isAr=ar===1;
+    const coreSolved=app.getSolvedLessons?app.getSolvedLessons():[];
+    const coreCount=app.lessonCount||5;
     const chSolved=app.getSolvedChallenges?app.getSolvedChallenges():[];
-    const totalDone=solved.length+chSolved.length;
-    const totalAll=C.length+(app.challengeCount||5);
+    const chCount=app.challengeCount||5;
+    const totalDone=coreSolved.length+solved.length+chSolved.length;
+    const totalAll=coreCount+C.length+chCount;
     const pct=Math.round((totalDone/totalAll)*100);
+    const nextCore=Array.from({length:coreCount},(_,i)=>i).find(i=>!coreSolved.includes(i));
     const nextGuided=C.findIndex((_,i)=>!solved.includes(i));
-    const nextCh=Array.from({length:app.challengeCount||5},(_,i)=>i).find(i=>!chSolved.includes(i));
-    const allDone=nextGuided<0&&nextCh===undefined;
-    const badges=TRACKS.map(tr=>{
+    const nextCh=Array.from({length:chCount},(_,i)=>i).find(i=>!chSolved.includes(i));
+    const allDone=nextCore===undefined&&nextGuided<0&&nextCh===undefined;
+    const coreBadge=`<span class="hub-badge${coreSolved.length>=coreCount?' earned':''}" title="${isAr?'الدروس الأساسية (5)':'Leçons de base (5)'}">📘 ${coreSolved.length>=coreCount?'🏅':`${coreSolved.length}/${coreCount}`}</span>`;
+    const badges=coreBadge+TRACKS.map(tr=>{
       const ok=tr.items.every(i=>solved.includes(i));
       return `<span class="hub-badge${ok?' earned':''}" title="${esc(tr.name[ar])}">${tr.icon} ${ok?'🏅':'○'}</span>`;
-    }).join('')+`<span class="hub-badge${chSolved.length>=(app.challengeCount||5)?' earned':''}" title="${isAr?'التحديات':'Défis'}">🏆 ${chSolved.length>=(app.challengeCount||5)?'🏅':'○'}</span>`;
+    }).join('')+`<span class="hub-badge${chSolved.length>=chCount?' earned':''}" title="${isAr?'التحديات':'Défis'}">🏆 ${chSolved.length>=chCount?'🏅':'○'}</span>`;
     const resumeLabel=allDone
       ?(isAr?'🎉 أكملت كل التمارين! مراجعة':'🎉 Tout est terminé ! Réviser')
-      :(totalDone===0?(isAr?'▶ ابدأ أول تمرين':'▶ Commencer le 1er exercice'):(isAr?'▶ أكمل من حيث توقّفت':'▶ Reprendre où j’en étais'));
+      :(totalDone===0?(isAr?'▶ ابدأ أول درس':'▶ Commencer la 1re leçon'):(isAr?'▶ أكمل من حيث توقّفت':'▶ Reprendre où j’en étais'));
     hub.innerHTML=`<div class="card hub-card">
       <div class="hub-top">
         <div>
-          <strong class="hub-count">${isAr?`تقدّمك: ${totalDone} من ${totalAll} تمرينًا (${pct}%)`:`Ta progression : ${totalDone} sur ${totalAll} exercices (${pct} %)`}</strong>
+          <strong class="hub-count">${isAr?`تقدّمك: ${totalDone} من ${totalAll} درسًا وتمرينًا (${pct}%)`:`Ta progression : ${totalDone} sur ${totalAll} ${frPl(totalDone,'activité terminée','activités terminées')} (${pct} %)`}</strong>
           <div class="hub-badges" aria-label="${isAr?'الشهادات':'Certificats'}">${badges}</div>
         </div>
         <button type="button" class="btn yellow hub-resume">${resumeLabel}</button>
@@ -100,7 +107,9 @@
       <div class="progress" aria-hidden="true"><span style="width:${pct}%"></span></div>
     </div>`;
     hub.querySelector('.hub-resume').onclick=()=>{
-      if(nextGuided>=0){
+      if(nextCore!==undefined&&app.openLesson){
+        app.openLesson(nextCore);
+      }else if(nextGuided>=0){
         activeIdx=nextGuided;activeTrack=trackOf(activeIdx);render();
         const ed=section.querySelector('.guided-editor');
         if(ed){ed.scrollIntoView({behavior:'smooth',block:'center'});ed.focus();}
@@ -147,7 +156,7 @@
       };
     });
 
-    const dk='guided-'+activeIdx+'-'+(isAr?'ar':'fr');
+    const dk='guided-'+activeIdx;
     const starter=l[isAr?'a':'s'];
     const codeVal=app.getDraft(dk,starter);
     const pills=track.items.map((idx,pos)=>{
@@ -174,14 +183,18 @@
         </div>`
       :`<p class="cert-lock">${isAr?`🔒 أكمل تمارين هذا المسار (${doneInTrack}/${track.items.length}) لفتح شهادة «${track.name[1]}»`:`🔒 Termine ce parcours (${doneInTrack}/${track.items.length}) pour débloquer le certificat « ${track.name[0]} »`}</p>`;
 
+    const trackCountLabel=isAr
+      ?`${doneInTrack} / ${track.items.length} مكتمل`
+      :`${doneInTrack} / ${track.items.length} ${frPl(doneInTrack,'leçon terminée','leçons terminées')}`;
+
     const body=section.querySelector('#guidedTrackBody');
     body.innerHTML=`<article class="card guided-card">
-      <div class="ex-bar"><div class="ex-pills" role="tablist">${pills}</div><span class="stat">${doneInTrack} / ${track.items.length} ${isAr?'مكتمل':'terminés'}</span></div>
+      <div class="ex-bar"><div class="ex-pills" role="tablist">${pills}</div><span class="stat track-done-count">${trackCountLabel}</span></div>
       <h3>${esc(l.t[ar])} ${solved.includes(activeIdx)?'<span class="badge ok">✔</span>':''}</h3>
       <p>${esc(l.e[ar])}</p>
       <p><strong>${isAr?'التمرين:':'Exercice :'}</strong> ${esc(l.q[ar])}</p>
       <label class="stat">${isAr?'أكمل الكود:':'Complète le code :'}</label>
-      <textarea class="editor guided-editor" dir="ltr" rows="${Math.max(4,codeVal.split('\n').length+2)}" spellcheck="false">${esc(codeVal)}</textarea>
+      <textarea class="editor guided-editor" dir="ltr" rows="${Math.max(5,codeVal.split('\n').length+2)}" spellcheck="false">${esc(codeVal)}</textarea>
       <div class="row" style="margin-top:.6rem">
         <button type="button" class="btn teal check">${isAr?'تحقّق ✔':'Vérifier ✔'}</button>
         <button type="button" class="btn ghost reset">${isAr?'إعادة':'Réinitialiser'}</button>
@@ -199,9 +212,10 @@
 
     const card=body.querySelector('.guided-card');
     const editor=card.querySelector('.guided-editor'),out=card.querySelector('.output'),feedback=card.querySelector('.feedback');
-    editor.addEventListener('input',()=>app.setDraft(dk,editor.value));
+    if(app.autoSizeEditor)app.autoSizeEditor(editor);
+    editor.addEventListener('input',()=>{app.setDraft(dk,editor.value);if(app.autoSizeEditor)app.autoSizeEditor(editor);});
     editor.addEventListener('keydown',e=>{
-      if(e.key==='Tab'){e.preventDefault();editor.setRangeText('  ',editor.selectionStart,editor.selectionEnd,'end');app.setDraft(dk,editor.value);}
+      if(e.key==='Tab'){e.preventDefault();editor.setRangeText('  ',editor.selectionStart,editor.selectionEnd,'end');app.setDraft(dk,editor.value);if(app.autoSizeEditor)app.autoSizeEditor(editor);}
       if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();card.querySelector('.check').click();}
     });
     card.querySelectorAll('[data-ex]').forEach(b=>{
@@ -226,12 +240,15 @@
         else{
           const pill=card.querySelector(`[data-ex="${activeIdx}"]`);
           if(pill){pill.classList.add('done');pill.textContent=`${posInTrack+1} ✔`;}
+          const newCnt=track.items.filter(i=>solved.includes(i)).length;
+          const cntEl=card.querySelector('.track-done-count');
+          if(cntEl)cntEl.textContent=isAr?`${newCnt} / ${track.items.length} مكتمل`:`${newCnt} / ${track.items.length} ${frPl(newCnt,'leçon terminée','leçons terminées')}`;
           renderHub();
         }
       }
     });
     card.querySelector('.reset').onclick=()=>{
-      editor.value=starter;app.clearDraft(dk);out.textContent='';feedback.textContent='';feedback.className='feedback';
+      editor.value=starter;app.clearDraft(dk);if(app.autoSizeEditor)app.autoSizeEditor(editor);out.textContent='';feedback.textContent='';feedback.className='feedback';
       const st=card.querySelector('.yaya-stage');
       if(st&&window.YayaRobot)st.outerHTML=window.YayaRobot.stageHtml(idleMsg);
     };
