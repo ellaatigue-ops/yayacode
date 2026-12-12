@@ -26,8 +26,9 @@ L’interface **Yaya AI** se trouve dans l’atelier de programmation (`site/cod
 3. Colle l’adresse du Worker (ex. `https://yayacode-ai.ton-compte.workers.dev`) et, si configuré, ton **Code d’accès**.
 4. Enregistre et essaie la discussion puis la création d’images.
 
-## Sécurité et maîtrise des coûts
+## Sécurité, vie privée et maîtrise des coûts
 
-- **Code d’accès (`YAYA_ACCESS_CODE`) :** CORS protège contre d’autres sites dans le navigateur, mais seul un code d’accès secret empêche des requêtes externes d’utiliser ton quota Workers AI.
-- **Limites de requêtes :** le Worker applique une limite par minute (`429 Too Many Requests`), en complément des plafonds de facturation/alertes dans Cloudflare.
-- **CSP stricte :** une fois l’URL exacte de ton Worker connue, remplace `connect-src https: http://localhost:*` dans `site/code.html` par `connect-src https://cloudflareinsights.com https://yayacode-ai.ton-compte.workers.dev`.
+- **Usage privé (`YAYA_ACCESS_CODE`) :** CORS protège contre d’autres sites dans le navigateur, mais seul un code d’accès secret réserve le Worker à la famille.
+- **Usage public (`TURNSTILE_SECRET_KEY`) :** pour ouvrir Yaya AI à tous les visiteurs sans que des bots n’épuisent le quota gratuit (10 000 Neurons/jour), ajoute le secret `TURNSTILE_SECRET_KEY` (Cloudflare Turnstile gratuit). Le Worker vérifie automatiquement l’en-tête `X-Turnstile-Token` (ou `turnstileToken`).
+- **Domaine personnalisé (vie privée) :** dans Cloudflare Dashboard → Worker → **Settings → Domains & Routes**, attache un sous-domaine neutre comme `ai.yayacode.laatigue.com` afin de ne pas exposer de nom personnel dans l’adresse `*.workers.dev`.
+- **Limites de requêtes :** le Worker applique une limite par minute (`429 Too Many Requests`), en complément du plan gratuit Cloudflare sans carte bancaire.

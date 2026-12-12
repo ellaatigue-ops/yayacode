@@ -9,5 +9,6 @@ binding = "AI"
 YAYACODE_ORIGIN = "https://yayacode.laatigue.com"
 RATE_LIMIT_PER_MIN = "12"
 IMAGE_RATE_LIMIT_PER_MIN = "4"
-# Ajoute le secret YAYA_ACCESS_CODE via `wrangler secret put YAYA_ACCESS_CODE`
-# (ou dans Cloudflare Dashboard → Settings → Variables and Secrets).
+# Secrets recommandés (via `wrangler secret put ...` ou Cloudflare Dashboard) :
+# - YAYA_ACCESS_CODE     : code privé si l'assistant est réservé à la famille
+# - TURNSTILE_SECRET_KEY : protection anti-bot gratuite (Cloudflare Turnstile) pour accès public

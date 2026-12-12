@@ -6,7 +6,7 @@ function corsHeaders(origin, allowedOrigin) {
   return {
     "Access-Control-Allow-Origin": origin === allowedOrigin ? origin : "null",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, X-Yaya-Code",
+    "Access-Control-Allow-Headers": "Content-Type, X-Yaya-Code, X-Turnstile-Token",
     "Vary": "Origin",
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": "no-store"
@@ -93,6 +93,23 @@ function bytesToBase64(bytes) {
   return btoa(binary);
 }
 
+async function verifyTurnstile(token, secret, ip) {
+  if (!token || typeof token !== "string") return false;
+  try {
+    const body = new URLSearchParams({ secret, response: token.trim() });
+    if (ip && ip !== "local") body.set("remoteip", ip);
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body
+    });
+    if (!res.ok) return false;
+    const data = await res.json();
+    return Boolean(data && data.success);
+  } catch {
+    return false;
+  }
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -107,12 +124,19 @@ export default {
 
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/health") {
-      return json({ ok: true, service: "Yaya AI", provider: "Cloudflare Workers AI", authRequired: Boolean(env.YAYA_ACCESS_CODE) }, 200, headers);
+      return json({
+        ok: true,
+        service: "Yaya AI",
+        provider: "Cloudflare Workers AI",
+        authRequired: Boolean(env.YAYA_ACCESS_CODE),
+        turnstileRequired: Boolean(env.TURNSTILE_SECRET_KEY)
+      }, 200, headers);
     }
     if (request.method !== "POST" || !["/api/chat", "/api/image"].includes(url.pathname)) {
       return json({ error: "Route introuvable." }, 404, headers);
     }
-    if (env.YAYA_ACCESS_CODE && !safeEqual(request.headers.get("X-Yaya-Code"), env.YAYA_ACCESS_CODE)) {
+    const validAccessCode = Boolean(env.YAYA_ACCESS_CODE && safeEqual(request.headers.get("X-Yaya-Code"), env.YAYA_ACCESS_CODE));
+    if (env.YAYA_ACCESS_CODE && !validAccessCode) {
       return json({ error: "Code d'accès requis ou incorrect (configure-le dans ⚙)." }, 401, headers);
     }
     const ip = request.headers.get("CF-Connecting-IP") || "local";
@@ -132,6 +156,14 @@ export default {
       body = JSON.parse(raw);
     } catch {
       return json({ error: "JSON invalide." }, 400, headers);
+    }
+
+    if (env.TURNSTILE_SECRET_KEY && !validAccessCode) {
+      const tsToken = request.headers.get("X-Turnstile-Token") || body.turnstileToken || "";
+      const human = await verifyTurnstile(tsToken, env.TURNSTILE_SECRET_KEY, ip);
+      if (!human) {
+        return json({ error: "Vérification anti-bot (Turnstile) requise ou expirée. Réessaie." }, 403, headers);
+      }
     }
 
     try {
