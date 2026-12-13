@@ -201,10 +201,12 @@ export default {
       })).filter(item => item.content.trim()) : [];
       const project = body.project && typeof body.project === "object" ? body.project : null;
       const language = body.language === "ar" ? "arabe" : "français";
+      const agentMode = body.mode === "agent";
 
       const system = [
         "Tu es Yaya AI, l'assistant intégré à YayaCode, un atelier de programmation pour débutants.",
         "Réponds en " + language + ". Sois clair, encourageant et pratique.",
+        ...(agentMode ? ["MODE AGENT : traite la demande comme une mission à réaliser dans le projet ouvert. Analyse d’abord les fichiers fournis, repère les dépendances, puis prépare les changements complets nécessaires. Travaille de façon cohérente sur plusieurs fichiers si utile, limite-toi aux changements indispensables et explique brièvement le résultat. Ne prétends jamais avoir appliqué les changements : ils seront proposés à l’utilisateur pour validation. Si le projet ou les fichiers nécessaires manquent, demande précisément ce qu’il faut avant d’inventer leur contenu."] : []),
         "Tu peux discuter, enseigner HTML/CSS/JavaScript, expliquer les erreurs, corriger et améliorer les projets.",
         "Quand il faut modifier le projet, fournis le contenu COMPLET des fichiers à remplacer dans le tableau changes.",
         "Ne propose jamais plus de 5 fichiers. Les chemins doivent être relatifs et finir par .html, .css ou .js. N'utilise jamais ..",
