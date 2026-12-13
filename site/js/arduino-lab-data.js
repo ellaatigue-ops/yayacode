@@ -50,7 +50,7 @@ window.ARDUINO_LAB = {
     resistor:     { fr: "Résistances",                 ar: "مقاومات" },
     button:       { fr: "Bouton poussoir",             ar: "زر ضغط" },
     switch:       { fr: "Interrupteur",                ar: "مفتاح" },
-    tmp36:        { fr: "Capteur de température",      ar: "حساس الحرارة" },
+    tmp36:        { fr: "Capteur de température (TMP36 / MCP9700AE)", ar: "حساس الحرارة (TMP36 / MCP9700AE)" },
     photoresistor:{ fr: "Photorésistance",             ar: "مقاومة ضوئية" },
     pot:          { fr: "Potentiomètre",               ar: "مقاومة متغيّرة" },
     servo:        { fr: "Servomoteur",                 ar: "محرك سيرفو" },
@@ -94,7 +94,7 @@ window.ARDUINO_LAB = {
     name: { fr: "Arduino Starter Kit (édition arabe)", ar: "طقم Arduino للمبتدئين (النسخة العربية)" },
     projects: [
 
-      { n: 1, status: "in_progress", difficulty: 1,
+      { n: 1, status: "done", difficulty: 1,
         original: "Get to Know Your Tools",
         title: { fr: "Découvrir les composants", ar: "استكشاف الأدوات والمكونات" },
         desc:  { fr: "Je découvre la carte, la platine d’essai et la pile, et je fais mon premier circuit avec une LED.",
@@ -116,7 +116,7 @@ void loop() {
 }
 ` },
 
-      { n: 2, status: "planned", difficulty: 1,
+      { n: 2, status: "done", difficulty: 1,
         original: "Spaceship Interface",
         title: { fr: "Interface vaisseau spatial", ar: "واجهة المركبة الفضائية" },
         desc:  { fr: "Un bouton lance le décollage : une LED verte s’éteint et deux LED rouges clignotent à tour de rôle.",
@@ -156,7 +156,7 @@ void loop() {
 }
 ` },
 
-      { n: 3, status: "planned", difficulty: 2,
+      { n: 3, status: "done", difficulty: 2,
         original: "Love-o-Meter",
         title: { fr: "Love-o-Meter", ar: "مقياس الحرارة والتفاعل" },
         desc:  { fr: "Un capteur de température mesure la chaleur de ma main : plus elle est chaude, plus de LED s’allument.",
