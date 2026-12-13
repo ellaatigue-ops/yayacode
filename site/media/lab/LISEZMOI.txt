@@ -1,0 +1,6 @@
+Photos et vidéos du labo / صور وفيديوهات المختبر
+
+FR : mets ici tes photos (.jpg, .png) et courtes vidéos (.mp4) de tes expériences. SANS visage, sans personne, sans nom ni adresse visibles.
+Puis écris par exemple  photo: "media/lab/projet-02.jpg"  dans site/js/arduino-lab-data.js.
+
+AR: ضع هنا صور وفيديوهات تجاربك (بدون وجوه أو أشخاص أو أسماء أو عناوين ظاهرة)، ثم اكتب مثلًا photo: "media/lab/projet-02.jpg" في الملف site/js/arduino-lab-data.js.

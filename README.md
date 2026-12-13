@@ -23,6 +23,7 @@ Le site est en **français** (langue par défaut, de gauche à droite) et en **a
 | Ajouter une question au quiz | `site/js/quiz-data.js` (versions `fr` et `ar` ; le **premier** choix est toujours la bonne réponse) |
 | Ajouter une leçon ou un défi | `site/js/code.js` (listes `LESSONS` et `CHALLENGES`) |
 | Modifier les jeux | `site/js/games.js` |
+| Ajouter mes projets Arduino (état, code, photos, Wokwi) | `site/js/arduino-lab-data.js` (explications en haut du fichier) |
 | Changer les couleurs | `site/css/style.css` (premières lignes) |
 
 Mon projet d’école est dans `site/projects/school-project/` : c’est mon propre travail, il reste tel quel (en arabe).
@@ -65,6 +66,7 @@ Ne mets pas sur le site ton nom complet, ton âge, ton école, ton adresse ni te
 | أضيف سؤالًا للمسابقة | `site/js/quiz-data.js` (نسخة `fr` ونسخة `ar`؛ الخيار **الأول** هو الصحيح دائمًا) |
 | أضيف درسًا أو تحدّيًا | `site/js/code.js` (القائمتان `LESSONS` و`CHALLENGES`) |
 | أعدّل الألعاب | `site/js/games.js` |
+| أضيف مشاريع Arduino (الحالة، الكود، الصور، Wokwi) | `site/js/arduino-lab-data.js` (الشرح في أعلى الملف) |
 | أغيّر الألوان | `site/css/style.css` (أول سطور الملف) |
 
 مشروعي المدرسي موجود في `site/projects/school-project/`، وهو عملي الخاص ويبقى كما هو (بالعربية).

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-title-fr="Labo Électronique &amp; Arduino" data-title-ar="مختبر الإلكترونيات">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labo Électronique &amp; Arduino · YayaCode</title>
+<meta name="description" content="Mon labo d’électronique : les 15 projets du Arduino Starter Kit, puis le kit ELEGOO. Avec du code à copier et de l’anglais technique.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src https://wokwi.com; font-src 'self' data:; connect-src https://cloudflareinsights.com https://tight-mode-d9b4.laatiguemedghaith.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔌</text></svg>">
+<script src="js/i18n.js"></script>
+<script src="js/nav.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/lab.css">
+</head>
+<body>
+<a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="ar">انتقل إلى المحتوى</span></a>
+<header class="top"><div class="in">
+<a class="logo" href="index.html"><span class="br">&lt;/&gt;</span><b>Yaya</b><i>Code</i></a>
+<nav aria-label="Menu / القائمة"><ul><li><a href="index.html"><span lang="fr">Accueil</span><span lang="ar">الرئيسية</span></a></li><li><a href="code.html"><span lang="fr">Programmer</span><span lang="ar">البرمجة</span></a></li><li><a href="ai.html"><span lang="fr">IA pour tous</span><span lang="ar">الذكاء الاصطناعي</span></a></li><li><a href="games.html"><span lang="fr">Jeux</span><span lang="ar">الألعاب</span></a></li><li><a href="quiz.html"><span lang="fr">Culture générale</span><span lang="ar">الثقافة العامة</span></a></li><li><a href="projects.html"><span lang="fr">Mes projets</span><span lang="ar">مشاريعي</span></a></li><li><a href="electronique.html" aria-current="page"><span lang="fr">Labo Électronique</span><span lang="ar">مختبر الإلكترونيات</span></a></li></ul></nav>
+<div class="lang-switch" role="group" aria-label="Langue / اللغة"><button type="button" data-setlang="fr" lang="fr-x" aria-pressed="true">FR</button><span aria-hidden="true">|</span><button type="button" data-setlang="ar" aria-pressed="false">عربي</button></div>
+</div></header>
+<main id="main">
+<section class="card lab-hero">
+  <div class="feat-ico" aria-hidden="true">🔌</div>
+  <div>
+    <p class="kicker"><span lang="fr">Électronique &amp; Arduino</span><span lang="ar">إلكترونيات و Arduino</span></p>
+    <h1><span lang="fr">Labo Électronique &amp; Arduino</span><span lang="ar">مختبر الإلكترونيات و Arduino</span></h1>
+    <p lang="fr" class="lead">Mon coin pour apprendre l’électronique en construisant de vrais circuits : 15 projets, du code à copier, et des mots d’anglais technique à retenir.</p><p lang="ar" class="lead">زاويتي لتعلّم الإلكترونيات ببناء دوائر حقيقية: 15 مشروعًا، وكود يمكن نسخه، ومصطلحات إنجليزية تقنية أتعلّمها.</p>
+  </div>
+</section>
+
+<section aria-labelledby="t1">
+  <div class="lab-track">
+    <h2 id="t1"><span lang="fr">Piste 1 · </span><span lang="ar">المسار 1 · </span><span id="labKit1Name">Arduino Starter Kit</span></h2>
+    <span class="lab-tag"><span lang="fr">En cours</span><span lang="ar">قيد التجربة</span></span>
+  </div>
+  <p class="lab-sub"><span lang="fr">Les 15 projets officiels, du plus simple au plus avancé.</span><span lang="ar">المشاريع الرسمية الخمسة عشر، من الأسهل إلى الأصعب.</span></p>
+
+  <div class="card lab-prog">
+    <div class="ptxt" id="labProgText" aria-live="polite">0 / 15</div>
+    <div class="progress" id="labBar" role="progressbar" aria-label="Progression / التقدّم" aria-valuemin="0" aria-valuenow="0" aria-valuemax="15"><span></span></div>
+    <h3 style="margin:.6rem 0 0"><span lang="fr">🏅 Mes badges</span><span lang="ar">🏅 شاراتي</span></h3>
+    <ul class="lab-badges" id="labBadges"></ul>
+  </div>
+
+  <div class="lab-filters" id="labFilters" role="group" aria-label="Filtrer / تصفية"></div>
+  <div class="lab-cards" id="labCards"></div>
+</section>
+
+<section aria-labelledby="t2">
+  <div class="lab-track">
+    <h2 id="t2"><span lang="fr">Piste 2 · </span><span lang="ar">المسار 2 · </span><span id="labKit2Name">ELEGOO UNO R3 Project Super Starter Kit</span></h2>
+    <span class="lab-tag next"><span lang="fr">Prochaine étape</span><span lang="ar">المرحلة التالية</span></span>
+  </div>
+  <p class="lab-sub"><span lang="fr">Quand j’aurai fini les bases, je passe au kit ELEGOO avec de nouveaux capteurs et modules.</span><span lang="ar">عندما أنهي الأساسيات، أنتقل إلى طقم ELEGOO بحساسات ووحدات جديدة.</span></p>
+  <div class="lab-cards" id="labKit2"></div>
+</section>
+
+<section class="card lab-help" id="labMain">
+  <h2><span lang="fr">✏️ Mettre à jour mon labo</span><span lang="ar">✏️ تحديث مختبري</span></h2>
+  <p lang="fr">Tout se règle dans <b>un seul fichier</b> : <code>site/js/arduino-lab-data.js</code>. Il suffit de passer un projet à <code>status: "done"</code>, de coller mon code entre les accents graves, et d’ajouter une photo (sans visage) dans <code>site/media/lab/</code> ou un lien Wokwi. Les explications sont tout en haut du fichier.</p>
+  <p lang="ar">كل شيء يُضبط في <b>ملف واحد</b>: <code>site/js/arduino-lab-data.js</code>. يكفي تغيير حالة المشروع إلى <code>status: "done"</code> ولصق الكود وإضافة صورة (بدون وجوه) في <code>site/media/lab/</code> أو رابط Wokwi. الشرح في أعلى الملف.</p>
+</section>
+
+<dialog class="lab-dlg" id="labDialog" aria-labelledby="labDlgTitle">
+  <div class="dlg-head"><h2 id="labDlgTitle"></h2><button type="button" class="lab-x" id="labDlgClose" aria-label="Fermer / إغلاق">✕</button></div>
+  <div class="dlg-body" id="labDlgBody"></div>
+</dialog>
+
+<script src="js/arduino-lab-data.js"></script>
+<script src="js/lab.js"></script>
+</main>
+<footer><span lang="fr">© 2026 YayaCode · Le site de Ghaith · <a href="https://lab.laatigue.com" target="_blank" rel="noopener noreferrer">Le Labo de Taha</a> · Sans publicité ni pistage · Supervisé par un parent</span><span lang="ar">© 2026 YayaCode · موقع غيث · <a href="https://lab.laatigue.com" target="_blank" rel="noopener noreferrer">مختبر طه</a> · بلا إعلانات ولا تتبع · يشرف عليه أحد الوالدين</span></footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0b229be65fae469bb505c6f008c844b3"}'></script><!-- End Cloudflare Web Analytics --><script src="js/yaya-ai-global.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+/* Labo Électronique & Arduino / مختبر الإلكترونيات — styles de la page electronique.html */
+.lab-hero{display:flex;gap:1.1rem;align-items:center;border:2px solid #cfe4ff;background:linear-gradient(180deg,#f3f8ff,#fff)}
+.lab-hero .feat-ico{font-size:3.2rem;line-height:1;flex:0 0 auto}
+.lab-hero h1{margin:.1rem 0 .3rem}
+.lab-track{margin:1.8rem 0 .4rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.lab-track h2{margin:0}
+.lab-tag{display:inline-block;border-radius:999px;padding:.1rem .8rem;font-weight:700;font-size:.9rem;background:#dcfce7;color:#166534}
+.lab-tag.next{background:#fff3c4;color:#7a5600}
+.lab-sub{color:var(--muted);margin:.1rem 0 .8rem}
+.lab-prog{display:grid;gap:.5rem}
+.lab-prog .ptxt{font-weight:800;font-size:1.15rem}
+.lab-prog .progress{height:16px}
+.lab-prog .progress span{transition:width .5s}
+.lab-badges{list-style:none;margin:.9rem 0 0;padding:0;display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.lab-badge{display:flex;gap:.6rem;align-items:center;border-radius:14px;padding:.5rem .8rem;border:2px solid #e3ddff;background:#fff}
+.lab-badge .bi{font-size:1.9rem;line-height:1}
+.lab-badge .bt{display:flex;flex-direction:column;line-height:1.35}
+.lab-badge small{color:var(--muted)}
+.lab-badge.on{border-color:var(--green);background:#f0fdf4}
+.lab-badge.off{opacity:.75;filter:grayscale(.6)}
+.lab-filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.pill{font:inherit;font-weight:700;border:2px solid #d9d2ff;background:#fff;color:var(--purple);border-radius:999px;padding:.3rem .9rem;cursor:pointer;min-height:44px}
+.pill[aria-pressed="true"]{background:var(--purple);border-color:var(--purple);color:#fff}
+.pill:focus-visible,.say:focus-visible,.lc-more:focus-visible,.lab-x:focus-visible,.copy-btn:focus-visible,.dlg-code:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.lab-cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(285px,1fr))}
+.lab-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1rem 1.1rem;border-top:6px solid var(--purple);display:flex;flex-direction:column;gap:.45rem}
+.lab-card.done{border-top-color:var(--green)}
+.lab-card.prog{border-top-color:var(--yellow);box-shadow:0 6px 20px rgba(255,201,60,.35)}
+.lab-card.plan{border-top-color:#c9c1f5}
+.lab-card.next{border-top-color:var(--blue)}
+.lab-card h3{margin:.1rem 0 0}
+.lc-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.lc-num{font:800 1.6rem/1 ui-monospace,Consolas,monospace;color:var(--purple);direction:ltr}
+.lc-ico{font-size:2rem;line-height:1}
+.lc-orig{margin:0;color:var(--teal);font-weight:700;font-size:.9rem;direction:ltr;text-align:start}
+html[dir="rtl"] .lc-orig{text-align:right}
+.lc-desc{margin:0;color:var(--muted);flex:1}
+.lc-meta{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+.stars{color:#e6a700;letter-spacing:.1em;direction:ltr;unicode-bidi:isolate}
+.lc-has{font:700 .8rem ui-monospace,Consolas,monospace;background:#efeaff;color:var(--purple);border-radius:8px;padding:0 .4rem;direction:ltr}
+.lab-status{display:inline-block;border-radius:999px;padding:.1rem .7rem;font-weight:700;font-size:.88rem;white-space:nowrap}
+.lab-status.done{background:#dcfce7;color:#166534}
+.lab-status.prog{background:#fff3c4;color:#7a5600}
+.lab-status.plan{background:#ece8ff;color:#4b3aa8}
+.parts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem}
+.parts li{background:#f1f5f9;color:#334155;border-radius:8px;padding:0 .5rem;font-size:.82rem}
+.words{display:flex;flex-direction:column;gap:.35rem}
+.word{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;background:#f0fdfa;border:1.5px solid #99e0d6;border-radius:12px;padding:.2rem .6rem;font-size:.9rem}
+.w-tag{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;background:var(--teal);color:#fff;border-radius:999px;padding:0 .5rem}
+.w-en{direction:ltr;unicode-bidi:isolate;color:var(--ink)}
+.w-tr{color:var(--muted)}
+.say{border:0;background:transparent;cursor:pointer;font-size:1.05rem;min-width:36px;min-height:36px;border-radius:50%;margin-inline-start:auto}
+.say:hover{background:#d5f5ef}
+.lc-more{margin-top:.3rem;align-self:flex-start;min-height:44px}
+.lab-empty{color:var(--muted);grid-column:1/-1}
+.lab-help{border:2px dashed var(--yellow);background:#fffbea}
+.lab-help ol{padding-inline-start:1.3rem;margin:.4rem 0}
+.lab-help code{white-space:normal}
+/* fenêtre de détail */
+dialog.lab-dlg{border:0;border-radius:20px;padding:0;width:min(760px,calc(100vw - 1.2rem));max-height:calc(100dvh - 1.2rem);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(31,27,58,.45)}
+dialog.lab-dlg::backdrop{background:rgba(31,27,58,.6)}
+dialog.lab-dlg:not([open]){display:none}
+.lab-dlg .dlg-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.7rem 1rem;background:#fff;border-bottom:1px solid #e9e4ff}
+.lab-dlg .dlg-head h2{margin:0;font-size:1.25rem}
+.lab-x{font:inherit;font-weight:800;font-size:1.2rem;min-width:44px;min-height:44px;border:2px solid #d9d2ff;background:#fff;color:var(--purple);border-radius:50%;cursor:pointer}
+.dlg-body{padding:.4rem 1.1rem 1.2rem;overflow:auto;max-height:calc(100dvh - 6rem)}
+.dlg-body h4{margin:1rem 0 .3rem;color:var(--teal)}
+.dlg-line{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center}
+.dlg-none{color:var(--muted);margin:.2rem 0 .5rem}
+.dlg-photo{display:block;max-width:100%;max-height:360px;border-radius:14px;margin:.3rem 0;background:#f1f5f9}
+.dlg-wokwi .row{margin:.3rem 0}
+.wokwi-frame iframe{width:100%;height:min(520px,70dvh);border:2px solid #e3ddff;border-radius:14px;background:#fff;margin-top:.5rem}
+.copy-row{margin:.3rem 0}
+.copy-msg{font-weight:700;color:#166534}
+.dlg-code{margin:.3rem 0;background:#1f1b3a;color:#a7f3d0;border-radius:14px;padding:.8rem 1rem;font:13.5px/1.6 ui-monospace,Consolas,monospace;direction:ltr;text-align:left;overflow:auto;max-height:340px;tab-size:2}
+.dlg-code code{background:none;padding:0;color:inherit;white-space:pre;unicode-bidi:normal}
+html.lab-lock{overflow:hidden}
+@media (max-width:600px){.lab-hero{flex-direction:column;align-items:flex-start}.dlg-body{padding-inline:.8rem}}
+@media (prefers-reduced-motion:reduce){.lab-prog .progress span{transition:none}}
