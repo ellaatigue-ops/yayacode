@@ -11,6 +11,35 @@
 <script src="js/i18n.js"></script>
 <script src="js/nav.js"></script>
 <link rel="stylesheet" href="css/style.css">
+<style>
+/* Niveaux du quiz / مستويات المسابقة */
+.catprog{margin-top:.45rem!important;font-weight:700;color:var(--purple)!important;font-size:.92rem}
+.level{display:block;width:100%;border-inline:0;border-bottom:0;cursor:pointer;font:inherit;text-align:start}
+.level.locked{cursor:not-allowed;background:#f1eff8;color:var(--muted);border-top-color:#c9c3e6;box-shadow:none}
+.level.locked:hover{transform:none}
+.level.locked h3{color:var(--muted)}
+.level.passed{outline:3px solid var(--green);outline-offset:-3px}
+.level:focus-visible,.tile:focus-visible,.opts button:focus-visible,.btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.level.passed:focus-visible{outline-color:var(--purple)}
+.lvlstatus{margin-top:.5rem!important;display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.lvlhint{display:block;width:100%;font-size:.9rem;margin-top:.3rem}
+.lvlbest{margin-top:.3rem!important;font-size:.92rem}
+.badge.lock{background:#e5e1f2;color:#4b4570}
+.badge.todo{background:#efeaff;color:var(--purple)}
+.stars{color:#b45309;letter-spacing:.08em;font-size:1.2rem;white-space:nowrap}
+.stars .off{color:#d6d1ea}
+.endstars{font-size:1.3rem;font-weight:700}
+.endstars .stars{font-size:2.2rem}
+.endlvl{color:var(--muted);font-weight:700}
+.unlock{font-weight:700;background:#f0fdfa;border-radius:12px;padding:.5rem .9rem;display:inline-block}
+/* la classe .btn fixe display:inline-block, donc on force le masquage des boutons hidden */
+[hidden]{display:none!important}
+.lvl-badge{display:inline-block;margin:.4rem 0;padding:.5rem 1rem;border-radius:999px;border:2.5px solid var(--yellow);background:linear-gradient(135deg,#fffbea,#fef3c7);font-weight:800}
+.quiz-note{color:var(--muted);font-size:.92rem;margin:.4rem 0 0}
+#lvlTitle:focus,#qText:focus,#endTitle:focus{outline:none}
+.reset-row{margin-top:1rem;justify-content:space-between}
+@media (max-width:480px){.level .ico{font-size:1.9rem}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="ar">انتقل إلى المحتوى</span></a>
@@ -22,24 +51,35 @@
 <main id="main">
 <p class="kicker"><span lang="fr">Culture générale</span><span lang="ar">الثقافة العامة</span></p>
 <h1><span lang="fr">Teste tes connaissances 🌍</span><span lang="ar">اختبر معلوماتك 🌍</span></h1>
-<p lang="fr" class="lead">Choisis une catégorie et réponds aux questions. Après chaque réponse, tu découvres une info nouvelle !</p><p lang="ar" class="lead">اختر فئة، ثم أجب عن الأسئلة. بعد كل جواب ستعرف معلومة جديدة!</p>
+<p lang="fr" class="lead">Choisis une catégorie et un niveau, puis réponds aux questions. Après chaque réponse, tu découvres une info nouvelle !</p><p lang="ar" class="lead">اختر فئة ومستوى، ثم أجب عن الأسئلة. بعد كل جواب ستعرف معلومة جديدة!</p>
 <section class="card" id="quizStart">
   <h2><span lang="fr">Choisis une catégorie</span><span lang="ar">اختر الفئة</span></h2>
   <div class="grid" id="cats"></div>
+  <div class="row reset-row"><p class="quiz-note"><span lang="fr">Ta progression est gardée seulement sur cet appareil.</span><span lang="ar">يُحفظ تقدّمك على هذا الجهاز فقط.</span></p><button type="button" class="btn ghost" id="resetProgress"><span lang="fr">↺ Réinitialiser ma progression</span><span lang="ar">↺ إعادة ضبط تقدّمي</span></button></div>
+  <p class="quiz-note" id="resetNote" role="status" aria-live="polite"></p>
+</section>
+<section class="card" id="quizLevels" hidden>
+  <h2 id="lvlTitle" tabindex="-1"></h2>
+  <p lang="fr" class="quiz-note">Choisis un niveau. Réussis un niveau avec au moins 70 % de bonnes réponses pour ouvrir le suivant. Étoiles : ★ dès 70 %, ★★ dès 85 %, ★★★ pour un sans-faute.</p>
+  <p lang="ar" class="quiz-note">اختر مستوى. انجح في المستوى بنسبة 70% على الأقل من الأجوبة الصحيحة لتفتح المستوى التالي. النجوم: ★ من 70%، ★★ من 85%، ★★★ للعلامة الكاملة.</p>
+  <p class="lvl-badge" id="lvlBadge" hidden><span lang="fr">🏅 Badge : 3 niveaux réussis !</span><span lang="ar">🏅 شارة: نجحت في المستويات الثلاثة!</span></p>
+  <div class="grid" id="levels" style="margin-top:1rem"></div>
+  <div class="row" style="margin-top:1rem"><button type="button" class="btn ghost" id="lvlBack"><span lang="fr">← Retour aux catégories</span><span lang="ar">→ رجوع إلى الفئات</span></button></div>
 </section>
 <section class="card" id="quizBox" hidden>
   <div class="row"><span class="stat" id="qCat"></span><span class="stat"><span lang="fr">Question</span><span lang="ar">السؤال</span> <span id="qNum"></span></span><span class="stat"><span lang="fr">Points</span><span lang="ar">النقاط</span> : <span id="qScore">0</span></span></div>
   <div class="progress"><span id="qBar"></span></div>
-  <h2 id="qText"></h2>
+  <h2 id="qText" tabindex="-1"></h2>
   <div class="opts" id="qOpts"></div>
-  <p class="explain" id="qExplain" hidden></p>
-  <div class="row"><button class="btn" id="qNext" hidden></button><button class="btn ghost" id="qQuit"><span lang="fr">Retour aux catégories</span><span lang="ar">رجوع إلى الفئات</span></button></div>
+  <p class="explain" id="qExplain" role="status" aria-live="polite" hidden></p>
+  <div class="row"><button type="button" class="btn" id="qNext" hidden></button><button type="button" class="btn ghost" id="qQuit"><span lang="fr">Retour aux catégories</span><span lang="ar">رجوع إلى الفئات</span></button></div>
 </section>
 <section class="card" id="quizEnd" hidden style="text-align:center">
-  <h2><span lang="fr">Quiz terminé ! 🎉</span><span lang="ar">انتهت المسابقة! 🎉</span></h2>
+  <h2 id="endTitle" tabindex="-1"><span lang="fr">Quiz terminé ! 🎉</span><span lang="ar">انتهت المسابقة! 🎉</span></h2>
   <p class="big" id="endScore"></p>
   <p id="endMsg"></p>
-  <div class="row" style="justify-content:center"><button class="btn" id="again"><span lang="fr">Rejouer</span><span lang="ar">العب مرة أخرى</span></button><button class="btn ghost" id="qBack"><span lang="fr">Changer de catégorie</span><span lang="ar">اختر فئة أخرى</span></button></div>
+  <div id="endLevel" role="status" aria-live="polite"></div>
+  <div class="row" style="justify-content:center"><button type="button" class="btn teal" id="endNext" hidden></button><button type="button" class="btn" id="again"><span lang="fr">Rejouer</span><span lang="ar">العب مرة أخرى</span></button><button type="button" class="btn ghost" id="endLevels" hidden><span lang="fr">Retour aux niveaux</span><span lang="ar">رجوع إلى المستويات</span></button><button type="button" class="btn ghost" id="qBack"><span lang="fr">Changer de catégorie</span><span lang="ar">اختر فئة أخرى</span></button></div>
 </section>
 <script src="js/quiz-data.js"></script>
 <script src="js/quiz.js"></script>
