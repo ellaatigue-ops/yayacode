@@ -164,7 +164,7 @@ void loop() {
         parts: ["board", "breadboard", "tmp36", "led", "resistor"],
         words: [ { en: "Sensor", fr: "capteur", ar: "حساس" },
                  { en: "Analog Input", fr: "entrée analogique", ar: "مدخل تناظري" } ],
-        photo: "", video: "", wokwi: "",
+        photo: "media/lab/projet-03.jpg", video: "", wokwi: "",
         code: `// Projet 03 — Love-o-Meter
 const int sensorPin = A0;
 float baselineTemp = 20.0;   // change to the room temperature (in °C)
