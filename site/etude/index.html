@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-title-fr="Espace d’étude" data-title-ar="فضاء الدراسة">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace d’étude · YayaCode</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- Cette page affiche des jeux déchiffrés (scripts en ligne) dans un cadre : elle autorise donc 'unsafe-inline', mais aucune ressource externe sauf les statistiques sans cookies. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-src blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+<script src="../js/i18n.js"></script>
+<script src="../js/nav.js"></script>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="etude.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="logo" href="../index.html"><span class="br">&lt;/&gt;</span><b>Yaya</b><i>Code</i></a>
+<nav aria-label="Menu / القائمة"><ul><li><a href="../index.html"><span lang="fr">Accueil</span><span lang="ar">الرئيسية</span></a></li><li><a href="../code.html"><span lang="fr">Programmer</span><span lang="ar">البرمجة</span></a></li><li><a href="../ai.html"><span lang="fr">IA pour tous</span><span lang="ar">الذكاء الاصطناعي</span></a></li><li><a href="../games.html"><span lang="fr">Jeux</span><span lang="ar">الألعاب</span></a></li><li><a href="../quiz.html"><span lang="fr">Culture générale</span><span lang="ar">الثقافة العامة</span></a></li><li><a href="../projects.html"><span lang="fr">Mes projets</span><span lang="ar">مشاريعي</span></a></li><li><a href="../electronique.html"><span lang="fr">Labo Électronique</span><span lang="ar">مختبر الإلكترونيات</span></a></li></ul></nav>
+<div class="lang-switch" role="group" aria-label="Langue / اللغة"><button type="button" data-setlang="fr" lang="fr-x" aria-pressed="true">FR</button><span aria-hidden="true">|</span><button type="button" data-setlang="ar" aria-pressed="false">عربي</button></div>
+</div></header>
+<main id="main">
+<section class="et-gate" id="etGate" hidden><div class="et-box">
+<p class="kicker"><span lang="fr">Espace privé</span><span lang="ar">فضاء خاص</span></p>
+<h1><span lang="fr">Mon espace d’étude</span><span lang="ar">فضاء دراستي</span></h1>
+<p class="lead"><span lang="fr">Accès réservé. Entre le code d’accès que tu as reçu.</span><span lang="ar">الدخول مخصّص لك. اكتب رمز الدخول الذي استلمته.</span></p>
+<form id="etForm" class="et-form" autocomplete="off">
+<label for="etCode"><span lang="fr">Code d’accès</span><span lang="ar">رمز الدخول</span></label>
+<input id="etCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40">
+<p class="et-wait" id="etWait" hidden><span lang="fr">Vérification du code… quelques secondes.</span><span lang="ar">جارٍ التحقق من الرمز… بضع ثوانٍ.</span></p>
+<p class="et-err" id="etErr" role="alert"></p>
+<button class="et-btn" id="etBtn" type="submit"><span lang="fr">Entrer</span><span lang="ar">دخول</span></button>
+</form>
+<noscript><p><span lang="fr">Cet espace a besoin de JavaScript.</span><span lang="ar">هذا الفضاء يحتاج إلى JavaScript.</span></p></noscript>
+</div></section>
+<div id="etApp" hidden></div>
+</main>
+<footer><span lang="fr">© 2026 YayaCode · Le site de Ghaith · <a href="https://lab.laatigue.com" target="_blank" rel="noopener noreferrer">Le Labo de Taha</a> · Sans publicité ni pistage · Supervisé par un parent</span><span lang="ar">© 2026 YayaCode · موقع غيث · <a href="https://lab.laatigue.com" target="_blank" rel="noopener noreferrer">مختبر طه</a> · بلا إعلانات ولا تتبع · يشرف عليه أحد الوالدين</span></footer>
+<script src="etude-config.js"></script>
+<script src="etude.js"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0b229be65fae469bb505c6f008c844b3"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
