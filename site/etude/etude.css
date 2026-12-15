@@ -57,3 +57,33 @@
 .et-topic>summary{cursor:pointer;font-weight:700;padding:.75rem 0}
 .et-ord{display:inline-block;min-width:1.6em;font-weight:800;color:var(--teal)}
 .et-plus>summary:focus-visible,.et-topic>summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+/* Quiz de progression / اختبارات التقدّم */
+.et-btn.ok{background:var(--green);color:#fff}
+.et-btn.locked,.et-btn.locked:hover{background:#eeeaf8;color:var(--muted);box-shadow:none;filter:none;cursor:not-allowed}
+.et-status.fixed{cursor:default}
+.et-exam{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;border:2px dashed var(--yellow);border-radius:14px;padding:.6rem .9rem;margin:0 0 1rem;background:#fffbea}
+.et-exam.ok{border-color:var(--green);background:#ecfbf1}
+.et-exam .et-small{flex:1;min-width:180px}
+.et-quiz{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.3rem;max-width:760px;margin:0 0 2rem;border-top:6px solid var(--purple)}
+.et-qn{margin-bottom:.4rem}
+.et-qtext{font-size:1.25rem;font-weight:800;margin:.9rem 0;line-height:1.5}
+.et-qtext:focus{outline:0}
+.et-qopts{display:flex;flex-direction:column;gap:.5rem}
+.et-qopt{display:flex;gap:.7rem;align-items:center;border:2px solid #d9d2ff;border-radius:14px;padding:.6rem .8rem;cursor:pointer;min-height:48px;font-size:1.05rem;background:#fff}
+.et-qopt:hover{border-color:var(--purple)}
+.et-qopt input{width:20px;height:20px;flex:none;accent-color:var(--purple)}
+.et-qopt.right,.et-qnum.right{background:#d9f7e3;border-color:var(--green)}.et-qopt.wrong,.et-qnum.wrong{background:#fde2df;border-color:#e57368}
+.et-qnum{font:1.25rem ui-monospace,Consolas,monospace;padding:.6rem .8rem;border:2px solid #d9d2ff;border-radius:12px;width:100%;max-width:260px;background:#fff;color:var(--ink)}
+.et-qnum:focus-visible,.et-qopt:focus-within{outline:3px solid var(--yellow);outline-offset:2px}
+.et-qwarn{color:#b3261e;font-weight:700;min-height:1.3em;margin:.5rem 0 0}
+.et-qfb{margin:.6rem 0 0;padding:.7rem .9rem;border-radius:12px;border-inline-start:5px solid var(--teal);background:#f3fbfb}
+.et-qfb.ok{border-color:var(--green)}.et-qfb.ko{border-color:#e57368}
+.et-qfb p{margin:.25rem 0}.et-qres{font-weight:800}
+.et-qact{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+.et-qscore{font-size:3.2rem;font-weight:900;margin:0;line-height:1;color:var(--purple)}
+.et-qscore:focus{outline:0}
+.et-qpass{color:#1b7a3a;font-weight:800;font-size:1.1rem}.et-qfail{color:#b3261e;font-weight:800;font-size:1.1rem}
+.et-backup{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin:.8rem 0 .4rem}
+.et-msg{font-weight:700;min-height:1.3em;margin:.4rem 0;color:#1b7a3a}.et-msg.bad{color:#b3261e}
+@media (max-width:480px){.et-quiz{padding:1rem}.et-qtext{font-size:1.1rem}.et-qact .et-btn{flex:1}.et-lesson .et-qbtn{flex:1 1 auto}}
