@@ -1,0 +1,95 @@
+[
+  {
+    "id": "les-angles-1ac",
+    "interactiveTool": "angles-protractor",
+    "videoUrl": "https://youtu.be/DETwMeBPnkE",
+    "title": "Les angles - 1ère Année Collège (1AC)",
+    "subject": "Mathématiques",
+    "level": "1AC - Parcours International",
+    "script": [
+      {
+        "time": "00:00",
+        "fr": "Bonjour ! Aujourd'hui nous allons découvrir les angles en 1ère Année Collège (1AC BIOF).",
+        "ar": "مرحباً! اليوم سنتعرف على درس الزوايا للسنة الأولى إعدادي (مسار دولي)."
+      },
+      {
+        "time": "00:25",
+        "fr": "Un angle est formé par deux demi-droites qui partent du même point : ce point s'appelle le sommet (رأس الزاوية), et les deux demi-droites sont les côtés (ضلعا الزاوية).",
+        "ar": "تتكوّن الزاوية من نصفي مستقيم لهما نفس الأصل: هذه النقطة تسمى رأس الزاوية (Sommet)، ونصفا المستقيم هما ضلعا الزاوية (Côtés)."
+      },
+      {
+        "time": "01:05",
+        "fr": "Pour mesurer un angle en degrés (°), on utilise un rapporteur (منقلة). Selon sa mesure, on distingue 4 types principaux : aigu (entre 0° et 90°), droit (90°), obtus (entre 90° et 180°) et plat (180°).",
+        "ar": "لقياس زاوية بالدرجات (°) نستعمل المنقلة (Rapporteur). وحسب قياسها نميّز 4 أنواع رئيسية: حادة (بين 0° و90°)، قائمة (90°)، منفرجة (بين 90° و180°)، ومستقيمة (180°)."
+      },
+      {
+        "time": "01:55",
+        "fr": "Dans le nom d'un angle comme MÎN, la lettre du milieu (I) indique toujours le sommet. Teste maintenant le rapporteur interactif ci-dessous puis réponds au quiz !",
+        "ar": "في تسمية الزاوية مثل MÎN، الحرف الأوسط (I) يدل دائماً على رأس الزاوية. جرّب الآن المنقلة التفاعلية أسفله ثم أجب عن التمارين!"
+      }
+    ],
+    "summary": [
+      {
+        "rule": "Un angle est formé par deux demi-droites ayant la même origine, appelée le sommet.",
+        "example": "L'angle AÔB a pour sommet O et pour côtés [OA) et [OB)."
+      },
+      {
+        "rule": "Angle aigu : sa mesure est comprise entre 0° et 90°.",
+        "example": "Un angle de 45° est un angle aigu."
+      },
+      {
+        "rule": "Angle droit : sa mesure est exactement égale à 90°.",
+        "example": "Les deux côtés sont perpendiculaires."
+      },
+      {
+        "rule": "Angle obtus : sa mesure est comprise entre 90° et 180°.",
+        "example": "Un angle de 120° est un angle obtus."
+      },
+      {
+        "rule": "Angle plat : sa mesure est exactement égale à 180°.",
+        "example": "Les deux côtés forment une droite."
+      }
+    ],
+    "glossary": [
+      { "fr": "Sommet", "ar": "رأس الزاوية" },
+      { "fr": "Côté", "ar": "ضلع الزاوية" },
+      { "fr": "Angle aigu", "ar": "زاوية حادة" },
+      { "fr": "Angle droit", "ar": "زاوية قائمة" },
+      { "fr": "Angle obtus", "ar": "زاوية منفرجة" },
+      { "fr": "Angle plat", "ar": "زاوية مستقيمة" },
+      { "fr": "Rapporteur", "ar": "منقلة" }
+    ],
+    "quiz": [
+      {
+        "question": "Quelle est la nature d'un angle qui mesure 65° ?",
+        "options": ["Angle aigu", "Angle droit", "Angle obtus", "Angle plat"],
+        "answer": "Angle aigu",
+        "feedback": "Correct ! 65° est compris entre 0° et 90°, donc c'est un angle aigu."
+      },
+      {
+        "question": "Un angle droit mesure exactement :",
+        "options": ["45°", "90°", "180°", "360°"],
+        "answer": "90°",
+        "feedback": "Exact ! Un angle droit mesure toujours 90°."
+      },
+      {
+        "question": "Un angle de 135° est un angle :",
+        "options": ["Aigu", "Droit", "Obtus", "Plat"],
+        "answer": "Obtus",
+        "feedback": "Bravo ! 135° est supérieur à 90° et inférieur à 180°, c'est donc un angle obtus."
+      },
+      {
+        "question": "Quel instrument utilise-t-on pour mesurer un angle ?",
+        "options": ["La règle", "Le compas", "Le rapporteur", "L'équerre"],
+        "answer": "Le rapporteur",
+        "feedback": "Bien joué ! Le rapporteur (المنقلة) sert à mesurer les angles en degrés."
+      },
+      {
+        "question": "Dans l'angle MÎN, quel est le sommet de l'angle ?",
+        "options": ["M", "I", "N", "MN"],
+        "answer": "I",
+        "feedback": "Très bien ! La lettre du milieu (I) représente toujours le sommet de l'angle."
+      }
+    ]
+  }
+]

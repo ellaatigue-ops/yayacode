@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-title-fr="Cours interactifs 1AC" data-title-ar="دروس تفاعلية (1AC)">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cours interactifs 1AC · YayaCode</title>
+<meta name="description" content="Cours interactifs 1ère Année Collège (1AC BIOF) sur YayaCode : résumé des règles, lexique FR/AR, simulateur de rapporteur et quiz corrigés.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
+<script src="../js/i18n.js"></script>
+<script src="../js/nav.js"></script>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="cours.css">
+</head>
+<body>
+<a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="ar">انتقل إلى المحتوى</span></a>
+<header class="top"><div class="in">
+<a class="logo" href="../index.html"><span class="br">&lt;/&gt;</span><b>Yaya</b><i>Code</i></a>
+<nav aria-label="Menu / القائمة"><ul><li><a href="../index.html"><span lang="fr">Accueil</span><span lang="ar">الرئيسية</span></a></li><li><a href="index.html" aria-current="page"><span lang="fr">Cours 1AC</span><span lang="ar">الدروس التفاعلية</span></a></li><li><a href="../code.html"><span lang="fr">Programmer</span><span lang="ar">البرمجة</span></a></li><li><a href="../ai.html"><span lang="fr">IA pour tous</span><span lang="ar">الذكاء الاصطناعي</span></a></li><li><a href="../games.html"><span lang="fr">Jeux</span><span lang="ar">الألعاب</span></a></li><li><a href="../quiz.html"><span lang="fr">Culture générale</span><span lang="ar">الثقافة العامة</span></a></li><li><a href="../projects.html"><span lang="fr">Mes projets</span><span lang="ar">مشاريعي</span></a></li><li><a href="../electronique.html"><span lang="fr">Labo Électronique</span><span lang="ar">مختبر الإلكترونيات</span></a></li></ul></nav>
+<div class="lang-switch" role="group" aria-label="Langue / اللغة"><button type="button" data-setlang="fr" lang="fr-x" aria-pressed="true">FR</button><span aria-hidden="true">|</span><button type="button" data-setlang="ar" aria-pressed="false">عربي</button></div>
+</div></header>
+
+<main id="main">
+  <div class="cr-wrap">
+    <nav id="crPicker" class="cr-picker" aria-label="Choisir une leçon" hidden></nav>
+
+    <!-- En-tête de la leçon + barre de progression -->
+    <section class="card cr-hero">
+      <div class="cr-badges">
+        <div class="cr-tags">
+          <span id="crSubject" class="cr-tag"></span>
+          <span id="crLevel" class="cr-tag level"></span>
+        </div>
+        <span id="crPct" class="cr-pct">0%</span>
+      </div>
+      <h1 id="crTitle" class="cr-title">Les angles - 1ère Année Collège (1AC)</h1>
+      <div class="progress" aria-label="Progression"><span id="crBar"></span></div>
+      <div class="cr-prog-meta">
+        <span id="crProgStatus"></span>
+        <span id="crScorePill" class="cr-prog-score"></span>
+      </div>
+    </section>
+
+    <!-- 1. Vidéo & Scénario -->
+    <section class="card">
+      <div class="cr-sec-head">
+        <div>
+          <h2><span class="cr-num">1</span><span lang="fr">Vidéo &amp; Explication visuelle</span><span lang="ar">فيديو الشرح البصري</span></h2>
+          <p class="cr-sec-sub"><span lang="fr">Regarde l'explication ou lis le scénario bilingue FR / AR.</span><span lang="ar">شاهد الشرح أو اعرض سيناريو الدرس بالفرنسية والعربية.</span></p>
+        </div>
+        <button id="crToggleScript" type="button" class="btn ghost" aria-expanded="false">Afficher le scénario ▼</button>
+      </div>
+      <div id="crVideoBox" class="cr-video-box"></div>
+      <div id="crScriptPanel" class="cr-script" hidden>
+        <ul id="crScriptList" class="cr-script-list"></ul>
+      </div>
+    </section>
+
+    <!-- 2. Résumé des règles & Lexique interactif FR -> AR -->
+    <section class="card">
+      <div class="cr-sec-head">
+        <div>
+          <h2><span class="cr-num">2</span><span lang="fr">Résumé des règles &amp; Lexique</span><span lang="ar">ملخص القواعد وقاموس المصطلحات</span></h2>
+          <p class="cr-sec-sub"><span lang="fr">Les règles essentielles en français et leur vocabulaire traduit en arabe.</span><span lang="ar">القواعد الأساسية بالفرنسية مع ترجمة فورية للمصطلحات بالعربية.</span></p>
+        </div>
+      </div>
+
+      <div id="crRules" class="cr-rules"></div>
+
+      <div class="cr-gloss-wrap">
+        <div class="cr-gloss-head">
+          <h3>📖 <span lang="fr">Lexique interactif (FR → AR)</span><span lang="ar">قاموس المصطلحات التفاعلي</span></h3>
+          <span class="cr-gloss-hint cr-ar">مرّر المؤشر أو انقر على المصطلح الفرنسي لعرض ترجمته فوراً</span>
+        </div>
+        <div id="crGlossaryChips" class="cr-chips"></div>
+        <div class="cr-gloss-card">
+          <div>
+            <span class="cr-gloss-lbl">Terme (Français)</span>
+            <div id="crGlossFr" class="cr-gloss-fr"></div>
+          </div>
+          <div class="cr-ar">
+            <span class="cr-gloss-lbl">الترجمة بالعربية</span>
+            <div id="crGlossAr" class="cr-gloss-ar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Simulateur interactif de rapporteur (SVG) -->
+    <section id="crSimSection" class="card cr-sim-card">
+      <div class="cr-sec-head">
+        <div>
+          <h2><span class="cr-num">3</span><span lang="fr">Laboratoire : Manipule l'angle !</span><span lang="ar">مختبر تفاعلي: حرّك ضلع الزاوية!</span></h2>
+          <p class="cr-sec-sub"><span lang="fr">Fais glisser le point B (souris ou doigt) pour observer la mesure et la nature de l'angle en direct.</span><span lang="ar">اسحب النقطة B بالماوس أو بإصبعك لتلاحظ قياس الزاوية ونوعها مباشرة.</span></p>
+        </div>
+      </div>
+
+      <div class="cr-sim-grid">
+        <div class="cr-svg-box">
+          <svg id="crAngleSvg" class="cr-svg" viewBox="0 0 360 220" role="img" aria-label="Rapporteur interactif">
+            <path d="M 48 185 A 132 132 0 0 1 312 185" fill="#faf8ff" stroke="#dcd4ff" stroke-width="2" />
+            <g id="crTicks"></g>
+            <path id="crArc" fill="rgba(108,75,244,.16)" stroke="#6c4bf4" stroke-width="2" />
+            <rect id="crRightSq" x="180" y="163" width="22" height="22" fill="rgba(255,201,60,.32)" stroke="#d97706" stroke-width="2.2" visibility="hidden" />
+            <!-- Côté fixe [OA) -->
+            <line x1="180" y1="185" x2="312" y2="185" stroke="#1f1b3a" stroke-width="3.5" stroke-linecap="round" />
+            <text x="322" y="190" font-size="14" font-weight="800" fill="#1f1b3a">A</text>
+            <!-- Côté mobile [OB) -->
+            <line id="crRayB" x1="180" y1="185" x2="252" y2="82" stroke="#6c4bf4" stroke-width="4" stroke-linecap="round" />
+            <circle id="crHandleHalo" cx="252" cy="82" r="18" fill="rgba(108,75,244,.15)" />
+            <circle id="crHandle" cx="252" cy="82" r="9" fill="#6c4bf4" stroke="#ffffff" stroke-width="3" />
+            <text id="crLabelB" x="262" y="72" font-size="14" font-weight="800" fill="#6c4bf4">B</text>
+            <!-- Sommet O -->
+            <circle cx="180" cy="185" r="5.5" fill="#0b7a70" stroke="#ffffff" stroke-width="2" />
+            <text x="175" y="207" font-size="14" font-weight="800" fill="#0b7a70">O</text>
+          </svg>
+        </div>
+
+        <div class="cr-sim-panel">
+          <div class="cr-readout">
+            <div id="crDegVal" class="cr-deg">55°</div>
+            <div id="crKindFr" class="cr-kind aigu">Angle aigu</div>
+            <div id="crKindAr" class="cr-kind-ar cr-ar">زاوية حادة</div>
+          </div>
+
+          <div class="cr-slider-wrap">
+            <label for="crSlider">
+              <span>Mesure / القياس</span>
+              <span id="crSliderNum" class="mono">55°</span>
+            </label>
+            <input id="crSlider" class="cr-slider" type="range" min="0" max="180" value="55">
+          </div>
+
+          <div class="cr-presets">
+            <button type="button" class="cr-preset" data-preset-deg="45">45° Aigu</button>
+            <button type="button" class="cr-preset" data-preset-deg="90">90° Droit</button>
+            <button type="button" class="cr-preset" data-preset-deg="120">120° Obtus</button>
+            <button type="button" class="cr-preset" data-preset-deg="180">180° Plat</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Exercices interactifs (Quiz) -->
+    <section class="card">
+      <div class="cr-sec-head">
+        <div>
+          <h2><span class="cr-num">4</span><span lang="fr">Exercices interactifs</span><span lang="ar">تمارين تفاعلية</span></h2>
+          <p class="cr-sec-sub"><span lang="fr">Choisis la bonne réponse pour voir la correction immédiate.</span><span lang="ar">اختر الإجابة الصحيحة لمشاهدة التصحيح والشرح فوراً.</span></p>
+        </div>
+      </div>
+
+      <div class="cr-quiz-top">
+        <div id="crDots" class="cr-dots" role="tablist" aria-label="Questions"></div>
+      </div>
+
+      <div class="cr-q-card">
+        <p id="crQKicker" class="cr-q-kicker"></p>
+        <p id="crQText" class="cr-q-text"></p>
+        <div id="crOpts" class="cr-opts"></div>
+        <div id="crFb" class="cr-fb" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="cr-q-nav">
+        <button id="crPrevQ" type="button" class="btn ghost"><span lang="fr">← Précédent</span><span lang="ar">السابق →</span></button>
+        <button id="crNextQ" type="button" class="btn"><span lang="fr">Suivant →</span><span lang="ar">← التالي</span></button>
+      </div>
+
+      <div id="crResult" class="cr-result" hidden>
+        <div id="crResScore" class="cr-res-score"></div>
+        <p id="crResMsg" class="cr-res-msg"></p>
+        <p id="crResMsgAr" class="cr-res-msg-ar cr-ar"></p>
+        <button id="crRestart" type="button" class="btn teal"><span lang="fr">🔄 Recommencer</span><span lang="ar">🔄 إعادة المحاولة</span></button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer><span lang="fr">© 2026 YayaCode · Le site de Ghaith · <a href="https://lab.laatigue.com" target="_blank" rel="noopener noreferrer">Le Labo de Taha</a> · Sans publicité ni pistage · Supervisé par un parent</span><span lang="ar">© 2026 YayaCode · موقع غيث · <a href="https://lab.laatigue.com" target="_blank" rel="noopener noreferrer">مختبر طه</a> · بلا إعلانات ولا تتبع · يشرف عليه أحد الوالدين</span></footer>
+<script src="cours.js"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0b229be65fae469bb505c6f008c844b3"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
