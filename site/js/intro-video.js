@@ -23,8 +23,6 @@
 (function(){
   var d=document.documentElement;
   if(!('IntersectionObserver' in window))return;
-  var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
-  if(r&&r.matches)return;
   var els=document.querySelectorAll('#main > section, #main > .grid');
   if(!els.length)return;
   d.classList.add('rv');
@@ -33,7 +31,7 @@
     for(var i=0;i<es.length;i++){
       if(es[i].isIntersecting){es[i].target.classList.add('rv-in');io.unobserve(es[i].target);}
     }
-  },{rootMargin:'0px 0px -25% 0px',threshold:0});
+  },{rootMargin:'0px 0px -12% 0px',threshold:0});
   for(var i=0;i<els.length;i++)io.observe(els[i]);
   setTimeout(function(){clearTimeout(t);if(!document.querySelector('.rv-in'))d.classList.remove('rv');},1200);
 })();
