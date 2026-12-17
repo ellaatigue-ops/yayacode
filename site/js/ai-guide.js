@@ -961,6 +961,224 @@
       });
     });
 
+    /* =========================================================
+       7. SIMULATEUR INTERACTIF VOITURE AUTONOME & V2X
+       ========================================================= */
+    const v2x = {
+      ped: false,
+      red: false,
+      fog: false,
+      radio: true,
+      carX: 90,
+      speed: 38,
+      pedY: 56,
+      tick: 0,
+      started: false,
+    };
+
+    function getV2xState() {
+      const stopLine = 485;
+      const distPx = Math.max(0, stopLine - (v2x.carX + 54));
+      const distM = Math.round(distPx / 8);
+      const camOk = !v2x.fog;
+      const lidarRange = v2x.fog ? 28 : 42;
+      const seesPed = v2x.ped && distM <= lidarRange;
+      const seesRed = v2x.red && (v2x.radio || (!v2x.fog && distM <= 36) || distM <= 18);
+      let decision = 'go';
+      if (seesPed || (seesRed && distM <= 26)) decision = 'stop';
+      else if ((v2x.red && v2x.radio) || (v2x.ped && distM <= 48) || v2x.fog) decision = 'slow';
+      return { stopLine, distM, camOk, seesPed, seesRed, decision };
+    }
+
+    function renderV2xUI() {
+      const bPed = document.getElementById('v2xBtnPed');
+      const bLight = document.getElementById('v2xBtnLight');
+      const bFog = document.getElementById('v2xBtnFog');
+      const bRadio = document.getElementById('v2xBtnRadio');
+      if (!bPed || !bLight || !bFog || !bRadio) return;
+
+      bPed.setAttribute('aria-pressed', String(v2x.ped));
+      bPed.style.background = v2x.ped ? '#ef4444' : '';
+      bPed.textContent = v2x.ped
+        ? tr('🚶 Piéton : SUR LE PASSAGE', '🚶 عابر طريق: على الممر الآن')
+        : tr('🚶 Ajouter un piéton', '🚶 إضافة عابر طريق');
+
+      bLight.setAttribute('aria-pressed', String(v2x.red));
+      bLight.style.background = v2x.red ? '#ef4444' : '#0b7a70';
+      bLight.textContent = v2x.red
+        ? tr('🚦 Feu : ROUGE', '🚦 الإشارة: حمراء')
+        : tr('🚦 Feu : VERT', '🚦 الإشارة: خضراء');
+
+      bFog.setAttribute('aria-pressed', String(v2x.fog));
+      bFog.style.background = v2x.fog ? '#475569' : '';
+      bFog.textContent = v2x.fog
+        ? tr('🌫️ Météo : BROUILLARD', '🌫️ الطقس: ضباب كثيف')
+        : tr('☀️ Météo : CLAIR', '☀️ الطقس: صافٍ');
+
+      bRadio.setAttribute('aria-pressed', String(v2x.radio));
+      bRadio.style.background = v2x.radio ? '#0b7a70' : '#64748b';
+      bRadio.textContent = v2x.radio
+        ? tr('📡 Signal V2X : ACTIF', '📡 اتصال V2X: مفعّل')
+        : tr('📡 Signal V2X : COUPÉ', '📡 اتصال V2X: متوقف');
+
+      const st = getV2xState();
+      const tel = document.getElementById('v2xTelemetry');
+      if (tel) {
+        const decLabel = st.decision === 'stop'
+          ? tr('🛑 FREINER (0 km/h)', '🛑 توقّف آمن (0 كم/س)')
+          : st.decision === 'slow'
+            ? tr('⚠️ RALENTIR (20 km/h)', '⚠️ تخفيف السرعة (20 كم/س)')
+            : tr('✅ AVANCER (40 km/h)', '✅ سير طبيعي (40 كم/س)');
+        const decCol = st.decision === 'stop' ? '#ef4444' : st.decision === 'slow' ? '#f59e0b' : '#10b981';
+        const cards = [
+          { k: tr('Vitesse', 'السرعة'), v: `<span dir="ltr">${Math.round(v2x.speed)} km/h</span>`, c: decCol },
+          { k: 'LiDAR + Radar', v: v2x.ped ? `<span dir="ltr">${st.distM} m</span>` : tr('Voie libre', 'المسار حر'), c: '#38bdf8' },
+          { k: tr('Caméra', 'الكاميرا'), v: st.camOk ? tr('100% nette', '100% واضحة') : tr('20% (brouillard)', '20% (ضباب)'), c: st.camOk ? '#10b981' : '#f59e0b' },
+          { k: tr('Décision IA', 'قرار الذكاء الاصطناعي'), v: decLabel, c: decCol },
+        ];
+        tel.innerHTML = cards.map(c =>
+          `<div style="background:#f8fafc;border:1px solid #e2e8f0;border-top:4px solid ${c.c};border-radius:12px;padding:.55rem .7rem">` +
+          `<div style="font-size:.78rem;color:#64748b;font-weight:700">${c.k}</div>` +
+          `<div style="font-size:.98rem;font-weight:800;color:#0f172a;margin-top:.15rem">${c.v}</div></div>`
+        ).join('');
+      }
+
+      const codeBox = document.getElementById('v2xCodeBox');
+      if (codeBox) {
+        const line = (txt, active, col) =>
+          `<div style="padding:2px 8px;border-radius:6px;${active ? `background:${col};color:#fff;font-weight:700` : 'opacity:.62'}">${txt}</div>`;
+        codeBox.innerHTML = [
+          `<div style="color:#94a3b8;font-size:.78rem;margin-bottom:4px">// ${tr('Logique exécutée 30 fois / seconde', 'المنطق المنفّذ 30 مرة في الثانية')}</div>`,
+          line('if (lidar_pieton || (feu == "ROUGE" && dist &lt;= 26m)) {', st.decision === 'stop', '#dc2626'),
+          line('&nbsp;&nbsp;moteur.freiner(); // 0 km/h', st.decision === 'stop', '#b91c1c'),
+          line('} else if (v2x_alerte || meteo == "BROUILLARD") {', st.decision === 'slow', '#d97706'),
+          line('&nbsp;&nbsp;moteur.ralentir(20); // prudence', st.decision === 'slow', '#b45309'),
+          line('} else {', st.decision === 'go', '#059669'),
+          line('&nbsp;&nbsp;moteur.avancer(40); // onde verte', st.decision === 'go', '#047857'),
+          line('}', false, ''),
+        ].join('');
+      }
+    }
+
+    function drawV2xFrame() {
+      const cvs = document.getElementById('v2xCanvas');
+      if (!cvs) return;
+      const ctx = cvs.getContext('2d');
+      const W = cvs.width, H = cvs.height;
+      const st = getV2xState();
+      v2x.tick += 1;
+
+      // Update kinematic speed & car position
+      const targetSpd = st.decision === 'stop' ? 0 : (st.decision === 'slow' ? 18 : 40);
+      v2x.speed += (targetSpd - v2x.speed) * 0.12;
+      if (v2x.speed < 0.4 && targetSpd === 0) v2x.speed = 0;
+      v2x.carX += v2x.speed * 0.065;
+      if (v2x.carX > W + 70) v2x.carX = -70;
+      if (v2x.ped) v2x.pedY = 66 + Math.sin(v2x.tick * 0.04) * 58 + 68;
+
+      // Background & sidewalk
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(0, 26, W, 34);
+      ctx.fillRect(0, 210, W, 34);
+
+      // Asphalt road
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(0, 60, W, 150);
+      ctx.strokeStyle = 'rgba(248,250,252,0.45)';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([22, 18]);
+      ctx.beginPath(); ctx.moveTo(0, 135); ctx.lineTo(W, 135); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Crosswalk & stop line
+      ctx.fillStyle = 'rgba(248,250,252,0.85)';
+      ctx.fillRect(st.stopLine, 138, 6, 68);
+      for (let y = 68; y < 205; y += 22) ctx.fillRect(505, y, 42, 12);
+
+      // Smart Traffic Pole (V2X)
+      const poleX = 562, poleY = 44;
+      ctx.fillStyle = '#020617';
+      ctx.beginPath(); ctx.roundRect(poleX - 16, poleY - 26, 32, 62, 8); ctx.fill();
+      ctx.fillStyle = v2x.red ? '#ef4444' : '#334155';
+      if (v2x.red) { ctx.shadowBlur = 16; ctx.shadowColor = '#ef4444'; }
+      ctx.beginPath(); ctx.arc(poleX, poleY - 10, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = !v2x.red ? '#10b981' : '#334155';
+      if (!v2x.red) { ctx.shadowBlur = 16; ctx.shadowColor = '#10b981'; }
+      ctx.beginPath(); ctx.arc(poleX, poleY + 16, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // V2X wireless rings
+      if (v2x.radio) {
+        for (let k = 0; k < 3; k++) {
+          const r = ((v2x.tick * 1.8 + k * 42) % 126) + 16;
+          ctx.strokeStyle = v2x.red ? `rgba(251,113,133,${1 - r / 145})` : `rgba(56,189,248,${1 - r / 145})`;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(poleX, poleY, r, 0, Math.PI * 2); ctx.stroke();
+        }
+      }
+
+      // Pedestrian on crosswalk
+      if (v2x.ped) {
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath(); ctx.arc(526, v2x.pedY, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('🚶', 526, v2x.pedY + 1);
+      }
+
+      // Sweeping LiDAR + Radar cone from autonomous car
+      const cx = v2x.carX, cy = 172;
+      const coneLen = v2x.fog ? 165 : 230;
+      const grad = ctx.createRadialGradient(cx + 42, cy, 8, cx + 42, cy, coneLen);
+      grad.addColorStop(0, st.decision === 'stop' ? 'rgba(239,68,68,0.42)' : 'rgba(56,189,248,0.38)');
+      grad.addColorStop(1, 'rgba(56,189,248,0.0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(cx + 42, cy);
+      ctx.arc(cx + 42, cy, coneLen, -0.34, 0.34);
+      ctx.closePath(); ctx.fill();
+
+      // Autonomous electric car body
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath(); ctx.roundRect(cx - 48, cy - 22, 96, 44, 12); ctx.fill();
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath(); ctx.roundRect(cx - 22, cy - 16, 46, 32, 6); ctx.fill();
+      // Roof LiDAR turret
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath(); ctx.arc(cx + 2, cy, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0ea5e9';
+      ctx.beginPath(); ctx.arc(cx + 2, cy, 3.5, 0, Math.PI * 2); ctx.fill();
+      // Brake lights
+      if (st.decision === 'stop' || st.decision === 'slow') {
+        ctx.fillStyle = '#ef4444'; ctx.shadowBlur = 12; ctx.shadowColor = '#ef4444';
+        ctx.fillRect(cx - 50, cy - 16, 5, 10); ctx.fillRect(cx - 50, cy + 6, 5, 10);
+        ctx.shadowBlur = 0;
+      }
+
+      // Fog overlay (shows reduced visual camera visibility while LiDAR/Radar cut through!)
+      if (v2x.fog) {
+        ctx.fillStyle = 'rgba(203, 213, 225, 0.34)';
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      if (v2x.tick % 10 === 0) renderV2xUI();
+      requestAnimationFrame(drawV2xFrame);
+    }
+
+    function initV2xSim() {
+      if (v2x.started || !document.getElementById('v2xCanvas')) return;
+      v2x.started = true;
+      document.getElementById('v2xBtnPed')?.addEventListener('click', () => { v2x.ped = !v2x.ped; renderV2xUI(); });
+      document.getElementById('v2xBtnLight')?.addEventListener('click', () => { v2x.red = !v2x.red; renderV2xUI(); });
+      document.getElementById('v2xBtnFog')?.addEventListener('click', () => { v2x.fog = !v2x.fog; renderV2xUI(); });
+      document.getElementById('v2xBtnRadio')?.addEventListener('click', () => { v2x.radio = !v2x.radio; renderV2xUI(); });
+      renderV2xUI();
+      requestAnimationFrame(drawV2xFrame);
+    }
+
     function renderAll() {
       renderProgress();
       renderTokenLab();
@@ -970,8 +1188,10 @@
       populatePromptSelects();
       renderGlossary();
       renderQuiz();
+      renderV2xUI();
     }
 
+    initV2xSim();
     renderAll();
     document.addEventListener('langchange', renderAll);
   }

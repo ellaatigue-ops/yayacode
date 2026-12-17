@@ -488,24 +488,34 @@
   </section>
 
   <!-- =========================================================
-       SÉRIE SMART CITY LAB · ÉPISODE 03 (EXCLUSIF YAYACODE)
+       ATELIER INTERACTIF : VOITURE AUTONOME & CAPTEURS V2X
        ========================================================= -->
-  <section class="card" id="sec-smart-city-ep03" aria-labelledby="scEp03Title" style="border-top:6px solid var(--teal)">
-    <p class="kicker"><span lang="fr">🏙️ Smart City Lab · Épisode 03 · IA, Capteurs &amp; Robotique</span><span lang="ar">🏙️ مختبر المدينة الذكية · الحلقة 03 · الذكاء الاصطناعي والمستشعرات</span></p>
-    <h2 id="scEp03Title"><span lang="fr">Capteurs de ville intelligente &amp; Voitures autonomes (V2X)</span><span lang="ar">مستشعرات المدن الذكية والسيارات ذاتية القيادة (V2X)</span></h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.25rem;align-items:center;margin-top:.8rem">
-      <img src="media/smart-city-ep03-v2x.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Diorama d’une avenue connectée avec navette autonome, capteur LiDAR et feux V2X" style="width:100%;height:auto;border-radius:14px;border:1px solid #e2e8f0;display:block">
+  <section class="card" id="sec-smart-city-v2x" aria-labelledby="scV2xTitle" style="border-top:6px solid var(--teal)">
+    <p class="kicker"><span lang="fr">🏙️ Simulateur interactif · IA, Capteurs &amp; Ville intelligente</span><span lang="ar">🏙️ محاكي تفاعلي · الذكاء الاصطناعي، المستشعرات والمدينة الذكية</span></p>
+    <h2 id="scV2xTitle"><span lang="fr">Pilote une voiture autonome : LiDAR, Radar, Caméra &amp; V2X</span><span lang="ar">جرّب بنفسك: كيف تقرر السيارة ذاتية القيادة عبر المستشعرات وV2X؟</span></h2>
+    <p lang="fr">Active ou désactive les obstacles ci-dessous et observe comment la voiture fusionne ses capteurs (<strong>LiDAR</strong>, <strong>Radar</strong>, <strong>Caméra</strong>) avec le signal radio du feu (<strong>V2X</strong>) pour exécuter la bonne décision <code>if / else</code> en temps réel !</p>
+    <p lang="ar">جرّب الأزرار بالأسفل (عابر طريق، إشارة حمراء، ضباب، وإشارة V2X) ولاحظ فوراً كيف تدمج السيارة مستشعراتها (<strong>LiDAR والرادار والكاميرا</strong>) لتنفّذ شرط <code>if / else</code> الصحيح وتتوقف بأمان!</p>
+
+    <div id="v2xControls" style="display:flex;flex-wrap:wrap;gap:.55rem;margin:.9rem 0">
+      <button type="button" class="btn" id="v2xBtnPed" aria-pressed="false" style="padding:.5rem .9rem;font-size:.92rem"></button>
+      <button type="button" class="btn" id="v2xBtnLight" aria-pressed="false" style="padding:.5rem .9rem;font-size:.92rem"></button>
+      <button type="button" class="btn" id="v2xBtnFog" aria-pressed="false" style="padding:.5rem .9rem;font-size:.92rem"></button>
+      <button type="button" class="btn teal" id="v2xBtnRadio" aria-pressed="true" style="padding:.5rem .9rem;font-size:.92rem"></button>
+    </div>
+
+    <div style="border-radius:16px;overflow:hidden;border:2px solid #cbd5e1;background:#0f172a">
+      <canvas id="v2xCanvas" width="760" height="270" style="display:block;width:100%;height:auto" aria-label="Simulateur interactif de voiture autonome avec capteurs LiDAR et V2X"></canvas>
+    </div>
+
+    <div id="v2xTelemetry" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.6rem;margin:.85rem 0"></div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem;align-items:center;margin-top:.85rem">
+      <div id="v2xCodeBox" style="background:#0f172a;color:#e2e8f0;border-radius:14px;padding:.95rem 1.05rem;font-family:ui-monospace,Consolas,monospace;font-size:.86rem;line-height:1.65;direction:ltr;text-align:left"></div>
       <div>
-        <p lang="fr">Comment une voiture autonome « voit-elle » un piéton, un vélo et un feu intelligent avant même d’arriver au croisement ? Découvre la fusion <strong>LiDAR + Radar + Caméra</strong>, les signaux <strong>V2X</strong> (véhicule ↔ infrastructure) et la logique <code>if / else</code> qui évite les bouchons fantômes.</p>
-        <p lang="ar">كيف «ترى» السيارة ذاتية القيادة المارّة والدراجات وإشارة المرور الذكية قبل الوصول إلى التقاطع؟ اكتشف دمج مستشعرات <strong>LiDAR والرادار والكاميرا</strong>، وتواصل <strong>V2X</strong> بين السيارة والطريق، ومنطق <code>if / else</code> الذي يمنع الاختناقات المفاجئة.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.85rem 0">
-          <span style="background:#efeaff;color:var(--purple);font-weight:700;padding:.25rem .7rem;border-radius:999px;font-size:.88rem">LiDAR + V2X</span>
-          <span style="background:#e6f7f5;color:var(--teal);font-weight:700;padding:.25rem .7rem;border-radius:999px;font-size:.88rem">if / else</span>
-          <span style="background:#fff6d6;color:#78350f;font-weight:700;padding:.25rem .7rem;border-radius:999px;font-size:.88rem"><span lang="fr">Bientôt en vidéo 1080p</span><span lang="ar">قريباً بفيديو 1080p</span></span>
-        </div>
-        <div class="row" style="margin-top:.8rem">
+        <img src="media/smart-city-ep03-v2x.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Diorama d’une avenue connectée avec navette autonome, capteur LiDAR et feux V2X" style="width:100%;height:auto;border-radius:14px;border:1px solid #e2e8f0;display:block">
+        <div class="row" style="margin-top:.75rem">
           <a class="btn" href="robot/"><span lang="fr">🤖 Atelier Robotique →</span><span lang="ar">🤖 ورشة الروبوتيك ←</span></a>
-          <a class="btn teal" href="electronique.html"><span lang="fr">🔌 Défi Arduino Smart City</span><span lang="ar">🔌 تحدي Arduino للمدينة الذكية</span></a>
+          <a class="btn teal" href="electronique.html"><span lang="fr">🔌 Défi Arduino HC-SR04</span><span lang="ar">🔌 تحدي Arduino ومستشعر المسافة</span></a>
         </div>
       </div>
     </div>
