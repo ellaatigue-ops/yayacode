@@ -118,3 +118,28 @@
 .cr-res-score{font-family:ui-monospace,Consolas,monospace;font-size:2.1rem;font-weight:800;color:var(--purple);margin:.2rem 0;direction:ltr}
 .cr-res-msg{font-weight:700;font-size:1.02rem;margin:.3rem 0 .2rem;color:var(--ink)}
 .cr-res-msg-ar{font-weight:700;font-size:.96rem;margin:0 0 .9rem;color:var(--teal)}
+
+/* Fiche PDF / Impression A4 propre */
+.cr-print-only{display:none}
+@media print{
+  @page{size:A4;margin:13mm}
+  body{background:#fff!important;color:#111!important;font-size:11pt;line-height:1.45}
+  .top,.skip,.cr-picker,.cr-no-print,.progress,.cr-prog-meta,.cr-pct,.cr-chips,.cr-gloss-card,.cr-gloss-hint,footer{display:none!important}
+  main{max-width:none!important;padding:0!important;margin:0!important}
+  .cr-wrap{gap:.7rem!important}
+  .card{box-shadow:none!important;border:1px solid #cbd5e1!important;background:#fff!important;padding:.85rem 1rem!important;break-inside:avoid}
+  .cr-hero{border-bottom:2px solid #1e293b!important}
+  .cr-title{font-size:16pt!important;color:#0f172a!important;margin:.25rem 0 0!important}
+  .cr-tag{border:1px solid #94a3b8!important;background:#f8fafc!important;color:#0f172a!important}
+  .cr-num{background:#0f172a!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cr-rules{display:grid!important;grid-template-columns:1fr!important;gap:.45rem!important}
+  .cr-rule{border:1px solid #cbd5e1!important;background:#f8fafc!important;padding:.55rem .75rem!important;break-inside:avoid}
+  .cr-rule-idx{color:#0f172a!important}
+  .cr-print-only{display:block!important}
+  .cr-print-gloss{display:grid!important;grid-template-columns:repeat(2,1fr);gap:.35rem .75rem;margin-top:.5rem}
+  .cr-print-gloss-row{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;border-bottom:1px dashed #cbd5e1;padding:.22rem 0;font-size:10pt}
+  .cr-print-gloss-fr{font-weight:700;color:#0f172a}
+  .cr-print-gloss-ar{font-weight:700;color:#0f766e;direction:rtl}
+  .cr-print-foot{margin-top:.9rem;padding-top:.45rem;border-top:1px solid #cbd5e1;font-size:9pt;color:#475569;text-align:center}
+}
+

@@ -298,6 +298,17 @@
       chips.appendChild(chip);
     });
     if (items.length) showTerm(0);
+
+    var pGloss = $('crPrintGlossary');
+    if (pGloss) {
+      pGloss.replaceChildren();
+      items.forEach(function (g) {
+        var row = el('div', 'cr-print-gloss-row');
+        row.appendChild(el('span', 'cr-print-gloss-fr', g.fr || ''));
+        row.appendChild(el('span', 'cr-print-gloss-ar', g.ar || ''));
+        pGloss.appendChild(row);
+      });
+    }
   }
 
   /* ---------- Rapporteur interactif SVG (souris + tactile) ---------- */
@@ -557,6 +568,8 @@
       $('crScriptPanel').hidden = !state.scriptOpen;
       syncScriptBtn();
     });
+    var printBtn = $('crPrintPdf');
+    if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
     $('crPrevQ').addEventListener('click', function () {
       if (state.qIndex > 0) { state.qIndex--; renderQuiz(); }
     });

@@ -44,7 +44,7 @@
     </section>
 
     <!-- 1. Vidéo & Scénario -->
-    <section class="card">
+    <section class="card cr-no-print">
       <div class="cr-sec-head">
         <div>
           <h2><span class="cr-num">1</span><span lang="fr">Vidéo &amp; Explication visuelle</span><span lang="ar">فيديو الشرح البصري</span></h2>
@@ -59,12 +59,13 @@
     </section>
 
     <!-- 2. Résumé des règles & Lexique interactif FR -> AR -->
-    <section class="card">
+    <section class="card cr-print-sheet">
       <div class="cr-sec-head">
         <div>
           <h2><span class="cr-num">2</span><span lang="fr">Résumé des règles &amp; Lexique</span><span lang="ar">ملخص القواعد وقاموس المصطلحات</span></h2>
           <p class="cr-sec-sub"><span lang="fr">Les règles essentielles en français et leur vocabulaire traduit en arabe.</span><span lang="ar">القواعد الأساسية بالفرنسية مع ترجمة فورية للمصطلحات بالعربية.</span></p>
         </div>
+        <button id="crPrintPdf" type="button" class="btn ghost cr-no-print"><span lang="fr">📄 Fiche PDF / Imprimer</span><span lang="ar">📄 حفظ الملخص PDF</span></button>
       </div>
 
       <div id="crRules" class="cr-rules"></div>
@@ -85,11 +86,13 @@
             <div id="crGlossAr" class="cr-gloss-ar"></div>
           </div>
         </div>
+        <div id="crPrintGlossary" class="cr-print-only cr-print-gloss"></div>
       </div>
+      <p class="cr-print-only cr-print-foot">Fiche de révision 1AC · YayaCode (yayacode.laatigue.com/cours/) · Vidéos gratuites : youtube.com/@leLaboTaha</p>
     </section>
 
     <!-- 3. Simulateur interactif de rapporteur (SVG) -->
-    <section id="crSimSection" class="card cr-sim-card">
+    <section id="crSimSection" class="card cr-sim-card cr-no-print">
       <div class="cr-sec-head">
         <div>
           <h2><span class="cr-num">3</span><span lang="fr">Laboratoire : Manipule l'angle !</span><span lang="ar">مختبر تفاعلي: حرّك ضلع الزاوية!</span></h2>
@@ -144,7 +147,7 @@
     </section>
 
     <!-- 4. Exercices interactifs (Quiz) -->
-    <section class="card">
+    <section class="card cr-no-print">
       <div class="cr-sec-head">
         <div>
           <h2><span class="cr-num">4</span><span lang="fr">Exercices interactifs</span><span lang="ar">تمارين تفاعلية</span></h2>
