@@ -183,5 +183,97 @@
         "feedback": "Parfait ! En divisant le numérateur et le dénominateur par 2, 6/8 = 3/4."
       }
     ]
+  },
+  {
+    "id": "les-nombres-relatifs-1ac",
+    "videoUrl": "https://youtu.be/BAg3ghjevS0",
+    "title": "[1AC · #03] Les nombres relatifs : additionner sans erreur de signe",
+    "subject": "Mathématiques",
+    "level": "1AC - Parcours International",
+    "script": [
+      {
+        "time": "00:00",
+        "fr": "Moins cinq plus trois : tu réponds −8 ou −2 ? Attention, c'est le piège numéro un en mathématiques 1AC !",
+        "ar": "ناقص خمسة زائد ثلاثة: هل تجيب −8 أم −2؟ انتبه، هذا الفخ رقم واحد في رياضيات الأولى إعدادي!"
+      },
+      {
+        "time": "00:08",
+        "fr": "Imagine un ascenseur : tu es au sous-sol à l'étage −5. Quand tu ajoutes +3, tu montes de 3 étages : −4, −3, −2 ! Donc −5 + 3 = −2.",
+        "ar": "تخيّل مصعداً: أنت في الطابق التحت أرضي −5. عندما تضيف +3 تصعد 3 طوابق: −4 ثم −3 ثم −2! إذن −5 + 3 = −2."
+      },
+      {
+        "time": "00:19",
+        "fr": "Règle d'or n°1 : si les deux nombres ont le même signe, on additionne leurs distances à zéro et on garde le signe commun.",
+        "ar": "القاعدة الذهبية 1: إذا كان للعددين نفس الإشارة، نجمع مسافتيهما عن الصفر ونحتفظ بنفس الإشارة."
+      },
+      {
+        "time": "00:24",
+        "fr": "Règle d'or n°2 : si les signes sont contraires, on soustrait les distances à zéro et le signe du plus grand l'emporte !",
+        "ar": "القاعدة الذهبية 2: إذا كانت الإشارتان مختلفتين، نطرح المسافتين وتغلب إشارة العدد الأبعد عن الصفر!"
+      }
+    ],
+    "summary": [
+      {
+        "rule": "Un nombre relatif est composé d'un signe (+ ou −) et d'une distance à zéro (sa valeur numérique). Zéro (0) est à la fois positif et négatif.",
+        "example": "La distance à zéro de −7 est 7 ; son opposé est +7."
+      },
+      {
+        "rule": "Sur une droite graduée, les nombres négatifs sont à gauche de 0 : plus un nombre négatif est loin de 0, plus il est petit.",
+        "example": "−8 < −3 < 0 < +2 (il fait plus froid à −8 °C qu'à −3 °C)."
+      },
+      {
+        "rule": "Même signe : pour additionner deux relatifs de même signe, on garde le signe commun et on additionne les distances à zéro.",
+        "example": "(−4) + (−3) = −7  et  (+6) + (+2) = +8."
+      },
+      {
+        "rule": "Signes contraires : on prend le signe de celui qui a la plus grande distance à zéro, puis on soustrait les distances à zéro.",
+        "example": "(−5) + (+3) = −2  (car 5 > 3, on garde − et 5 − 3 = 2)."
+      },
+      {
+        "rule": "La somme de deux nombres opposés est toujours égale à 0.",
+        "example": "(−9) + (+9) = 0."
+      }
+    ],
+    "glossary": [
+      { "fr": "Nombre relatif", "ar": "عدد نسبي" },
+      { "fr": "Nombre positif", "ar": "عدد موجب" },
+      { "fr": "Nombre négatif", "ar": "عدد سالب" },
+      { "fr": "Distance à zéro", "ar": "المسافة عن الصفر" },
+      { "fr": "Nombres opposés", "ar": "عددان متقابلان" },
+      { "fr": "Droite graduée", "ar": "مستقيم مدرّج" },
+      { "fr": "Signes contraires", "ar": "إشارتان مختلفتان" }
+    ],
+    "quiz": [
+      {
+        "question": "Combien vaut (−5) + (+3) ?",
+        "options": ["−8", "−2", "+2", "+8"],
+        "answer": "−2",
+        "feedback": "Bravo ! Signes contraires : on soustrait (5 − 3 = 2) et on garde le signe du plus grand (−), donc −2."
+      },
+      {
+        "question": "Combien vaut (−4) + (−6) ?",
+        "options": ["−10", "−2", "+10", "+2"],
+        "answer": "−10",
+        "feedback": "Exact ! Même signe (−) : on additionne 4 + 6 = 10 et on garde le signe −, donc −10."
+      },
+      {
+        "question": "Quel est le plus petit nombre parmi ceux-ci ?",
+        "options": ["−2", "0", "−9", "+1"],
+        "answer": "−9",
+        "feedback": "Bien joué ! Plus un nombre négatif est loin de zéro, plus il est petit : −9 < −2 < 0 < +1."
+      },
+      {
+        "question": "Combien vaut (+7) + (−4) ?",
+        "options": ["−3", "+3", "+11", "−11"],
+        "answer": "+3",
+        "feedback": "Correct ! Signes contraires : 7 − 4 = 3 et comme 7 > 4, le signe + l'emporte (+3)."
+      },
+      {
+        "question": "Quel est l'opposé du nombre −12 ?",
+        "options": ["−12", "0", "+12", "1/12"],
+        "answer": "+12",
+        "feedback": "Parfait ! Deux nombres opposés ont la même distance à zéro et des signes contraires : (−12) + (+12) = 0."
+      }
+    ]
   }
 ]
