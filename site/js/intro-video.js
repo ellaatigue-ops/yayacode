@@ -17,3 +17,23 @@
   v.addEventListener('play',sync);v.addEventListener('pause',sync);
   document.addEventListener('langchange',sync);sync();
 })();
+
+
+// Apparition des blocs de l'accueil quand ils entrent dans l'écran (aucune dépendance).
+(function(){
+  var d=document.documentElement;
+  if(!('IntersectionObserver' in window))return;
+  var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(r&&r.matches)return;
+  var els=document.querySelectorAll('#main > section, #main > .grid');
+  if(!els.length)return;
+  d.classList.add('rv');
+  var t=setTimeout(function(){d.classList.remove('rv')},2500);
+  var io=new IntersectionObserver(function(es){
+    for(var i=0;i<es.length;i++){
+      if(es[i].isIntersecting){es[i].target.classList.add('rv-in');io.unobserve(es[i].target);}
+    }
+  },{rootMargin:'0px 0px -25% 0px',threshold:0});
+  for(var i=0;i<els.length;i++)io.observe(els[i]);
+  setTimeout(function(){clearTimeout(t);if(!document.querySelector('.rv-in'))d.classList.remove('rv');},1200);
+})();
