@@ -12,11 +12,13 @@
 <script src="js/nav.js"></script>
 <link rel="stylesheet" href="css/style.css">
 <style>
+html.rv #main>section,html.rv #main>.grid{opacity:0;transition:opacity .45s ease-out}
+html.rv #main>section.rv-in,html.rv #main>.grid.rv-in{opacity:1}
 @media (prefers-reduced-motion:no-preference){
-html.rv #main>section,html.rv #main>.grid{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
-html.rv #main>section.rv-in,html.rv #main>.grid.rv-in{opacity:1;transform:none}
-html.rv #main>section:nth-of-type(3n+2){transition-delay:.07s}
-html.rv #main>section:nth-of-type(3n+3){transition-delay:.14s}
+html.rv #main>section,html.rv #main>.grid{transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,.84,.28,1),transform 1s cubic-bezier(.16,.84,.28,1)}
+html.rv #main>section.rv-in,html.rv #main>.grid.rv-in{transform:none}
+html.rv #main>section:nth-of-type(3n+2){transition-delay:.12s}
+html.rv #main>section:nth-of-type(3n+3){transition-delay:.24s}
 }
 </style>
 </head>
