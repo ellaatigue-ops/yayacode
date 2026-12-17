@@ -275,5 +275,92 @@
         "feedback": "Parfait ! Deux nombres opposés ont la même distance à zéro et des signes contraires : (−12) + (+12) = 0."
       }
     ]
+  },
+  {
+    "id": "les-triangles-1ac",
+    "videoUrl": "https://youtu.be/fE9MqZq6g3k",
+    "title": "[1AC · #04] Les triangles : la somme des angles vaut 180°",
+    "subject": "Mathématiques",
+    "level": "1AC - Parcours International",
+    "script": [
+      {
+        "time": "00:00",
+        "fr": "Prends n'importe quel triangle : petit, géant ou tout aplati. Si tu additionnes ses trois angles, tu obtiendras toujours exactement 180° !",
+        "ar": "خذ أي مثلث كان: صغيراً أو كبيراً أو مفرطحاً. إذا جمعت زواياه الثلاث فستحصل دائماً على 180 درجة بالضبط!"
+      },
+      {
+        "time": "00:12",
+        "fr": "Pour comprendre pourquoi, on trace la droite parallèle à la base passant par le sommet B, puis on déplace les angles A et C contre B : ils s'emboîtent pour former un angle plat (180°).",
+        "ar": "لفهم السبب، نرسم المستقيم الموازي للقاعدة المار من الرأس B، ثم ننقل الزاويتين A وC بجانب B: تتلاصق الزوايا الثلاث لتشكّل زاوية مستقيمة قياسها 180°."
+      },
+      {
+        "time": "00:29",
+        "fr": "Exemple de contrôle : dans un triangle ABC, si Â = 50° et B̂ = 70°, leur somme vaut 120°. Donc Ĉ = 180° − 120° = 60° !",
+        "ar": "مثال فرض محروس: في مثلث ABC، إذا كان Â = 50° وB̂ = 70°، فمجموعهما 120°. إذن Ĉ = 180° − 120° = 60°!"
+      }
+    ],
+    "summary": [
+      {
+        "rule": "Dans tout triangle ABC, la somme des mesures des trois angles intérieurs est toujours égale à 180° : Â + B̂ + Ĉ = 180°.",
+        "example": "Si Â = 50° et B̂ = 70°, alors Ĉ = 180° − (50° + 70°) = 60°."
+      },
+      {
+        "rule": "Triangle rectangle : il possède un angle droit (90°), donc la somme de ses deux autres angles aigus vaut 90° (angles complémentaires).",
+        "example": "Dans un triangle rectangle ayant un angle de 35°, l'autre angle aigu vaut 90° − 35° = 55°."
+      },
+      {
+        "rule": "Triangle isocèle : il a deux côtés de même longueur et ses deux angles à la base ont la même mesure.",
+        "example": "Si l'angle au sommet principal vaut 40°, chaque angle à la base vaut (180° − 40°) ÷ 2 = 70°."
+      },
+      {
+        "rule": "Triangle équilatéral : ses trois côtés sont égaux et chacun de ses trois angles mesure exactement 60° (180° ÷ 3).",
+        "example": "60° + 60° + 60° = 180°."
+      },
+      {
+        "rule": "Inégalité triangulaire : dans tout triangle, la longueur de chaque côté est inférieure à la somme des longueurs des deux autres côtés.",
+        "example": "On peut construire un triangle de côtés 4 cm, 5 cm et 7 cm car 7 < 4 + 5."
+      }
+    ],
+    "glossary": [
+      { "fr": "Triangle", "ar": "مثلث" },
+      { "fr": "Somme des angles", "ar": "مجموع قياسات الزوايا" },
+      { "fr": "Triangle rectangle", "ar": "مثلث قائم الزاوية" },
+      { "fr": "Triangle isocèle", "ar": "مثلث متساوي الساقين" },
+      { "fr": "Triangle équilatéral", "ar": "مثلث متساوي الأضلاع" },
+      { "fr": "Droite parallèle", "ar": "مستقيم موازٍ" },
+      { "fr": "Inégalité triangulaire", "ar": "المتفاوتة المثلثية" }
+    ],
+    "quiz": [
+      {
+        "question": "Quelle est la somme des trois angles d'un triangle quelconque ?",
+        "options": ["90°", "180°", "270°", "360°"],
+        "answer": "180°",
+        "feedback": "Exact ! Quelle que soit la forme du triangle, Â + B̂ + Ĉ = 180°."
+      },
+      {
+        "question": "Dans un triangle ABC, Â = 50° et B̂ = 70°. Combien mesure Ĉ ?",
+        "options": ["50°", "60°", "70°", "120°"],
+        "answer": "60°",
+        "feedback": "Bravo ! 50° + 70° = 120°, donc Ĉ = 180° − 120° = 60°."
+      },
+      {
+        "question": "Combien mesure chaque angle d'un triangle équilatéral ?",
+        "options": ["45°", "60°", "90°", "120°"],
+        "answer": "60°",
+        "feedback": "Bien joué ! Les 3 angles sont égaux : 180° ÷ 3 = 60°."
+      },
+      {
+        "question": "Dans un triangle rectangle en A, B̂ = 35°. Combien vaut Ĉ ?",
+        "options": ["35°", "45°", "55°", "65°"],
+        "answer": "55°",
+        "feedback": "Correct ! Comme Â = 90°, B̂ + Ĉ = 90°, donc Ĉ = 90° − 35° = 55°."
+      },
+      {
+        "question": "Peut-on construire un triangle ayant pour côtés 3 cm, 4 cm et 9 cm ?",
+        "options": ["Oui", "Non, car 9 > 3 + 4", "Oui, il est rectangle", "Oui, il est isocèle"],
+        "answer": "Non, car 9 > 3 + 4",
+        "feedback": "Très bien ! D'après l'inégalité triangulaire, le plus grand côté doit être inférieur à la somme des deux autres (9 > 7, donc impossible)."
+      }
+    ]
   }
 ]
