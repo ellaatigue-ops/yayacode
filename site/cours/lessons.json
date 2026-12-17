@@ -91,5 +91,97 @@
         "feedback": "Très bien ! La lettre du milieu (I) représente toujours le sommet de l'angle."
       }
     ]
+  },
+  {
+    "id": "les-fractions-1ac",
+    "videoUrl": "https://youtu.be/JOPPIGurV44",
+    "title": "[1AC · #02] Les fractions : additionner et simplifier",
+    "subject": "Mathématiques",
+    "level": "1AC - Parcours International",
+    "script": [
+      {
+        "time": "00:00",
+        "fr": "Attention au piège classique ! Combien fait 1/2 + 1/3 ? Beaucoup répondent 2/5 en additionnant le haut et le bas… mais c'est faux !",
+        "ar": "انتبه للفخ الكلاسيكي! كم يساوي 1/2 + 1/3؟ الكثيرون يجيبون 2/5 بجمع البسط مع البسط والمقام مع المقام… لكن هذا خطأ!"
+      },
+      {
+        "time": "00:07",
+        "fr": "Pourquoi ? Parce que des moitiés et des tiers n'ont pas la même taille : on ne peut pas additionner directement des parts différentes.",
+        "ar": "لماذا؟ لأن الأنصاف والأثلاث ليست لها نفس الحجم؛ لا يمكننا جمع أجزاء غير متساوية مباشرة."
+      },
+      {
+        "time": "00:20",
+        "fr": "L'astuce magique : mettre les deux fractions au même dénominateur ! Ici, 6 est un multiple commun de 2 et 3 : on découpe 1/2 en 3/6 et 1/3 en 2/6.",
+        "ar": "الحيلة الذكية: توحيد المقامين! هنا العدد 6 مضاعف مشترك لـ 2 و3: نحول 1/2 إلى 3/6 و1/3 إلى 2/6."
+      },
+      {
+        "time": "00:31",
+        "fr": "Maintenant toutes les parts sont identiques ! On garde le dénominateur commun 6 et on additionne seulement les numérateurs : 3/6 + 2/6 = 5/6.",
+        "ar": "الآن أصبحت جميع الأجزاء متساوية! نحتفظ بالمقام المشترك 6 ونجمع البسطين فقط: 3/6 + 2/6 = 5/6."
+      }
+    ],
+    "summary": [
+      {
+        "rule": "Dans une fraction a/b (avec b ≠ 0), le nombre du haut (a) est le numérateur et le nombre du bas (b) est le dénominateur.",
+        "example": "Dans 5/6, le numérateur est 5 et le dénominateur est 6."
+      },
+      {
+        "rule": "On ne change pas la valeur d'une fraction si on multiplie (ou divise) son numérateur et son dénominateur par un même nombre non nul.",
+        "example": "1/2 = (1 × 3)/(2 × 3) = 3/6 et 1/3 = (1 × 2)/(3 × 2) = 2/6."
+      },
+      {
+        "rule": "Pour additionner ou soustraire deux fractions de même dénominateur, on garde ce dénominateur et on additionne (ou soustrait) les numérateurs.",
+        "example": "3/6 + 2/6 = (3 + 2)/6 = 5/6."
+      },
+      {
+        "rule": "Si les dénominateurs sont différents, on commence toujours par les réduire au même dénominateur (multiple commun) avant de calculer.",
+        "example": "1/4 + 1/2 = 1/4 + 2/4 = 3/4 (et jamais 2/6 !)."
+      },
+      {
+        "rule": "Simplifier une fraction consiste à diviser le numérateur et le dénominateur par un même diviseur commun jusqu'à obtenir une fraction irréductible.",
+        "example": "4/6 = (4 ÷ 2)/(6 ÷ 2) = 2/3."
+      }
+    ],
+    "glossary": [
+      { "fr": "Numérateur", "ar": "البسط" },
+      { "fr": "Dénominateur", "ar": "المقام" },
+      { "fr": "Dénominateur commun", "ar": "المقام المشترك" },
+      { "fr": "Multiple commun", "ar": "المضاعف المشترك" },
+      { "fr": "Fraction équivalente", "ar": "كسر مكافئ" },
+      { "fr": "Simplifier une fraction", "ar": "اختزال كسر" },
+      { "fr": "Fraction irréductible", "ar": "كسر غير قابل للاختزال" }
+    ],
+    "quiz": [
+      {
+        "question": "Dans la fraction 5/8, quel est le dénominateur ?",
+        "options": ["5", "8", "13", "3"],
+        "answer": "8",
+        "feedback": "Exact ! Le dénominateur (المقام) est toujours le nombre situé en bas de la barre de fraction."
+      },
+      {
+        "question": "Combien vaut 1/2 + 1/3 ?",
+        "options": ["2/5", "2/6", "5/6", "1/6"],
+        "answer": "5/6",
+        "feedback": "Bravo ! On réduit au dénominateur 6 : 1/2 = 3/6 et 1/3 = 2/6, donc 3/6 + 2/6 = 5/6."
+      },
+      {
+        "question": "Quelle fraction est égale à 2/3 ?",
+        "options": ["4/6", "4/3", "2/6", "5/6"],
+        "answer": "4/6",
+        "feedback": "Bien joué ! En multipliant le numérateur et le dénominateur par 2, on obtient (2 × 2)/(3 × 2) = 4/6."
+      },
+      {
+        "question": "Combien vaut 1/4 + 1/2 ?",
+        "options": ["2/6", "3/4", "2/4", "1/6"],
+        "answer": "3/4",
+        "feedback": "Correct ! Comme 1/2 = 2/4, on obtient 1/4 + 2/4 = 3/4."
+      },
+      {
+        "question": "Quelle est la forme simplifiée (irréductible) de 6/8 ?",
+        "options": ["3/4", "2/4", "6/4", "1/2"],
+        "answer": "3/4",
+        "feedback": "Parfait ! En divisant le numérateur et le dénominateur par 2, 6/8 = 3/4."
+      }
+    ]
   }
 ]
