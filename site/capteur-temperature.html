@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-title-fr="Capteur de température · Expérience Arduino" data-title-ar="حساس الحرارة · تجربة أردوينو">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capteur de température · Expérience Arduino · YayaCode</title>
+<meta name="description" content="Mon expérience Arduino : un capteur de température, trois LED, et le moniteur série. La vidéo, le montage, ce qu’il faut et ce que ça apprend.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src https://wokwi.com; font-src 'self' data:; connect-src https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌡️</text></svg>">
+<script src="js/i18n.js"></script>
+<script src="js/nav.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/lab.css">
+<style>
+.exp-video{width:100%;max-width:900px;margin:0 auto;display:block;border-radius:var(--radius);background:#000;box-shadow:var(--shadow)}
+.exp-fig{margin:1rem 0 0;text-align:center}
+.exp-fig img{width:100%;max-width:620px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.exp-fig figcaption{color:var(--muted);font-size:.92rem;margin-top:.5rem}
+.exp-note{border-inline-start:6px solid var(--yellow);background:#fffbea;border-radius:12px;padding:.8rem 1rem;margin:1rem 0}
+.exp-list{margin:.4rem 0 0;padding-inline-start:1.2rem}
+.exp-list li{margin:.25rem 0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="ar">انتقل إلى المحتوى</span></a>
+<header class="top"><div class="in">
+<a class="logo" href="index.html"><span class="br">&lt;/&gt;</span><b>Yaya</b><i>Code</i></a>
+<nav aria-label="Menu / القائمة"><ul><li><a href="index.html"><span lang="fr">Accueil</span><span lang="ar">الرئيسية</span></a></li><li><a href="cours/"><span lang="fr">Cours 1AC</span><span lang="ar">الدروس التفاعلية</span></a></li><li><a href="code.html"><span lang="fr">Programmer</span><span lang="ar">البرمجة</span></a></li><li><a href="ai.html"><span lang="fr">IA pour tous</span><span lang="ar">الذكاء الاصطناعي</span></a></li><li><a href="games.html"><span lang="fr">Jeux</span><span lang="ar">الألعاب</span></a></li><li><a href="quiz.html"><span lang="fr">Culture générale</span><span lang="ar">الثقافة العامة</span></a></li><li><a href="projects.html"><span lang="fr">Mes projets</span><span lang="ar">مشاريعي</span></a></li><li><a href="electronique.html"><span lang="fr">Labo Électronique</span><span lang="ar">مختبر الإلكترونيات</span></a></li></ul></nav>
+<a class="yt-pill" href="https://www.youtube.com/@leLaboTaha" target="_blank" rel="noopener noreferrer" aria-label="Chaîne YouTube Le Labo"><span lang="fr">▶ YouTube</span><span lang="ar">▶ يوتيوب</span></a>
+<div class="lang-switch" role="group" aria-label="Langue / اللغة"><button type="button" data-setlang="fr" lang="fr-x" aria-pressed="true">FR</button><span aria-hidden="true">|</span><button type="button" data-setlang="ar" aria-pressed="false">عربي</button></div>
+</div></header>
+<main id="main">
+<section class="card lab-hero">
+  <div class="feat-ico" aria-hidden="true">🌡️</div>
+  <div>
+    <p class="kicker"><span lang="fr">Labo électronique · Expérience filmée</span><span lang="ar">مختبر الإلكترونيات · تجربة مصوّرة</span></p>
+    <h1><span lang="fr">Capteur de température</span><span lang="ar">حساس الحرارة</span></h1>
+    <p lang="fr" class="lead">Mon Arduino lit la température de la pièce et allume une LED de plus à chaque palier. Le montage, la main, le code et le moniteur série : tout est filmé à la maison.</p>
+    <p lang="ar" class="lead">يقرأ الأردوينو حرارة الغرفة ويضيء مصباحًا إضافيًا عند كل عتبة. التركيب، واليد، والكود، وشاشة المونيتور: كل شيء مصوّر في البيت.</p>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="vid">
+  <h2 id="vid"><span lang="fr">La vidéo</span><span lang="ar">الفيديو</span></h2>
+  <video class="exp-video" controls preload="metadata" playsinline poster="media/arduino/capteur-temperature-poster.jpg">
+    <source src="media/arduino/capteur-temperature-page.mp4" type="video/mp4">
+    <span lang="fr">Ton navigateur ne peut pas lire cette vidéo.</span><span lang="ar">متصفحك لا يستطيع تشغيل هذا الفيديو.</span>
+  </video>
+  <p style="margin:.7rem 0 0;color:var(--muted);font-size:.92rem" lang="fr">27 secondes : le montage, la main qui s’approche, puis le code et le moniteur série sur l’écran de l’ordinateur.</p>
+  <p style="margin:.7rem 0 0;color:var(--muted);font-size:.92rem" lang="ar">٢٧ ثانية: التركيب، ثم اليد تقترب، ثم الكود وشاشة المونيتور على شاشة الحاسوب.</p>
+</section>
+
+<section class="card" aria-labelledby="quoi">
+  <h2 id="quoi"><span lang="fr">Ce que fait le montage</span><span lang="ar">ما الذي يفعله التركيب</span></h2>
+  <p lang="fr">Un capteur de température est planté sur la plaque d’essai, à côté de trois LED (bleue, jaune, rouge), chacune avec sa résistance. L’Arduino lit la mesure, la compare à la température du départ, et allume une LED de plus à chaque palier de quelques degrés.</p>
+  <p lang="ar">حساس حرارة مثبّت على لوحة التجارب، إلى جانبه ثلاثة مصابيح LED (أزرق، أصفر، أحمر)، لكل واحد مقاومته. يقرأ الأردوينو القياس، ويقارنه بحرارة البداية، ويضيء مصباحًا إضافيًا عند كل عتبة من بضع درجات.</p>
+  <p lang="fr">Le moniteur série affiche la valeur en direct : dans la photo ci-dessous, la pièce est à 22.27 °C, puis la ligne suivante passe à 23.24 °C.</p>
+  <p lang="ar">تعرض شاشة المونيتور القيمة مباشرة: في الصورة أدناه حرارة الغرفة 22.27 °م، ثم ينتقل السطر التالي إلى 23.24 °م.</p>
+  <div class="exp-note">
+    <p style="margin:0" lang="fr"><b>Ce que la vidéo montre, exactement.</b> Seule la LED bleue s’allume, et elle s’allume par instants. La main qui entre dans le cadre ne franchit pas le palier suivant, et la jaune et la rouge restent éteintes. C’est le premier palier du programme, pas un défaut du montage.</p>
+    <p style="margin:.5rem 0 0" lang="ar"><b>ما يعرضه الفيديو بالضبط.</b> المصباح الأزرق وحده يضيء، ويضيء على فترات. اليد التي تدخل الإطار لا تتجاوز العتبة التالية، فيبقى الأصفر والأحمر مطفأين. هذه هي العتبة الأولى في البرنامج، وليست عيبًا في التركيب.</p>
+  </div>
+  <p lang="fr">Le code est celui du <a href="electronique.html">projet 3 de mon labo, le Love-o-Meter</a> : le même montage, la même logique. Je ne le recopie pas ici, il vit à un seul endroit.</p>
+  <p lang="ar">الكود هو نفسه في <a href="electronique.html">المشروع الثالث في مختبري، Love-o-Meter</a>: نفس التركيب ونفس المنطق. لا أنسخه هنا، فهو يعيش في مكان واحد.</p>
+</section>
+
+<section class="card" aria-labelledby="parts">
+  <h2 id="parts"><span lang="fr">Ce qu’il faut pour le refaire</span><span lang="ar">ما تحتاجه لإعادة التركيب</span></h2>
+  <ul class="exp-list">
+    <li lang="fr">Une carte Arduino UNO, avec sa plaque intermédiaire empilée dessus</li>
+    <li lang="ar">لوحة Arduino UNO، مع اللوحة الوسيطة المثبّتة فوقها</li>
+    <li lang="fr">Une plaque d’essai (breadboard) et des fils de liaison</li>
+    <li lang="ar">لوحة تجارب (breadboard) وأسلاك توصيل</li>
+    <li lang="fr">Un capteur de température du kit, avec ses trois broches</li>
+    <li lang="ar">حساس حرارة من الطقم، بثلاثة أطراف</li>
+    <li lang="fr">Trois LED : une bleue, une jaune, une rouge</li>
+    <li lang="ar">ثلاثة مصابيح LED: أزرق، أصفر، أحمر</li>
+    <li lang="fr">Trois résistances, une par LED</li>
+    <li lang="ar">ثلاث مقاومات، واحدة لكل مصباح</li>
+    <li lang="fr">Un câble USB pour alimenter la carte et envoyer le programme</li>
+    <li lang="ar">سلك USB لتغذية اللوحة وإرسال البرنامج</li>
+  </ul>
+  <p lang="fr" style="margin-top:.6rem;color:var(--muted)">Rien d’autre : pas d’écran, pas de module supplémentaire. Le moniteur série de l’ordinateur sert seulement à lire la valeur.</p>
+  <p lang="ar" style="margin-top:.6rem;color:var(--muted)">لا شيء آخر: لا شاشة ولا وحدة إضافية. شاشة المونيتور على الحاسوب تُستخدم فقط لقراءة القيمة.</p>
+</section>
+
+<section class="card" aria-labelledby="learn">
+  <h2 id="learn"><span lang="fr">Ce que ça apprend</span><span lang="ar">ما الذي يتعلّمه منه</span></h2>
+  <ul class="exp-list">
+    <li lang="fr"><b>Lire une entrée analogique</b> : le capteur ne donne pas un nombre de degrés, il donne une tension, et c’est le programme qui la convertit.</li>
+    <li lang="ar"><b>قراءة مدخل تناظري</b>: الحساس لا يعطي عدد الدرجات مباشرة، بل يعطي جهدًا، والبرنامج هو الذي يحوّله.</li>
+    <li lang="fr"><b>Comparer à une référence</b> : la température du départ sert de point de comparaison, et chaque palier ajoute quelques degrés.</li>
+    <li lang="ar"><b>المقارنة بمرجع</b>: حرارة البداية هي نقطة المقارنة، وكل عتبة تضيف بضع درجات.</li>
+    <li lang="fr"><b>Transformer une mesure en décision</b> : selon la valeur, une LED s’allume ou reste éteinte.</li>
+    <li lang="ar"><b>تحويل القياس إلى قرار</b>: حسب القيمة يضيء المصباح أو يبقى مطفأً.</li>
+    <li lang="fr"><b>Regarder ce que la carte calcule</b> : le moniteur série montre la valeur brute, la tension et la température, ligne après ligne.</li>
+    <li lang="ar"><b>مشاهدة ما تحسبه اللوحة</b>: تعرض شاشة المونيتور القيمة الخام والجهد والحرارة، سطرًا بعد سطر.</li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="photo">
+  <h2 id="photo"><span lang="fr">La photo : le code, la valeur et le montage</span><span lang="ar">الصورة: الكود والقيمة والتركيب</span></h2>
+  <figure class="exp-fig">
+    <img src="media/arduino/capteur-temperature-ide.jpg" alt="Écran de l’Arduino IDE avec le programme et le moniteur série, à côté de la carte et de la plaque d’essai" loading="lazy">
+    <figcaption lang="fr">Le programme ouvert dans l’Arduino IDE, le moniteur série qui affiche 22.27 °C puis 23.24 °C, et le montage à côté. Photo prise par moi.</figcaption>
+    <figcaption lang="ar">البرنامج مفتوح في Arduino IDE، وشاشة المونيتور تعرض 22.27 °م ثم 23.24 °م، والتركيب إلى جانبها. الصورة من تصويري.</figcaption>
+  </figure>
+</section>
+
+<section class="card lab-help" aria-labelledby="retour">
+  <h2 id="retour"><span lang="fr">Retour au labo</span><span lang="ar">العودة إلى المختبر</span></h2>
+  <p lang="fr">Les quinze projets du kit, leurs badges et leurs codes sont sur la page du <a href="electronique.html">Labo Électronique &amp; Arduino</a>.</p>
+  <p lang="ar">المشاريع الخمسة عشر للطقم وشاراتها وأكوادها في صفحة <a href="electronique.html">مختبر الإلكترونيات و Arduino</a>.</p>
+</section>
+</main>
+<footer><span lang="fr">© 2026 YayaCode · Le site de Ghaith · <a href="https://lab.laatigue.com" target="_blank" rel="noopener noreferrer">Le Labo de Taha</a> · <a href="https://www.youtube.com/@leLaboTaha" target="_blank" rel="noopener noreferrer">▶ Chaîne YouTube</a> · Sans publicité ni pistage · Supervisé par un parent</span><span lang="ar">© 2026 YayaCode · موقع غيث · <a href="https://lab.laatigue.com" target="_blank" rel="noopener noreferrer">مختبر طه</a> · <a href="https://www.youtube.com/@leLaboTaha" target="_blank" rel="noopener noreferrer">▶ قناة يوتيوب</a> · بلا إعلانات ولا تتبع · يشرف عليه أحد الوالدين</span></footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0b229be65fae469bb505c6f008c844b3"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
