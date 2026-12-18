@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-title-fr="La langue des outils" data-title-ar="لغة الأدوات">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La langue des outils · YayaCode</title>
+<meta name="description" content="La conversation cachée entre un assistant et un serveur d’outils, décodée message par message : la découverte, le catalogue, l’appel, et la ligne de texte qui revient.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔌</text></svg>">
+<script src="js/i18n.js"></script>
+<script src="js/nav.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ai-guide.css">
+<link rel="stylesheet" href="css/ia-outils.css">
+</head>
+<body>
+<a class="skip" href="#main"><span lang="fr">Aller au contenu</span><span lang="ar">انتقل إلى المحتوى</span></a>
+<header class="top"><div class="in">
+<a class="logo" href="index.html"><span class="br">&lt;/&gt;</span><b>Yaya</b><i>Code</i></a>
+<nav aria-label="Menu / القائمة"><ul>
+  <li><a href="index.html"><span lang="fr">Accueil</span><span lang="ar">الرئيسية</span></a></li>
+  <li><a href="cours/"><span lang="fr">Cours 1AC</span><span lang="ar">الدروس التفاعلية</span></a></li><li><a href="code.html"><span lang="fr">Programmer</span><span lang="ar">البرمجة</span></a></li>
+  <li><a href="ai.html" aria-current="true"><span lang="fr">IA pour tous</span><span lang="ar">الذكاء الاصطناعي</span></a></li>
+  <li><a href="games.html"><span lang="fr">Jeux</span><span lang="ar">الألعاب</span></a></li>
+  <li><a href="quiz.html"><span lang="fr">Culture générale</span><span lang="ar">الثقافة العامة</span></a></li>
+  <li><a href="projects.html"><span lang="fr">Mes projets</span><span lang="ar">مشاريعي</span></a></li>
+  <li><a href="electronique.html"><span lang="fr">Labo Électronique</span><span lang="ar">مختبر الإلكترونيات</span></a></li>
+</ul></nav>
+<a class="yt-pill" href="https://www.youtube.com/@leLaboTaha" target="_blank" rel="noopener noreferrer" aria-label="Chaîne YouTube Le Labo"><span lang="fr">▶ YouTube</span><span lang="ar">▶ يوتيوب</span></a>
+<div class="lang-switch" role="group" aria-label="Langue / اللغة"><button type="button" data-setlang="fr" lang="fr-x" aria-pressed="true">FR</button><span aria-hidden="true">|</span><button type="button" data-setlang="ar" aria-pressed="false">عربي</button></div>
+</div></header>
+
+<main id="main">
+
+  <section class="io-hero">
+    <p class="kicker"><span lang="fr">Chapitre 7 · La langue des outils</span><span lang="ar">الفصل السابع · لغة الأدوات</span></p>
+    <h1><span lang="fr">La langue des outils</span><span lang="ar">لغة الأدوات</span></h1>
+    <p class="lead" lang="fr">Un assistant ne sait pas tout. Quand il lui manque un fait, il ne le devine pas : il demande à un autre programme. Voici la conversation, en entier, avec sa traduction.</p>
+    <p class="lead" lang="ar">المساعد لا يعرف كل شيء. وحين ينقصه أمر، لا يخمّنه: يسأل برنامجاً آخر. هذا هو الحوار كاملاً، مع ترجمته.</p>
+    <div class="io-facts">
+      <div class="io-fact"><strong>6</strong><span lang="fr">messages, pas un de plus</span><span lang="ar">رسائل، لا أكثر</span></div>
+      <div class="io-fact"><strong>3</strong><span lang="fr">demandes, 3 réponses</span><span lang="ar">طلبات وثلاث ردود</span></div>
+      <div class="io-fact"><strong>1</strong><span lang="fr">ligne de texte reçue</span><span lang="ar">سطر نص واحد وصل</span></div>
+    </div>
+  </section>
+
+  <section class="card" id="en-une-phrase" aria-labelledby="phraseTitle">
+    <p class="kicker"><span lang="fr">En une phrase</span><span lang="ar">في جملة واحدة</span></p>
+    <h2 id="phraseTitle"><span lang="fr">Deux programmes se parlent, et la phrase que tu lis est écrite par un seul des deux.</span><span lang="ar">برنامجان يتحادثان، والجملة التي تقرأها يكتبها واحد منهما فقط.</span></h2>
+    <p lang="fr">Tu demandes : « Je mets un t-shirt ce soir ? » L’assistant ne connaît pas la température. Il ouvre une conversation avec un serveur météo, dans un langage fait de messages courts, avec des noms de champs fixes. Ce langage a un nom public : <strong>MCP</strong>, le Model Context Protocol. Ce n’est pas un langage secret : la règle est écrite, n’importe qui peut la lire et fabriquer son propre serveur.</p>
+    <p lang="ar">تسأل: «هل ألبس قميصاً خفيفاً الليلة؟» المساعد لا يعرف درجة الحرارة. يفتح حواراً مع خادم للأرصاد الجوية، بلغة مكوّنة من رسائل قصيرة وأسماء حقول ثابتة. لهذه اللغة اسم علني: <strong>MCP</strong>. ليست لغة سرية: القاعدة مكتوبة، وأي شخص يستطيع قراءتها وبناء خادمه الخاص.</p>
+  </section>
+
+  <section id="echange" aria-labelledby="echangeTitle">
+    <p class="kicker"><span lang="fr">L’échange complet</span><span lang="ar">الحوار كاملاً</span></p>
+    <h2 id="echangeTitle"><span lang="fr">Les six messages, dans l’ordre</span><span lang="ar">الرسائل الست، بالترتيب</span></h2>
+    <p lang="fr">Tout ce qui est affiché en noir sur fond sombre est le message réel, avec ses vrais noms de champs. Sous chaque message, « voir en clair » donne la traduction. Les messages sont abrégés d’un seul champ, <code>_meta</code>, pour rester lisibles ; la page des sources explique ce qu’il contient.</p>
+    <p lang="ar">كل ما يظهر بخط برمجي على خلفية داكنة هو الرسالة الحقيقية بأسماء حقولها. تحت كل رسالة، زر «اقرأها بالعربية» يعطي الترجمة. الرسائل مختصرة في حقل واحد فقط، <code>_meta</code>، لتبقى مقروءة؛ وصفحة المصادر تشرح ما يحتويه.</p>
+
+    <article class="msg">
+      <div class="msg-head"><span class="msg-who">assistant</span><span class="msg-arrow">→</span><span class="msg-who">meteo</span><span class="msg-id">demande · id 1</span></div>
+      <pre>{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "server/discover",
+  "params": {
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientInfo": { "name": "assistant", "version": "1.0.0" }
+    }
+  }
+}</pre>
+      <details>
+        <summary><span lang="fr">Voir en clair</span><span lang="ar">اقرأها بالعربية</span></summary>
+        <p lang="fr">« Bonjour. Moi c’est assistant, je parle la version 2026-07-28 du protocole. Quelles versions parles-tu, et que sais-tu faire ? »</p>
+        <p lang="ar">«مرحباً. أنا assistant، أتكلم النسخة 2026-07-28 من البروتوكول. ما النسخ التي تتكلمها، وماذا تعرف أن تفعل؟»</p>
+      </details>
+    </article>
+
+    <article class="msg">
+      <div class="msg-head"><span class="msg-who">meteo</span><span class="msg-arrow">→</span><span class="msg-who">assistant</span><span class="msg-id">réponse · id 1</span></div>
+      <pre>{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "resultType": "complete",
+    "supportedVersions": ["2026-07-28"],
+    "capabilities": { "tools": {} },
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": { "name": "meteo", "version": "1.0.0" }
+    }
+  }
+}</pre>
+      <details>
+        <summary><span lang="fr">Voir en clair</span><span lang="ar">اقرأها بالعربية</span></summary>
+        <p lang="fr">« Je parle 2026-07-28 aussi. Je m’appelle meteo. Ce que je sais faire : fournir des outils. »</p>
+        <p lang="ar">«أنا أيضاً أتكلم 2026-07-28. اسمي meteo. ما أعرف أن أفعله: تقديم أدوات.»</p>
+      </details>
+    </article>
+
+    <article class="msg">
+      <div class="msg-head"><span class="msg-who">assistant</span><span class="msg-arrow">→</span><span class="msg-who">meteo</span><span class="msg-id">demande · id 2</span></div>
+      <pre>{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/list",
+  "params": {}
+}</pre>
+      <details>
+        <summary><span lang="fr">Voir en clair</span><span lang="ar">اقرأها بالعربية</span></summary>
+        <p lang="fr">« Montre-moi tes outils. »</p>
+        <p lang="ar">«أرني أدواتك.»</p>
+      </details>
+    </article>
+
+    <article class="msg">
+      <div class="msg-head"><span class="msg-who">meteo</span><span class="msg-arrow">→</span><span class="msg-who">assistant</span><span class="msg-id">réponse · id 2</span></div>
+      <pre>{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "resultType": "complete",
+    "tools": [
+      {
+        "name": "get_weather",
+        "title": "Météo",
+        "description": "Donne le temps qu’il fait dans une ville.",
+        "inputSchema": {
+          "type": "object",
+          "properties": { "location": { "type": "string", "description": "Nom de la ville" } },
+          "required": ["location"]
+        }
+      }
+    ]
+  }
+}</pre>
+      <details>
+        <summary><span lang="fr">Voir en clair</span><span lang="ar">اقرأها بالعربية</span></summary>
+        <p lang="fr">« J’ai un outil, il s’appelle get_weather. Il lui faut une ville. Il rend une ligne de texte. »</p>
+        <p lang="ar">«عندي أداة واحدة اسمها get_weather. تحتاج مدينة. وتُرجع سطر نص.»</p>
+      </details>
+    </article>
+
+    <article class="msg">
+      <div class="msg-head"><span class="msg-who">assistant</span><span class="msg-arrow">→</span><span class="msg-who">meteo</span><span class="msg-id">demande · id 3</span></div>
+      <pre>{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "get_weather",
+    "arguments": { "location": "Paris" }
+  }
+}</pre>
+      <details>
+        <summary><span lang="fr">Voir en clair</span><span lang="ar">اقرأها بالعربية</span></summary>
+        <p lang="fr">« Appelle get_weather pour Paris. Numéro de ticket : 3. »</p>
+        <p lang="ar">«نفّذ get_weather على باريس. رقم التذكرة: 3.»</p>
+      </details>
+    </article>
+
+    <article class="msg">
+      <div class="msg-head"><span class="msg-who">meteo</span><span class="msg-arrow">→</span><span class="msg-who">assistant</span><span class="msg-id">réponse · id 3</span></div>
+      <pre>{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "resultType": "complete",
+    "content": [
+      { "type": "text", "text": "Paris : 11 °C, ciel dégagé" }
+    ],
+    "isError": false
+  }
+}</pre>
+      <details>
+        <summary><span lang="fr">Voir en clair</span><span lang="ar">اقرأها بالعربية</span></summary>
+        <p lang="fr">« Ticket 3 : Paris, onze degrés, ciel dégagé. »</p>
+        <p lang="ar">«تذكرة 3: باريس، إحدى عشرة درجة، سماء صافية.»</p>
+      </details>
+    </article>
+  </section>
+
+  <section class="card" id="trois-choses" aria-labelledby="troisTitle">
+    <p class="kicker"><span lang="fr">Trois choses à remarquer</span><span lang="ar">ثلاثة أشياء يجب ملاحظتها</span></p>
+    <h2 id="troisTitle"><span lang="fr">Ce qui se joue dans ces six messages</span><span lang="ar">ما يحدث داخل هذه الرسائل الست</span></h2>
+
+    <div class="io-note" style="--c:var(--purple)">
+      <h3><span lang="fr">1. Le numéro, comme un ticket de pressing</span><span lang="ar">1. الرقم، مثل تذكرة عند الخيّاط</span></h3>
+      <p lang="fr">Chaque demande part avec un numéro, et la réponse revient avec le même. Sans ça, deux réponses arrivent et personne ne sait laquelle répond à quelle question. C’est le seul mécanisme qui empêche le mélange.</p>
+      <p lang="ar">كل طلب يخرج برقم، والرد يعود بالرقم نفسه. بدون ذلك تصل إجابتان ولا أحد يعرف أيّهما تخصّ أيّ سؤال. هذه هي الآلية الوحيدة التي تمنع الخلط.</p>
+    </div>
+
+    <div class="io-note" style="--c:var(--teal)">
+      <h3><span lang="fr">2. Un catalogue n’est pas une réponse</span><span lang="ar">2. الفهرس ليس جواباً</span></h3>
+      <p lang="fr">Le message 4 ne donne pas la météo : il donne la liste de ce qu’on peut demander, avec la forme de chaque demande. C’est le menu, pas le plat. Le modèle lit ce menu et choisit un outil, ou n’en choisit aucun.</p>
+      <p lang="ar">الرسالة الرابعة لا تعطي الطقس: تعطي قائمة ما يمكن طلبه، مع شكل كل طلب. إنها القائمة، لا الطبق. النموذج يقرأ القائمة ويختار أداة، أو لا يختار شيئاً.</p>
+    </div>
+
+    <div class="io-note" style="--c:var(--yellow)">
+      <h3><span lang="fr">3. La dernière phrase n’est pas dans la réponse</span><span lang="ar">3. الجملة الأخيرة ليست في الرد</span></h3>
+      <p lang="fr">L’outil rend une ligne de texte brut : « Paris : 11 °C, ciel dégagé ». La phrase que tu lis, la veste conseillée, la politesse : c’est le modèle qui l’écrit, à partir de cette ligne. Et c’est aussi pour ça qu’il peut se tromper quand l’outil ne répond rien du tout.</p>
+      <p lang="ar">الأداة تُرجع سطر نص خاماً: «باريس: 11 درجة، سماء صافية». أما الجملة التي تقرأها، ونصيحة السترة، واللباقة، فيكتبها النموذج انطلاقاً من هذا السطر. ولهذا أيضاً يمكن أن يخطئ حين لا تُرجع الأداة أي شيء.</p>
+    </div>
+  </section>
+
+  <section class="io-quiz" id="exercice" aria-labelledby="exoTitle">
+    <p class="kicker"><span lang="fr">À toi</span><span lang="ar">دورك</span></p>
+    <h2 id="exoTitle"><span lang="fr">Quel message répond à la demande numéro 3 ?</span><span lang="ar">أي رسالة تردّ على الطلب رقم 3؟</span></h2>
+    <p lang="fr">La demande est partie. Trois messages arrivent dans le même tuyau, dans le désordre. Un seul est la réponse attendue. Clique-le.</p>
+    <p lang="ar">الطلب خرج. تصل ثلاث رسائل في الأنبوب نفسه، بلا ترتيب. واحدة فقط هي الرد المطلوب. انقر عليها.</p>
+    <div id="ioQuizBox"></div>
+    <p class="io-feedback" id="ioFeedback" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="sources" aria-labelledby="srcTitle">
+    <p class="kicker"><span lang="fr">Sources</span><span lang="ar">المصادر</span></p>
+    <h2 id="srcTitle"><span lang="fr">Où tout cela est écrit</span><span lang="ar">أين كل هذا مكتوب</span></h2>
+    <ul class="io-src">
+      <li><span lang="fr">Protocole MCP, page « Tools » (catalogue et appel d’un outil) :</span><span lang="ar">بروتوكول MCP، صفحة «Tools» (الفهرس واستدعاء الأداة):</span> <a href="https://modelcontextprotocol.io/specification/latest/server/tools" target="_blank" rel="noopener noreferrer">modelcontextprotocol.io/specification/latest/server/tools</a></li>
+      <li><span lang="fr">Protocole MCP, page « Discovery » (le premier message, <code>server/discover</code>) :</span><span lang="ar">بروتوكول MCP، صفحة «Discovery» (الرسالة الأولى <code>server/discover</code>):</span> <a href="https://modelcontextprotocol.io/specification/latest/server/discover" target="_blank" rel="noopener noreferrer">modelcontextprotocol.io/specification/latest/server/discover</a></li>
+      <li><span lang="fr">Protocole MCP, page « Versioning and Compatibility » (la version 2026-07-28, et pourquoi l’ancienne poignée de main <code>initialize</code> n’apparaît plus) :</span><span lang="ar">بروتوكول MCP، صفحة «Versioning and Compatibility» (النسخة 2026-07-28، ولماذا لم تعد المصافحة القديمة <code>initialize</code> تظهر):</span> <a href="https://modelcontextprotocol.io/specification/latest/basic/lifecycle" target="_blank" rel="noopener noreferrer">modelcontextprotocol.io/specification/latest/basic/lifecycle</a></li>
+    </ul>
+    <p lang="fr" style="margin-bottom:0"><strong>Deux précisions.</strong> Le protocole utilise lui-même l’exemple <code>get_weather</code>, avec New York et 72 °F ; ici la ville est Paris et la température est une valeur de démonstration, pas la météo du jour. Et <code>_meta</code>, le champ retiré des messages ci-dessus, porte la version du protocole, le nom du programme et ses capacités : chaque demande le transporte, même quand on ne l’affiche pas.</p>
+    <p lang="ar" style="margin-bottom:0"><strong>توضيحان.</strong> البروتوكول نفسه يستعمل مثال <code>get_weather</code> مع نيويورك و72 فهرنهايت؛ هنا المدينة باريس والحرارة قيمة للعرض فقط، وليست طقس اليوم. أما <code>_meta</code>، الحقل المحذوف من الرسائل أعلاه، فيحمل نسخة البروتوكول واسم البرنامج وقدراته: كل طلب يحمله، حتى حين لا نعرضه.</p>
+    <p class="io-src" style="margin-top:.8rem"><span lang="fr">Vérifié le 18 décembre 2026, version 2026-07-28 du protocole.</span><span lang="ar">تم التحقق في 18 ديسمبر 2026، النسخة 2026-07-28 من البروتوكول.</span></p>
+    <p class="io-back"><a class="btn ghost" href="ai.html"><span lang="fr">← Retour à « L’IA pour tous »</span><span lang="ar">← رجوع إلى «الذكاء الاصطناعي للعموم»</span></a></p>
+  </section>
+</main>
+
+<footer><span lang="fr">© 2026 YayaCode · Le site de Ghaith · <a href="https://lab.laatigue.com" target="_blank" rel="noopener noreferrer">Le Labo de Taha</a> · <a href="https://www.youtube.com/@leLaboTaha" target="_blank" rel="noopener noreferrer">▶ Chaîne YouTube</a> · Sans publicité ni pistage · Supervisé par un parent</span><span lang="ar">© 2026 YayaCode · موقع غيث · <a href="https://lab.laatigue.com" target="_blank" rel="noopener noreferrer">مختبر طه</a> · <a href="https://www.youtube.com/@leLaboTaha" target="_blank" rel="noopener noreferrer">▶ قناة يوتيوب</a> · بلا إعلانات ولا تتبع · يشرف عليه أحد الوالدين</span></footer>
+<script src="js/ia-outils.js"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0b229be65fae469bb505c6f008c844b3"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
