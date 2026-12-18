@@ -185,7 +185,6 @@
 
   function renderHeader() {
     $('crSubject').textContent = '📐 ' + (lessonData.subject || '');
-    $('crLevel').textContent = '🎓 ' + (lessonData.level || '');
     $('crTitle').textContent = lessonData.title || '';
     updateProgress();
   }
