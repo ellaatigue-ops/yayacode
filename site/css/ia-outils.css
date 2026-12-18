@@ -1,0 +1,76 @@
+/* YayaCode — La langue des outils (bilingue FR / AR). Fichier neuf, rien de partagé n'est modifié. */
+.io-hero{
+  border-radius:22px;border:1.5px solid #dbe4ff;
+  background:linear-gradient(135deg,#ffffff 0%,#f1f5ff 55%,#ecfdf5 100%);
+  box-shadow:0 10px 30px rgba(31,27,58,.07);
+  padding:1.5rem 1.4rem;margin:.6rem 0 1.2rem;
+}
+.io-hero h1{margin:.3rem 0 .6rem;letter-spacing:-.015em}
+.io-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.65rem;margin-top:1rem}
+.io-fact{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:.6rem .75rem}
+.io-fact strong{display:block;font-family:ui-monospace,Consolas,monospace;color:var(--purple);font-size:1.05rem;direction:ltr}
+.io-fact span{font-size:.9rem;color:var(--muted)}
+
+/* Les messages */
+.msg{
+  border:1px solid #e2e8f0;border-radius:16px;background:#fff;
+  box-shadow:0 2px 8px rgba(15,23,42,.05);margin:.9rem 0;overflow:hidden;
+}
+.msg-head{
+  display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;
+  padding:.6rem .9rem;background:#f8faff;border-bottom:1px solid #e8eefc;
+  font-weight:700;font-size:.92rem;
+  /* le sens de lecture du message est technique : toujours de gauche à droite,
+     sinon « assistant → meteo » s'affiche à l'envers en arabe */
+  direction:ltr;text-align:left;
+}
+.msg-who{color:var(--purple)}
+.msg-arrow{color:var(--muted);font-weight:400}
+.msg-id{
+  margin-inline-start:auto;font-family:ui-monospace,Consolas,monospace;
+  background:#efeaff;color:var(--purple);border-radius:999px;
+  padding:.1rem .6rem;font-size:.82rem;direction:ltr;
+}
+.msg pre{
+  margin:0;padding:.9rem 1rem;overflow:auto;
+  background:#0f172a;color:#e2e8f0;
+  font-family:ui-monospace,Consolas,"Courier New",monospace;
+  font-size:.82rem;line-height:1.6;direction:ltr;text-align:left;
+}
+.msg pre .k{color:#93c5fd}
+.msg details{border-top:1px solid #eef2f9;padding:.55rem .9rem .7rem}
+.msg summary{cursor:pointer;font-weight:700;color:var(--teal);font-size:.92rem}
+.msg details p{margin:.5rem 0 0;font-size:1rem}
+
+/* Les trois remarques */
+.io-note{
+  border-radius:16px;background:#fff;border:1px solid #e2e8f0;
+  border-inline-start:6px solid var(--c,var(--purple));
+  padding:.9rem 1rem;margin:.8rem 0;box-shadow:0 2px 8px rgba(15,23,42,.05);
+}
+.io-note h3{margin:.1rem 0 .4rem;font-size:1.05rem}
+.io-note p{margin:0;color:var(--muted)}
+
+/* L'exercice */
+.io-quiz{border:2px dashed var(--yellow);background:#fffbea;border-radius:18px;padding:1.1rem 1.2rem}
+.io-choice{
+  display:block;width:100%;text-align:left;font:inherit;cursor:pointer;
+  border:2px solid #e2e8f0;background:#fff;border-radius:14px;
+  padding:.7rem .85rem;margin:.6rem 0;
+}
+.io-choice:hover{border-color:var(--purple)}
+.io-choice .code{
+  display:block;max-width:100%;font-family:ui-monospace,Consolas,monospace;font-size:.8rem;
+  background:#0f172a;color:#e2e8f0;border-radius:10px;padding:.55rem .7rem;
+  margin-top:.45rem;direction:ltr;text-align:left;overflow:auto;
+}
+.io-choice.ok{border-color:var(--green);background:#f0fdf4}
+.io-choice.no{border-color:var(--red);background:#fef2f2}
+.io-feedback{margin-top:.7rem;font-weight:700;min-height:1.6rem}
+.io-feedback.ok{color:#15803d}
+.io-feedback.no{color:#b91c1c}
+
+/* Sources */
+.io-src{font-size:.92rem;color:var(--muted)}
+.io-src li{margin:.35rem 0;word-break:break-word}
+.io-back{margin-top:1.4rem}
