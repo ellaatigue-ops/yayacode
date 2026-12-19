@@ -126,3 +126,4 @@ Mettre ce tableau à jour en début et en fin de travail.
 | Branche | Assistant | Sujet | État |
 |---|---|---|---|
 | `claude/regles-communes` | Claude | Ce fichier, partie commune aux deux dépôts | Demande de fusion n° 12, à relire par le père |
+| `instinct/corrections-cours` | Instinct | Relatifs : signe du nombre le plus éloigné de zéro ; const = pas de réaffectation | Demande de fusion n° 19, à relire par le père |

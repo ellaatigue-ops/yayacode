@@ -217,12 +217,12 @@
         {
           badge: { fr: 'Planche 3 · La boîte const', ar: 'اللوحة 3 · صندوق const' },
           speech: {
-            fr: 'Dans <code>const</code>, on range ce qui ne change jamais : mon nom reste toujours <code>"Yaya"</code> !',
+            fr: 'Dans <code>const</code>, on range une valeur qu’on ne remplace pas : mon nom reste toujours <code>"Yaya"</code> !',
             ar: 'في <code>const</code> نضع ما لا يتغيّر أبدًا: اسمي يبقى دائمًا <code>"Yaya"</code>!'
           },
           caption: {
-            fr: 'Si on essaie de modifier une constante, JavaScript bloque aussitôt 🔒',
-            ar: 'إذا حاولنا تغيير قيمة ثابتة، يمنعنا JavaScript فورًا 🔒'
+            fr: 'Si on redonne une autre valeur à une constante, JavaScript bloque aussitôt 🔒',
+            ar: 'إذا أعطينا ثابتًا قيمة أخرى، يمنعنا JavaScript فورًا 🔒'
           },
           code: 'const name = "Yaya";',
           svg: ar => `<svg viewBox="0 0 420 290" role="img" aria-label="Boîte const verrouillée avec Yaya">

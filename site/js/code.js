@@ -2,9 +2,9 @@
 // الدروس والتحديات (fr = الفرنسية، ar = العربية). لإضافة درس أضف عنصرًا إلى LESSONS.
 const LESSONS=[
  {t:{fr:'1. Les variables',ar:'1. المتغيّرات'},
-  html:{fr:`<p>Une variable est une boîte qui porte un nom et dans laquelle on range une valeur. On utilise <code>let</code> pour une boîte dont la valeur peut changer, et <code>const</code> pour une valeur fixe.</p>
+  html:{fr:`<p>Une variable est une boîte qui porte un nom et dans laquelle on range une valeur. On utilise <code>let</code> quand la valeur peut changer, et <code>const</code> quand on ne veut plus jamais redonner une autre valeur à la variable. Attention : un objet rangé dans une <code>const</code> peut encore changer de contenu.</p>
  <p>Une valeur peut être un nombre comme <code>42</code>, un texte entre guillemets comme <code>"Ghaith"</code>, ou bien <code>true</code>/<code>false</code>.</p>`,
-   ar:`<p>المتغيّر صندوق له اسم نضع فيه قيمة. نستعمل <code>let</code> لصندوق يمكن تغيير قيمته، و<code>const</code> لقيمة ثابتة لا تتغيّر.</p>
+   ar:`<p>المتغيّر صندوق له اسم نضع فيه قيمة. نستعمل <code>let</code> عندما يمكن أن تتغيّر القيمة، و<code>const</code> عندما لا نريد إعطاء قيمة أخرى للمتغيّر أبدًا. تنبيه: كائن موضوع في <code>const</code> يمكن أن يتغيّر محتواه.</p>
  <p>القيم يمكن أن تكون أرقامًا مثل <code>42</code>، أو نصوصًا بين علامتي تنصيص مثل <code>"Ghaith"</code>، أو <code>true</code>/<code>false</code>.</p>`},
   code:{fr:`const name = "Ghaith";
 let score = 0;

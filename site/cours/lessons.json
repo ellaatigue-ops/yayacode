@@ -208,7 +208,7 @@
       },
       {
         "time": "00:24",
-        "fr": "Règle d'or n°2 : si les signes sont contraires, on soustrait les distances à zéro et le signe du plus grand l'emporte !",
+        "fr": "Règle d'or n°2 : si les signes sont contraires, on soustrait les distances à zéro et le signe du nombre le plus éloigné de zéro l'emporte !",
         "ar": "القاعدة الذهبية 2: إذا كانت الإشارتان مختلفتين، نطرح المسافتين وتغلب إشارة العدد الأبعد عن الصفر!"
       }
     ],
@@ -248,7 +248,7 @@
         "question": "Combien vaut (−5) + (+3) ?",
         "options": ["−8", "−2", "+2", "+8"],
         "answer": "−2",
-        "feedback": "Bravo ! Signes contraires : on soustrait (5 − 3 = 2) et on garde le signe du plus grand (−), donc −2."
+        "feedback": "Bravo ! Signes contraires : on soustrait (5 − 3 = 2) et on garde le signe du nombre le plus éloigné de zéro (−), donc −2."
       },
       {
         "question": "Combien vaut (−4) + (−6) ?",
@@ -266,7 +266,7 @@
         "question": "Combien vaut (+7) + (−4) ?",
         "options": ["−3", "+3", "+11", "−11"],
         "answer": "+3",
-        "feedback": "Correct ! Signes contraires : 7 − 4 = 3 et comme 7 > 4, le signe + l'emporte (+3)."
+        "feedback": "Correct ! Signes contraires : 7 − 4 = 3 et comme 7 est plus loin de zéro que 4, le signe + l'emporte (+3)."
       },
       {
         "question": "Quel est l'opposé du nombre −12 ?",
